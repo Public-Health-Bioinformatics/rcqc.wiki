@@ -8,7 +8,9 @@
 
 ###FastQC report
 
-This example shows how to text-mine every field and table of data within a FastQC report, converting it into JSON format in the process.  The short form is followed by the JSON encoded version.
+This example shows how to text-mine every field and table of data within a FastQC report, converting it into JSON format in the process.  The short form (which can be entered into Galaxy directly) is followed by the JSON encoded version.
+
+minimal whitespace needs to occur between parameters.
 
 #####Plain
 ```
