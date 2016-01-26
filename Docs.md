@@ -1,28 +1,28 @@
 ###Index
-1. [Design goals](###design-goals)
-1. Installation
-1. Rule language
- 1. Rule sections
- 1. Namespace
- 1. Top-level namespaces
- 1. Namespace: report
- 1. Namespace: report/status
- 1. Location abbreviation
- 1. Data file input
- 1. Data file output
- 1. Report daisy-chain
- 1. Rule syntax
- 1. Rule customization
- 1. Built-in math and string functions
- 1. Conditionals and boolean operators
- 1. Regular expressions
- 1. Datatype recognition
- 1. Iteration (looping)
-1. Interpreter
- 1. Rule modification
- 1. Error reporting
-1. Workflow engines
- 1. Other top-level namespace locations
+1. [Design goals](#design-goals)
+1. [Installation](#installation)
+1. [Rule language](#rule-language)
+ 1. [Rule sections](#rule-sections)
+ 1. [Namespace](#namespace)
+ 1. [Top-level namespaces](#top-level)
+ 1. [Namespace: report](#namespace-report)
+ 1. [Namespace: report/status](#namespace-report-status)
+ 1. [Location abbreviation](#location-abbreviation)
+ 1. [Data file input](#data-file-input)
+ 1. [Data file output](#data-file-output)
+ 1. [Report daisy-chain](#report-daisy-chain)
+ 1. [Rule syntax](#rule-syntax)
+ 1. [Rule customization](#rule-customization)
+ 1. [Built-in math and string functions](#built-in-math-and-string-functions)
+ 1. [Conditionals and boolean operators](#conditionals-and-boolean-operators)
+ 1. [Regular expressions](#regular-expressions)
+ 1. [Datatype recognition](#datatype-recognition)
+ 1. [Iteration (looping)](#iteration)
+1. [Interpreter](#interpreter)
+ 1. [Rule modification](#rule-modification)
+ 1. [Error reporting](#error-reporting)
+1. [Workflow engines](#workflow-engines)
+ 1. [Other top-level namespace locations](#other-top-level-namespace-locations)
 
 ***
 
