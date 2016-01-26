@@ -1,5 +1,4 @@
 ###Index
-1. [Design goals](#design-goals)
 1. [Installation](#installation)
 1. [Rule language](#rule-language)
  1. [Rule sections](#rule-sections)
@@ -25,10 +24,6 @@
  1. [Other top-level namespace locations](#other-top-level-namespace-locations)
 
 ***
-
-###Design goals
-
-
 ###Installation
 
 
