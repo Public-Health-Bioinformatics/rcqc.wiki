@@ -156,8 +156,8 @@ So far, the rule syntax has been presented as a simple “*function(parameter �
         {  "name": "processing",
             "rules": [
                 …
-                ["set", ["truediv", ["abs", ["/sample_genome_size", "-", "/reference_genome_size"] ], "/reference_genome_size"], "report/contigs/genome_size_ratio"],
-                ["if", ["gt", "/genome_size_ratio", "/good_genome_size_ratio"], ["set", "report/job/status", "fail"]],
+                ["set", ["abs", ["sample_genome_size", "-", "reference_genome_size"] ], "/", "reference_genome_size"], "report/contigs/genome_size_ratio"],
+                ["if", "genome_size_ratio", ">", "good_genome_size_ratio", ["fail"]],
                 …
 
 
