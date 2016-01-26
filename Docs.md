@@ -6,7 +6,7 @@
  1. [Namespace](#namespace)
  1. [Top-level namespaces](#top-level)
  1. [Namespace: report](#namespace-report)
- 1. [Namespace: report/status](#namespace-report-status)
+ 1. [Namespace: report/status](#namespace-reportstatus)
  1. [Location abbreviation](#location-abbreviation)
  1. [Data file input](#data-file-input)
  1. [Data file output](#data-file-output)
