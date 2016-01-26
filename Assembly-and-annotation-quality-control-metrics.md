@@ -4,10 +4,7 @@ The following QC metrics are being implemented in the IRIDA assembly/annotation 
 
 |Name | Issue | Implication | Metric |
 | --- | --- | --- | --- |
-| **Sample assembly size** | Too small / large (compared to species average) | Wrong reference genome /
-Poor depth of coverage?|
-Sum up all contig lengths (before or after filtering for repeats) and compare to appropriate reference genome.  E.g. salmonella: 4.5m nucleotides +/- 3% missing coverage.  Where reference genome is not very similar: relaxed range 6% to 10%
-e.g. e-coli sub-species.  Genome taxonomic id should be mapped to tolerance percentage.
+| **Sample assembly size** | Too small / large (compared to species average) | Wrong reference genome / Poor depth of coverage? | Sum up all contig lengths (before or after filtering for repeats) and compare to appropriate reference genome.  E.g. salmonella: 4.5m nucleotides +/- 3% missing coverage.  Where reference genome is not very similar: relaxed range 6% to 10%.  E.g. e-coli sub-species.  Genome taxonomic id should be mapped to tolerance percentage.
 Pipeline design
 Find closest genome, then assess genome size.
 Source: built-in list
