@@ -140,7 +140,7 @@ In order to easily daisy-chain Report Calc output so that particular instances o
 
 ####Rule syntax
 
-So far, the rule syntax has been presented as a simple “function(parameter …)” form as displayed in the Galaxy Report Calc Tool.  There, for visual and data entry simplicity, function parameters are separated with whitespace, not commas, and quotes only need to be around string parameters that have spaces or parentheses in them.  It takes a slight transformation to get the Galaxy tool’s rule format converted into Report Calc’s native JSON **rule file** format, where each function is coded as an array of [function parameter …] in prefix (aka Polish) notation.  The example below shows part of a rule file with initialization sections for Salmonella and E-coli samples that set-up QC parameters pertinent to those genomes, followed by a processing section ruleset.  One can see that while numeric data should not be quoted in JSON, string data must be.
+So far, the rule syntax has been presented as a simple “*function(parameter …)*” form as displayed in the Galaxy Report Calc Tool.  There, for visual and data entry simplicity, function parameters are separated with whitespace, not commas, and quotes only need to be around string parameters that have spaces or parentheses in them.  It takes a slight transformation to get the Galaxy tool’s rule format converted into Report Calc’s native JSON **rule file** format, where each function is coded as an array of [function parameter …] in prefix (aka Polish) notation.  The example below shows part of a rule file with initialization sections for Salmonella and E-coli samples that set-up QC parameters pertinent to those genomes, followed by a processing section ruleset.  One can see that while numeric data should not be quoted in JSON, string data must be.
 
     {"rulesets": [
         {  "name": "settings-salmonella",
@@ -161,7 +161,7 @@ So far, the rule syntax has been presented as a simple “function(parameter …
         {  "name": "processing",
             "rules": [
                 …
-                ["set", ["truediv", ["abs", ["sub", "/sample_genome_size", "/reference_genome_size"] ], "/reference_genome_size"], "report/contigs/genome_size_ratio"],
+                ["set", ["truediv", ["abs", ["/sample_genome_size", "-", "/reference_genome_size"] ], "/reference_genome_size"], "report/contigs/genome_size_ratio"],
                 ["if", ["gt", "/genome_size_ratio", "/good_genome_size_ratio"], ["set", "report/job/status", "fail"]],
                 …
 
@@ -216,23 +216,167 @@ Two unary operators are included: abs(a) and neg(a) aka. "-(a)"
 
 ####Conditionals and boolean operators
 
+The usual conditionals **if(condition true_consequent ...)** and **iif(condition true_consequent false_consequent ...)** evaluate their condition expression and then decide which of the consequent expressions to evaluate.  The first example below translates to “If the ratio of the size of the sample genome to the reference genome is greater than the good genome size ratio, then set the report status to “fail”.  
+
+    if( genome_size_ratio / good_genome_size_ratio fail() )
+
+Other examples taken from our assembly and annotation pipeline (note that the full path for report/status must be given if it is possible that status hasn’t yet been set.  The "fail()" function below also does the same thing by default):
+
+    if( lt(/N50 200000) store(FAIL report/job/status) )
+    if( lt(/N99 2000) fail() )
+    if( gt(report/contigs/count 200) fail() )
+
+For convenience, conditionals have been extended to accept more than one function that will be evaluated:
+
+    if(condition true_function1 true_function2 ...)
+    iff(condition true_function false_function1 false_function2 ...)
+
+(In the condition expression currently no boolean short circuit functionality is implemented, so if it itself is a boolean expression, then each of its arguments is evaluated fully before the function itself.  
+
+**Also note and_() and or_() functions do bitwise operations on their operands, so unexpected results might occur when using numbers as boolean signals.  VERIFY THIS).**
+
 ####Regular expressions
+
+For text mining we offer the stalwart python regular expression text-matching functionality, including the “named group” feature which allows portions of an expression’s matched text to be labeled and stored in a dictionary that has group names for keys.  In this way we extract labeled log file items.  A very helpful tool in this regard is [https://www.debuggex.com](https://www.debuggex.com) which provides a “railroad track” diagram of the python regular expression one is building, as well as real-time testing of the expression.  For example, one regular expression for extracting some of the FLASH (Fast Length Adjustment of SHort reads) application flash.log file text is:
+
+    \[FLASH]\s*(?P<name>\w+[\s\w]*):\s*(?P<value>[^\n]*)
+
+In the debuggex.com form the above expression generates the following diagram:
+
+IMAGE
+
+Which is to say, match the text “[FLASH]”, then possibly some whitespace, then one or more alphanumeric words, a colon, possibly more space, and then any other character that isn’t a newline (this includes numbers, periods, commas, etc.).  Make a dictionary with “name” and “value” keys holding the words and tailing text, respectively. 
+
+Note that when entering the regular expression via Galaxy form or directly in a JSON ruleset file, one must escape particular characters, like a backslash “\” and left-bracket “[“.  The following line sets location **myregexpressions/re_flash_param** to the above regular expression string so that we can just reference it as “/re_flash_param” in subsequent functions:
+
+    store(
+        "\\[FLASH]\\s*(?P<name>\\w+[\\s\\w]*):\\s*(?P<value>[^\\n]*)" 
+        myregexpressions/re_flash_param
+    )
+
+An RC rule can apply this expression to a section of the flash.log file text to generate a resulting array containing such name/value pair dictionaries.  Often regular expression work needs to be done within a section of a file so we can plop just that section’s variables under one path of our report.  Although it is possible to write complex regular expressions to match particular sections and do searches for subexpressions within them, we usually just use a **section()** function to retrieve a section of input text beginning and ending with certain phrases.
+
+    store( 
+        section( flash_text "Read combination statistics:" "Writing histogram files.") 
+        temp/my_param_section
+    )
+
+Once section text is isolated, a regular expression can be applied, returning names in the requested underscore format (add a “camelCase” or “underScore” keyword parameter to transform name key appropriately).  The set bracket "{name}" tagging below enables search and replace to specify the final location to store the value in.
+
+    store( regexp(my_param_section re_flash_param underScore)
+        report/flash/parameters/{name}
+    )
+
+|FLASH log file content in **temp/my_param_section**|Generated python dictionary in **report/flash/parameters**|
+| --- | --- |
+|[FLASH]     Total reads:      298041
+[FLASH]     Combined reads:   182338
+[FLASH]     Uncombined reads: 115703
+[FLASH]     Percent combined: 61.18%|
+{
+"combined_reads":182338,
+"percent_combined":"61.18%",
+"total_reads":298041,
+"uncombined_reads":115703
+}
+|
+
+The store() function above mentions “%(name)s” in its location parameter.  We have enabled the location path to take python named string substitutions coming from the dictionary that regexp() is providing to store() on a particular iteration.  See the Iteration section for more details.
+
+Other option flags that normally are appended to a regular expression (e.g. the “i” and “m” in “/hello world/im”) can be implemented using inline python expressions (see http://www.regular-expressions.info/modifiers.html).  To achieve a multiline match, use “(?m)”; to ignore caps, use “(?i)”.
 
 ####Datatype recognition
 
+To smooth subsequent arithmetic and conditional processing, regexp() checks to see if its matched “value” key text can validate as a boolean or integer or decimal number, and if so, it is converted to the appropriate python data-type.  Some limitations still apply (percentages are not yet handled automatically for example).  
+
 ####Iteration (looping)
+
+Rather than offer workflow programmers fully endowed loop structures, RC only allows python iterator functions which must ultimately loop through some existing linear file or explore some namespace location tree.  Basically an iterator function coughs up (or “yields”) one result for each time that it is called by some other function, and it remembers what state it was in between calls.  Iterable functions can be chained together to offer sophisticated processing with low memory consumption.  We often use iterators that pass dictionaries of name-value keys up the hierarchy of caller iterators, with the possibility of modifying or extending the dictionary along the way.
+
+Fig X shows a variation on the previous regexp() example.  Basically a 
+
+   store( 
+       regexp( 
+           readFileByName(flash.log) 
+           "\\[FLASH]\\s*(?P<name>\\w+[\\s\\w]*):\\s*(?P<value>[^\\n]*)" 
+           underScore
+       )
+       report/flash/parameters/{name}
+   )
+
+function begins with a call to regexp() which calls readFileByName(), which returns a line of the text file, which gets matched for name and value text, which gets stored in the report namespace, and so on for the next call. 
+
+**store()** is handy where every line of the iterator it is processing leads to saving a value to a location.  If some conditional needs to determine whether something is store() or not, then we need to use **iterate([iterator] [fn1] [fn2] …)**, which is similar to python’s “*for item in iterable_object*” construct.  iterate() shares the dictionary results of its first parameter (an iterator function) to one or more remaining functions.  To do this, Report Calc manages a top-level **iterator** namespace location which provides the current dictionary for each executing iterator, distinguished by its function call depth.  In this way functions imbedded at a lower depth can make reference to one of their caller’s iterator dictionaries.  For example, if “iterate()” is the first function in a rule, its depth is 0, and so the dictionary yielded by its iterator is available as “**iterate/0**”.
+
+Consider the extraction of a list of contig lengths from a fasta assembly file (Fig X).  An iterator reads a line of text, and if it’s first character is a FASTA description line token ">", then match the line to a “length_[length of contig]” pattern.  The integer is returned and appended to an array called “contig_lengths”. This  one-line function (indentation has been added for legibility) uses two built-in python functions eq(), and getitem().  “iterator/0” is the dictionary currently being returned by readFileByName(), and “iterator/0/value” contains the line of text read.
+
+    iterate( readFileByName(contigs-all.fasta) 
+       if( getitem(iterator/0/value 0) == ">") 
+          append( 
+             regexp(iterator/0/value "length_(?P<value>\\d+)_")        
+             report/contigs/contig_lengths
+          )
+       )
+    )
+
+To explain contig_lengths: **append()** takes a given iterator dictionary’s value and appends it to given location, creating that location as a list if necessary (Fig X).
+
+The number of contigs can then be set:
+
+    store( length(/contig_lengths) report/contigs/count)
+
+The total length of all contigs can be calculated using python’s fsum(), which sums a numeric array:
+
+    store( fsum(/contig_lengths) report/contigs/sample_genome_size
 
 ###Interpreter
 
+Minimally, the Report Calc command line interpreter **rcqc.py** receives a file path for writing its progress log to, one output file folder for writing report items to, and a list of input files to text-mine:
+
+    rcqc.py [output log file path] [output file folder path] [input files]
+
+Usually one also specifies a rule file to execute, and/or rule variations (the loaded ruleset is modified before rule execution of course).  
+
+For each function in the executable section of a rule file, Report Calc (usually) first evaluates each of the function’s parameters, and then it hands them and the function over to Python to evaluate.  When a parameter is evaluated:
+
+* If it is a textual reference to a namespace value, that value is looked up and returned as the parameter’s value.
+* If it is a textual or numeric constant or boolean, there is no more work to do.
+* If the parameter is an array that begins with a function name, the parameter is itself evaluated as a function, and the result is returned as the parameter’s value.
+
+Report Calc then evaluates the next parameter of the current function, etc.  The interpreter’s performance has not been of concern since it is usually a small fraction of the data-processing profile (assuming no creative uses of the RC system to actually process the data itself).
+
 ####Rule modification
+
+In the Galaxy Report Calc interface, a rule modification is accomplished by indicating (using a selection list) the ruleset rule to focus on, which one can optionally remove.  Then one has an input area for appending one or more new rules.  The same functionality is provided on the command line via the “-c” custom code flag.
 
 ####Error reporting
 
+The interpreter outputs (in stdio) a log that notes elements of rule execution, and a bit of debugging information for rules that seem to fail silently.  Galaxy provides this via the job execution detail page “stdio” link.
 
 ###Workflow engines
 
+A workflow engine is generally pre-programmed to translate an app’s exit code into a pass/fail status, and to respond to this - to ignore, retry, or trigger a general halt to part or all of the workflow.  For example, the Common Workflow Language (CWL), a generalized specification for workflow engine behaviour, defines three possible app outcome message categories: “successCodes”, “temporaryFailCodes”, and “permanentFailCodes” (see [CWL documentation](http://common-workflow-language.github.io/draft-3/#Expressions) ).  All downstream (dependent) processes are on hold until prerequisite app success is marked 100%.
+
+The Galaxy workflow engine v15.10 performs some job and file system state validity checking before a job is submitted, but it doesn’t yet have a facility for automatically retrying a job that fails for any reason (including transient operating system related causes, see galaxy-dev list Vol. 114, Issue 11; This feature is on the Galaxy Trello wish-list). As well, a short-term limitation of the Galaxy user interface workflow editor is that each tool (an encapsulated command line app) must have actual input from one or more other tools in order for it to execute only after the other(s) complete.
+
+[caption: The editor can’t make a tool x’s execution depend on a Report Calc tool’s success unless the RC tool somehow relays input data to tool x].  
+
+Consequently our demonstration Galaxy pipeline workflow - although it has Report Calc tools placed in optimal nexus points - currently carries on to completion even when a Report Calc tool signals failure and causes itself and the workflow result as a whole to be in an error state.  (The Galaxy workflow engine itself apparently supports indirect app dependencies but only by manually editing the workflow specification file.)  
+
+Note that job halt decisions could be programmed to occur only after a subsequent summary report is assembled simply by having preliminary report apps set some other namespace state variable, e.g. “store(FAIL report/final_status)”.
+
+With respect to Galaxy workflow processing, Report Calc isn’t currently suited to moving appropriate files in place or to connecting other tools dynamically to datasets (e.g. the right reference genome file needs to be in place before execution).  Report Calc’s forte is to control the appropriate parameter details that should be applied to a workflow/pathogen combination.
 
 ###Other top-level namespace locations
+
+| Location | Description |
+| --- | --- |
+| iterator/[call depth] | Provides the dictionary for each current function evaluation (at call depth) for functions that consume iterators. |
+| name_index/[variable name] | A dictionary used to lookup namespace locations based on last (z) key of an x/y/z reference path.  If more than one path end in the same variable name, the latest path used in the store() function becomes the lookup. |
+| rulesets/[section object] | List of rule sections.  MOVE THIS OUT OF NAMESPACE? |
+| rule_index/[location] | Mapping of location key to store() rule (by most recent use).   |
+| report_html | This location contains an HTML string that receives links to each output file referenced in a writeFile() command, i.e. each file in the output folder that was generated by Report Calc.  A user defined command can add html contents to this area, for example by adding an html report widget.  |
+
 
 ###Notes:
 
