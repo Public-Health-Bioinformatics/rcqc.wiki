@@ -174,8 +174,45 @@ Currently, to add a section to an existing rule file, first create (in Galaxy, u
 
 ####Rule customization
 
+During program development within the context of Galaxy, one may be able to avoid editing the JSON file directly since the Galaxy Report Calc tool has a “Customize” feature that allows one to select a line of the rule file, and append (or replace) any number of rules there.  An option is provided to save the modified ruleset to a new rule file.
 
 ####Built-in math and string functions
+
+Rules are mainly expressed in prefix notation where the function comes first, then parameters; however a number of math functions do allow infix notation.  Operator precedence is not enforced; order of operation is carried out left to right, so use brackets to change evaluation ordering.  All math and string functions can be referenced by their python named prefix functions; but “a + b, a - b, a / b, and a * b” can be used directly too.  **NOTE that a space is needed between an operator and its parameters**.  Also note that truediv(a b) is usually needed rather than python’s div(a b) since div() actually rounds fractional remainders down to 0.  For example:
+
+    truediv( abs( sub( /sampleGenomeSize /referenceGenomeSize)) /referenceGenomeSize)
+
+represents:
+
+IMAGE
+
+Also, the “in-place” functions iadd(a b), isub(a b), imul(a b) etc. are available - they will modify the RC namespace location given in the first parameter. 
+
+A sample of the available built-in python math and string functions is shown below; the full list of prefix functions is available in the Galaxy platform tool as well.
+
+| Infix | Prefix |
+| --- | --- |
+|a + b|add(a b)|
+|a - b|sub(a b)|
+|a / b|truediv(a b)|
+|a * b|mul(a b)|
+| | fsum(a b …)|
+|b in a|contains(a b)|
+| | indexOf(a b)|
+|sequences: a + b|concat(a b)|
+
+| Infix | Prefix |
+| --- | --- |
+|a == b|eq(a b)|
+|a != b|ne(a b)|
+|a > b|gt(a b)|
+|a < b|lt(a b)|
+|a >= b|ge(a b)|
+|a =< b|le(a b)|
+|a and b|and_(a b)|
+|a or b|or_(a b)|
+
+Two unary operators are included: abs(a) and neg(a) aka. "-(a)" 
 
 ####Conditionals and boolean operators
 
@@ -196,3 +233,7 @@ Currently, to add a section to an existing rule file, first create (in Galaxy, u
 
 
 ###Other top-level namespace locations
+
+###Notes:
+
+Used http://www.hostmath.com/ for math expression conversion.
