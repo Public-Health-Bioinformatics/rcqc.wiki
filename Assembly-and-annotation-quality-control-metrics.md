@@ -11,7 +11,7 @@ The following QC metrics are being implemented in the IRIDA assembly/annotation 
 | | Input | reference_genome/size
 | | Input | reference_genome/size_ratio
 | | Input | sample_genome_size
-| | Formula | Fail if abs(sample_genome_size  - reference_genome_size) / reference_genome_size > genome_size_ratio 
+| | Formula | Fail if abs(sample_genome_size - reference_genome_size) / reference_genome_size > genome_size_ratio 
 | **Sample contig count**
 | | Issue | Too many contigs (>200)
 | | Implication | Poor assembly? Wrong reference genome?
@@ -27,10 +27,10 @@ The following QC metrics are being implemented in the IRIDA assembly/annotation 
 | | Issue | Insufficient minimum contig length
 | | Implication | Gene annotation will be faulty
 | | Algorithm | Most genes are ~1k in length, so a 2 k threshold allows most of genome to be annotated reliably.
-| | Input | report/contigs/||lengths|| escaped?
+| | Input | report/contigs/lengths
 | | Formula | Fail if N99 < 2kb
 
-Not Implemented YET:
+Not implemented yet:
 number of break points compared to reference genome
 Quast: rearrangements or break points = assembly reordering of segments.
 depending on organism (recombination)
