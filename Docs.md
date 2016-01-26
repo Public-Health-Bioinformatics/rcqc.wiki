@@ -1,5 +1,6 @@
 ###Index
-1. General approach
+1. Design goals
+1. Installation
 1. Rule language
  1. Rule sections
  1. Namespace
