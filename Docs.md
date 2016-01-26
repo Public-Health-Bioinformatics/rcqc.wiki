@@ -1,5 +1,5 @@
 ###Index
-1. Design goals
+1. [Design goals](###design-goals)
 1. Installation
 1. Rule language
  1. Rule sections
