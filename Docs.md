@@ -1,3 +1,4 @@
+###Index
 1. General approach
 1. Rule language
  1. Rule sections
@@ -21,10 +22,5 @@
  1. Error reporting
 1. Workflow engines
  1. Other top-level namespace locations
-1. Future improvements
-1. Recipes
- 1. FastQC report
- 1. FLASH file
- 1. SPAdes contig file
 
-1. Assembly and annotation quality control metrics
+***
