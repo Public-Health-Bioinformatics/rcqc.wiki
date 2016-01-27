@@ -1,6 +1,6 @@
 This example opens and iterates through the SPAdes contig file, reading each line (beginning with ">") that indicates a fasta description; it matches text to the "length_XXXX" number imbedded in that line, adds the number part to an array.  Next, the numbers in this array are summed, placed in a report/contigs/contig_length variable, and quality control rules are executed.
 
-#####Plain verison
+#####Plain format
 ```
 iterate( readFileByName( contigs-all.fasta ) 
     if( ( getitem( iterator/0/value 0 ) == ">" ) 
