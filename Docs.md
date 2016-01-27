@@ -26,14 +26,19 @@
 ***
 ###Installation
 
+... Coming Soon
 
 ###Rule language
 
-The RC language avoids the cryptic string manipulation syntax of the linux awk and sed commands in favour of python’s “operator” and “built-in” functions, and our own iterative functions which are tuned to extracting and reporting variable data from text files. Determining how much algorithmic prowess an RC language should have - versus how much calculation should be enclosed inside workflow app black boxes - is the rub. 
+The RCQC language adopts python’s “operator” and “built-in” functions, and our own iterative functions which are tuned to extracting and reporting variable data from text files.  Rather than using the cryptic string manipulation syntax of the linux awk and sed commands, RCQC relies heavily on pythons iteration mechanism, combined with its findall() regular expression function, which RCQC wraps inside its regexp() function.  
+
+Determining how much algorithmic prowess an RC language should have - versus how much calculation should be enclosed inside workflow app black boxes - is the rub. 
 
 ####Rule sections
 
-Sections of a rule file can be executed at desired points in a workflow.  The screenshot in Figure X partly reveals three sections of a rule file: “settings-salmonella”, “settings-ecoli”, and “processing”.  If a workflow is being given a salmonella sample, then the “settings-salmonella” section would be set to execute, followed by the general “processing” ruleset.  The Report Calc form’s “Rule section execution” selection(s) control this (Figure X); the command line app also has the same control parameter. 
+Sections of a rule file can be executed at desired points in a workflow.  The screenshot below partly reveals three sections of a rule file: “settings-salmonella”, “settings-ecoli”, and “processing”.  If a workflow is being given a salmonella sample, then the “settings-salmonella” section would be set to execute, followed by the general “processing” ruleset.  ![Figure 1 - Rule sections](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/rule_list.png)
+
+The Report Calc form’s “Rule section execution” selection(s) control this; the command line app also has the same control parameter. ![Figure 1 - Rule sections](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/rule_sections.png)
 
 Rules in a section are executed in order.  However, before we detail the rule format, we need to describe the namespace of variables that rules access.
 
@@ -62,12 +67,15 @@ This report structure can be viewed directly by an RC function that converts it 
 
     writeFile( wrapHtml( getHtml(report) "My Report Widget") report.html)
 
-The example in Figure X shows a file named HTML_Report.html containing extra text-mined QC report/contigs and report/flash key-value pairs that have been added to the report/ namespace. Our general statisticN() function below has been used to calculate the N50 and N99 values (see Fig. X) for an array of assembly contig lengths.
+The example below shows a file named HTML_Report.html containing extra text-mined QC report/contigs and report/flash key-value pairs that have been added to the report/ namespace.  (As shown we have not yet addressed options for number formatting of significant digits.)
+![Figure 3 - HTML report](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/report_html.png)
+
+Our general statisticN() function below has been used to calculate the N50 and N99 values (see Fig. X) for an array of assembly contig lengths.
 
     store( statisticN(contig_lengths 50) report/contigs/N50
     store( statisticN(contig_lengths 99) report/contigs/N99
 
-*As shown we have not yet addressed options for number formatting of significant digits.*
+![Figure 4 - Contig lengths](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/contig_lengths_table.png)
 
 ####Namespace: report/status
 
@@ -287,7 +295,9 @@ To smooth subsequent arithmetic and conditional processing, regexp() checks to s
 
 Rather than offer workflow programmers fully endowed loop structures, RC only allows python iterator functions which must ultimately loop through some existing linear file or explore some namespace location tree.  Basically an iterator function coughs up (or “yields”) one result for each time that it is called by some other function, and it remembers what state it was in between calls.  Iterable functions can be chained together to offer sophisticated processing with low memory consumption.  We often use iterators that pass dictionaries of name-value keys up the hierarchy of caller iterators, with the possibility of modifying or extending the dictionary along the way.
 
-Fig X shows a variation on the previous regexp() example.  Basically a 
+![Figure 1 - Rule sections](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/re_function_calls.png)
+
+The above figure shows a variation on the previous regexp() example.  Basically a 
 
    store( 
        regexp( 
@@ -302,7 +312,9 @@ function begins with a call to regexp() which calls readFileByName(), which retu
 
 **store()** is handy where every line of the iterator it is processing leads to saving a value to a location.  If some conditional needs to determine whether something is store() or not, then we need to use **iterate([iterator] [fn1] [fn2] …)**, which is similar to python’s “*for item in iterable_object*” construct.  iterate() shares the dictionary results of its first parameter (an iterator function) to one or more remaining functions.  To do this, Report Calc manages a top-level **iterator** namespace location which provides the current dictionary for each executing iterator, distinguished by its function call depth.  In this way functions imbedded at a lower depth can make reference to one of their caller’s iterator dictionaries.  For example, if “iterate()” is the first function in a rule, its depth is 0, and so the dictionary yielded by its iterator is available as “**iterate/0**”.
 
-Consider the extraction of a list of contig lengths from a fasta assembly file (Fig X).  An iterator reads a line of text, and if it’s first character is a FASTA description line token ">", then match the line to a “length_[length of contig]” pattern.  The integer is returned and appended to an array called “contig_lengths”. This  one-line function (indentation has been added for legibility) uses two built-in python functions eq(), and getitem().  “iterator/0” is the dictionary currently being returned by readFileByName(), and “iterator/0/value” contains the line of text read.
+Consider the extraction of a list of contig lengths from a fasta assembly file below.  
+![Figure X - Rule sections](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/contigs_file.png)
+An iterator reads a line of text, and if it’s first character is a FASTA description line token ">", then match the line to a “length_[length of contig]” pattern.  The integer is returned and appended to an array called “contig_lengths”. This  one-line function (indentation has been added for legibility) uses two built-in python functions eq(), and getitem().  “iterator/0” is the dictionary currently being returned by readFileByName(), and “iterator/0/value” contains the line of text read.
 
     iterate( readFileByName(contigs-all.fasta) 
        if( getitem(iterator/0/value 0) == ">") 
@@ -313,7 +325,7 @@ Consider the extraction of a list of contig lengths from a fasta assembly file (
        )
     )
 
-To explain contig_lengths: **append()** takes a given iterator dictionary’s value and appends it to given location, creating that location as a list if necessary (Fig X).
+To explain contig_lengths: **append()** takes a given iterator dictionary’s value and appends it to given location, creating that location as a list if necessary.
 
 The number of contigs can then be set:
 
