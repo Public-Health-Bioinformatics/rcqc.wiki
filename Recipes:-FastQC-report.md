@@ -2,7 +2,7 @@ This example shows how to text-mine every field and table of data within a FastQ
 
 minimal whitespace needs to occur between parameters.
 
-#####Plain Version
+#####Plain format
 ```
 store( loadFileByName( "FastQC report" ) temp/FastQC ) 
 store( 
