@@ -5,4 +5,4 @@
 * [Recipes: FastQC report](https://github.com/Public-Health-Bioinformatics/rcqc/wiki/Recipes:-FastQC-report)
 * [Recipes: SPAdes contig file](https://github.com/Public-Health-Bioinformatics/rcqc/wiki/Recipes:-SPAdes-contig-file)
 * [Recipes: FLASH log file](https://github.com/Public-Health-Bioinformatics/rcqc/wiki/Recipes:-FLASH-log-file)
-* [Wish List](the future)
+* [Wish List](wish-list)
