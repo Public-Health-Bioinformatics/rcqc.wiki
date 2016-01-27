@@ -56,14 +56,14 @@ iconcat( report_html getHtml( report "My Tool Report" ) )
                         "regexp",
                         [
                             "section",
-                            "/flash_text",
+                            "flash_text",
                             "Read combination statistics:",
                             "Writing histogram files."
                         ],
-                        "/re_flash_param",
+                        "re_flash_param",
                         "nameUnderScore"
                     ],
-                    "report/flash/parameters/%(name)s"
+                    "report/flash/parameters/{name}"
                 ],
                 [
                     "writeFile",
@@ -110,11 +110,11 @@ minimal whitespace needs to occur between parameters.
 ```
 store( loadFileByName( "FastQC report" ) temp/FastQC ) 
 store( 
-    regexp( FastQC "##FastQC\s*(?P&lt;value&gt;\d+(.\d+)*)" ) 
+    regexp( FastQC "##FastQC\s*(?P<value>\d+(.\d+)*)" ) 
     report/FastQCVersion 
 ) 
 iterate( 
-         regexp( FastQC "&gt;&gt;(?s)(?!END_MODULE)(?P&lt;name&gt;[^\t]+)\t(?P&lt;state&gt;\w+)\n(?P&lt;value&gt;[^&gt;]*)&gt;&gt;END_MODULE" camelCase ) 
+         regexp( FastQC "<<(?s)(?!END_MODULE)(?P<name>[^\t]+)\t(?P<state>\w+)\n(?P<value>[^>]*)>>;END_MODULE" camelCase ) 
          store( report/FastQC_Sections/{iterator/0/name} tmp/fqbase ) 
          store( iterator/0/state {fqbase}/state ) 
          if( 
@@ -127,14 +127,14 @@ iterate(
          if( 
              iterator/0/name == basicStatistics 
              store( 
-                 regexp( iterator/0/value "\n(?!#)(?P&lt;name&gt;[^\t]+)\t(?P&lt;value&gt;[^\t]+)" camelCase ) 
+                 regexp( iterator/0/value "\n(?!#)(?P<name>[^\t]+)\t(?P<value>[^\t]+)" camelCase ) 
                  {fqbase}/{name}
              ) 
          ) 
          if(
              iterator/0/name == sequenceDuplicationLevels 
              store( 
-                 regexp( iterator/0/value "(?P&lt;name&gt;#Total Duplicate Percentage)\t(?P&lt;value&gt;[^\t\n]+)" camelCase ) 
+                 regexp( iterator/0/value "(?P<name>#Total Duplicate Percentage)\t(?P<value>[^\t\n]+)" camelCase ) 
                  {fqbase}/{name} 
              ) 
          ) 
@@ -164,7 +164,7 @@ iterate(
                     "store",
                     [
                         "regexp",
-                        "/FastQC",
+                        "FastQC",
                         "\"##FastQC\\s*(?P<value>\\d+(.\\d+)*)\""
                     ],
                     "report/FastQCVersion"
@@ -248,86 +248,43 @@ iterate(
 
 
 ###SPAdes contig file
+This example opens and iterates through the SPAdes contig file, reading each line (beginning with ">") that indicates a fasta description; it matches text to the "length_XXXX" number imbedded in that line, adds the number part to an array.  Next, the numbers in this array are summed, placed in a report/contigs/contig_length variable, and quality control rules are executed.
+
+#####Plain verison
+```
+iterate( readFileByName( contigs-all.fasta ) 
+    if( ( getitem( iterator/0/value 0 ) == ">" ) 
+        append( regexp( iterator/0/value length_(?P&lt;value&gt;\d+)_ ) 
+        report/contigs/contig_lengths ) 
+    ) 
+) 
+
+store( fsum( /contig_lengths ) report/contigs/sample_genome_size ) 
+store(  
+    ( abs( sample_genome_size - reference_genome_size) / reference_genome_size ) 
+    report/contigs/genome_size_ratio 
+) 
+
+if( ( genome_size_ratio > good_genome_size_ratio ) fail() ) 
+store( length( contig_lengths ) report/contigs/count ) 
+store( statisticN( contig_lengths 50 ) report/contigs/N50 ) 
+store( statisticN( contig_lengths 99 ) report/contigs/N99 ) 
+store( sorted( contig_lengths ) contig_lengths ) 
+if(  ( N50 &lt; 200000 ) fail()  ) 
+if(  ( N99 &lt; 2000 ) fail()  ) 
+if(  ( report/contigs/count &gt; 200 ) fail() ) 
+writeFile( pageHtml( getHtml( report My Report Widget ) ) report.html ) 
+iconcat( report_html getHtml( report My Tool Report ) ) 
+```
+
+#####JSON version
 ```
 
 {
     "rulesets": [
         {
-            "name": "settings-salmonella",
-            "rules": [
-                [
-                    "store",
-                    4857000,
-                    "report/contigs/reference_genome_size"
-                ],
-                [
-                    "store",
-                    "serovar Typhimurium LT2",
-                    "report/contigs/reference_genome"
-                ],
-                [
-                    "store",
-                    0.10000000000000001,
-                    "report/contigs/good_genome_size_ratio"
-                ]
-            ]
-        },
-        {
-            "name": "settings-ecoli",
-            "rules": [
-                [
-                    "store",
-                    5324560,
-                    "report/contigs/reference_genome_size"
-                ],
-                [
-                    "store",
-                    "E. coli ATCC 35150 NalR",
-                    "report/contigs/reference_genome"
-                ],
-                [
-                    "store",
-                    "ASM93507v1",
-                    "report/contigs/reference_genome_assembly"
-                ],
-                [
-                    "store",
-                    0.29999999999999999,
-                    "report/contigs/good_genome_size_ratio"
-                ]
-            ]
-        },
-        {
             "name": "processing",
             "rules": [
-                [
-                    "store",
-                    [
-                        "loadFileByName",
-                        "flash.log"
-                    ],
-                    "file/flash/flash_text"
-                ],
-                [
-                    "store",
-                    "\\[FLASH]\\s*(?P<name>\\w+[\\s\\w]*):\\s*(?P<value>[^\\n]*)",
-                    "myregexpressions/re_flash_param"
-                ],
-                [
-                    "store",
-                    [
-                        "regexp",
-                        [
-                            "section",
-                            "/flash_text",
-                            "Read combination statistics:",
-                            "Writing histogram files."
-                        ],
-                        "/re_flash_param",
-                        "nameUnderScore"
-                    ],
-                    "report/flash/parameters/%(name)s"
-                ],
                 [
                     "iterate",
                     [
@@ -455,7 +412,7 @@ iterate(
                     [
                         "report/contigs/count",
                         ">",
-                        2
+                        200
                     ],
                     [
                         "fail"
@@ -472,14 +429,6 @@ iterate(
                         ]
                     ],
                     "report.html"
-                ],
-                [
-                    "writeFile",
-                    [
-                        "getTabular",
-                        "report/flash/parameters"
-                    ],
-                    "tabular_report.tab"
                 ],
                 [
                     "iconcat",
