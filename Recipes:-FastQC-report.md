@@ -1,4 +1,4 @@
-This example shows how to text-mine every field and table of data within a FastQC report, converting it into JSON format in the process.  The short form (which can be entered into Galaxy directly) is followed by the JSON encoded version.
+This example shows how to text-mine every field and table of data within a FastQC report, converting it into JSON format in the process.  The short form (which can be directly entered into the Galaxy RCQC tool's Modify Rule Section > Add rule area) is followed by the JSON encoded version which is the file format that rules are converted to.
 
 minimal whitespace needs to occur between parameters.
 
@@ -27,6 +27,9 @@ Sequence length 35-251
 7       35.53404595198452       37.0    37.0    37.0    33.0    37.0
 ```
 
+After text-mining, the HTML report below is generated.  It has field labels captured and transformed into camel case.  It can also (if desired) contain the tabular data itself. 
+
+![Figure 1 - Rule sections](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/fastqc_report.png)
 #####Plain format
 ```
 store( loadFileByName( "FastQC report" ) temp/FastQC ) 
