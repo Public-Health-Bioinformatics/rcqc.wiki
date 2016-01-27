@@ -178,13 +178,17 @@ To start a new rule file, don't select a rule file in the Galaxy form or on comm
 
 Currently, to add a section to an existing rule file, one must modify a JSON rule file.  Insert the appropriate section [{"name":"My section","rules":[... list of rules]}, {"name":"My next section",...] structure.  
 
-####Rule customization
+####Rule modification
 
-During program development within the context of Galaxy, one may be able to avoid editing the JSON file directly since the Galaxy Report Calc tool has a “Customize” feature that allows one to select a line of the rule file, and append (or replace) any number of rules there.  An option is provided to save the modified ruleset to a new rule file.
+During program development within the context of Galaxy, one may be able to avoid editing the JSON file directly since the Galaxy RCQC tool has a “Modify Rule Section” feature that allows one to select a line of the rule file, and append (or replace) any number of rules there.  An option is provided to save the modified ruleset to a new rule file.  
+
+![Figure X - Modify rule section](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/modify_rule.png)
+
+The same functionality is provided on the command line via the “-c” custom code flag.
 
 ####Built-in math and string functions
 
-Rules are mainly expressed in prefix notation where the function comes first, then parameters; however a number of math functions do allow infix notation.  Operator precedence is not enforced; order of operation is carried out left to right, so use brackets to change evaluation ordering.  All math and string functions can be referenced by their python named prefix functions; but “a + b, a - b, a / b, and a * b” can be used directly too.  **NOTE that a space is needed between an operator and its parameters**.  Also, **truediv(a b)**, which in RCQC is represented by infix operator "/", is usually needed rather than python’s div(a b) since div() actually rounds fractional remainders down to 0.  
+Rules are mainly expressed in prefix notation where the function comes first, then parameters; however a number of math functions do allow infix notation.  Currently operator precedence is not enforced; order of operation is carried out left to right, so use brackets to change evaluation ordering.  All math and string functions can be referenced by their python named prefix functions; but “a + b, a - b, a / b, and a * b” can be used directly too.  **NOTE that a space is needed between an operator and its parameters**.  Also, **truediv(a b)**, which in RCQC is represented by infix operator "/", is usually needed rather than python’s div(a b) since div() actually rounds fractional remainders down to 0.  
 
 The infix expression:
 
@@ -213,6 +217,7 @@ A sample of the available built-in python math and string functions is shown bel
 | | indexOf(a b)|
 |sequences: a + b|concat(a b)|
 
+**Logical Operators**
 | Infix | Prefix |
 | --- | --- |
 |a == b|eq(a b)|
@@ -232,20 +237,20 @@ The usual conditionals **if(condition true_consequent ...)** and **iif(condition
 
     if( genome_size_ratio / good_genome_size_ratio fail() )
 
-Other examples taken from our assembly and annotation pipeline (note that the full path for report/status must be given if it is possible that status hasn’t yet been set.  The "fail()" function below also does the same thing by default):
+Note that the full path for report/status must be given if it is possible that status hasn’t yet been set.  The "fail()" function below also does the same thing by default):
 
-    if( lt(/N50 200000) store(FAIL report/job/status) )
-    if( lt(/N99 2000) fail() )
-    if( gt(report/contigs/count 200) fail() )
+    if( N50 < 200000) store(FAIL report/job/status) )
+    if( N99 < 2000) fail() )
+    if( report/contigs/count > 200) fail() )
 
 For convenience, conditionals have been extended to accept more than one function that will be evaluated:
 
     if(condition true_function1 true_function2 ...)
     iff(condition true_function false_function1 false_function2 ...)
 
-(In the condition expression currently no boolean short circuit functionality is implemented, so if it itself is a boolean expression, then each of its arguments is evaluated fully before the function itself.  
+In the condition expression currently no boolean short circuit functionality is implemented, so if it itself is a boolean expression, then each of its arguments is evaluated fully before the function itself.  
 
-**Also note and_() and or_() functions do bitwise operations on their operands, so unexpected results might occur when using numbers as boolean signals.  VERIFY THIS).**
+**Also note and_() and or_() functions do bitwise operations on their operands, so unexpected results might occur when using numbers as boolean signals.  VERIFY THIS.**
 
 ####Regular expressions
 
@@ -357,12 +362,6 @@ For each function in the executable section of a rule file, Report Calc (usually
 * If the parameter is an array that begins with a function name, the parameter is itself evaluated as a function, and the result is returned as the parameter’s value.
 
 Report Calc then evaluates the next parameter of the current function, etc.  The interpreter’s performance has not been of concern since it is usually a small fraction of the data-processing profile (assuming no creative uses of the RC system to actually process the data itself).
-
-####Rule modification
-
-In the Galaxy Report Calc interface, a rule modification is accomplished by indicating (using a selection list) the ruleset rule to focus on, which one can optionally remove.  Then one has an input area for appending one or more new rules.  The same functionality is provided on the command line via the “-c” custom code flag.
-
-![Figure X - Modify rule section](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/modify_rule.png)
 
 ####Error reporting
 
