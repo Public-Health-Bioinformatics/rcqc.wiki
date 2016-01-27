@@ -28,7 +28,7 @@ CGCTGTATGAGGTGATGCCTGATTGAATAATATGATTCATAGCA
 ```
 iterate( readFileByName( contigs-all.fasta ) 
     if( ( getitem( iterator/0/value 0 ) == ">" ) 
-        append( regexp( iterator/0/value length_(?P<value>\d+)_ ) 
+        append( regexp( iterator/0/value "length_(?P<value>\d+)_" ) 
         report/contigs/contig_lengths ) 
     ) 
 ) 
@@ -47,8 +47,8 @@ store( sorted( contig_lengths ) contig_lengths )
 if( N50 < 200000 fail()  ) 
 if( N99 < 2000 fail()  ) 
 if( report/contigs/count > 200 fail() ) 
-writeFile( pageHtml( getHtml( report My Report Widget ) ) report.html ) 
-iconcat( report_html getHtml( report My Tool Report ) ) 
+writeFile( pageHtml( getHtml( report "My Report Widget" ) ) report.html ) 
+iconcat( report_html getHtml( report "My Tool Report" ) ) 
 ```
 
 #####JSON version
@@ -81,7 +81,7 @@ iconcat( report_html getHtml( report My Tool Report ) )
                             [
                                 "regexp",
                                 "iterator/0/value",
-                                "length_(?P<value>\\d+)_"
+                                "\"length_(?P<value>\\d+)_\""
                             ],
                             "report/contigs/contig_lengths"
                         ]
@@ -91,7 +91,7 @@ iconcat( report_html getHtml( report My Tool Report ) )
                     "store",
                     [
                         "fsum",
-                        "/contig_lengths"
+                        "contig_lengths"
                     ],
                     "report/contigs/sample_genome_size"
                 ],
@@ -101,22 +101,22 @@ iconcat( report_html getHtml( report My Tool Report ) )
                         [
                             "abs",
                             [
-                                "/sample_genome_size",
+                                "sample_genome_size",
                                 "-",
-                                "/reference_genome_size"
+                                "reference_genome_size"
                             ]
                         ],
                         "/",
-                        "/reference_genome_size"
+                        "reference_genome_size"
                     ],
                     "report/contigs/genome_size_ratio"
                 ],
                 [
                     "if",
                     [
-                        "/genome_size_ratio",
+                        "genome_size_ratio",
                         ">",
-                        "/good_genome_size_ratio"
+                        "good_genome_size_ratio"
                     ],
                     [
                         "fail",
@@ -127,7 +127,7 @@ iconcat( report_html getHtml( report My Tool Report ) )
                     "store",
                     [
                         "length",
-                        "/contig_lengths"
+                        "contig_lengths"
                     ],
                     "report/contigs/count"
                 ],
@@ -135,7 +135,7 @@ iconcat( report_html getHtml( report My Tool Report ) )
                     "store",
                     [
                         "statisticN",
-                        "/contig_lengths",
+                        "contig_lengths",
                         50
                     ],
                     "report/contigs/N50"
@@ -144,7 +144,7 @@ iconcat( report_html getHtml( report My Tool Report ) )
                     "store",
                     [
                         "statisticN",
-                        "/contig_lengths",
+                        "contig_lengths",
                         99
                     ],
                     "report/contigs/N99"
@@ -153,9 +153,9 @@ iconcat( report_html getHtml( report My Tool Report ) )
                     "store",
                     [
                         "sorted",
-                        "/contig_lengths"
+                        "contig_lengths"
                     ],
-                    "/contig_lengths"
+                    "contig_lengths"
                 ],
                 [
                     "if",
@@ -199,7 +199,7 @@ iconcat( report_html getHtml( report My Tool Report ) )
                         [
                             "getHtml",
                             "report",
-                            "My Report Widget"
+                            "\"My Report Widget\""
                         ]
                     ],
                     "report.html"
@@ -210,7 +210,7 @@ iconcat( report_html getHtml( report My Tool Report ) )
                     [
                         "getHtml",
                         "report",
-                        "My Tool Report"
+                        "\"My Tool Report\""
                     ]
                 ]
             ]
