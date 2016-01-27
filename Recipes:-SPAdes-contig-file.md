@@ -1,4 +1,4 @@
-This example shows that RCQC even has the capability to calculate a genome length by directly scanning through a fasta contig file.  It opens and iterates through the SPAdes contig file, reading each line (beginning with ">") that indicates a fasta description; it matches text to the "length_XXXX" number imbedded in that line, adds the number part to an array.  Next, the numbers in this array are summed, placed in a report/contigs/contig_length variable, and quality control rules are executed.
+This example shows that RCQC even has the capability to calculate a genome length by directly scanning through a fasta contig file.  First it reads in a set of basic parameters for two different reference pathogens.  One of these two rule sections can be executed before moving on to the next "processing" section, which opens and iterates through the SPAdes contig file, reading each line (beginning with ">") that indicates a fasta description; it matches text to the "length_XXXX" number imbedded in that line, adds the number part to an array.  Next, the numbers in this array are summed, placed in a report/contigs/contig_length variable, and quality control rules are executed.
 
 One may be able to get the same information from a different source, such as QUAST, or as a precalculated sum.  This example just demonstrates how it can be done in RCQC.
 
@@ -25,7 +25,21 @@ CGCTGTATGAGGTGATGCCTGATTGAATAATATGATTCATAGCA
 ...
 ```
 
-#####Plain format
+#####Plain format: reference genome section
+```
+store(4857000 report/contigs/reference_genome_size)
+store("serovar Typhimurium LT2" report/contigs/reference_genome)
+store(0.1 report/contigs/good_genome_size_ratio)
+```
+or
+```
+store(5324560 report/contigs/reference_genome_size)
+store("E. coli ATCC 35150 NalR" eport/contigs/reference_genome )
+store(ASM93507v1 report/contigs/reference_genome_assembly)
+store(0.3 report/contigs/good_genome_size_ratio)
+```
+
+#####Plain format: process rule section
 ```
 iterate( readFileByName( contigs-all.fasta ) 
     if( ( getitem( iterator/0/value 0 ) == ">" ) 
@@ -57,6 +71,51 @@ iconcat( report_html getHtml( report "My Tool Report" ) )
 
 {
     "rulesets": [
+        {
+            "name": "settings-salmonella",
+            "rules": [
+                [
+                    "store",
+                    4857000,
+                    "report/contigs/reference_genome_size"
+                ],
+                [
+                    "store",
+                    "serovar Typhimurium LT2",
+                    "report/contigs/reference_genome"
+                ],
+                [
+                    "store",
+                    0.10000000000000001,
+                    "report/contigs/good_genome_size_ratio"
+                ]
+            ]
+        },
+        {
+            "name": "settings-ecoli",
+            "rules": [
+                [
+                    "store",
+                    5324560,
+                    "report/contigs/reference_genome_size"
+                ],
+                [
+                    "store",
+                    "\"E. coli ATCC 35150 NalR\"",
+                    "report/contigs/reference_genome"
+                ],
+                [
+                    "store",
+                    "ASM93507v1",
+                    "report/contigs/reference_genome_assembly"
+                ],
+                [
+                    "store",
+                    0.29999999999999999,
+                    "report/contigs/good_genome_size_ratio"
+                ]
+            ]
+        },
         {
             "name": "processing",
             "rules": [
