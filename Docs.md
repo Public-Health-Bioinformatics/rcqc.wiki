@@ -173,11 +173,17 @@ During program development within the context of Galaxy, one may be able to avoi
 
 ####Built-in math and string functions
 
-Rules are mainly expressed in prefix notation where the function comes first, then parameters; however a number of math functions do allow infix notation.  Operator precedence is not enforced; order of operation is carried out left to right, so use brackets to change evaluation ordering.  All math and string functions can be referenced by their python named prefix functions; but “a + b, a - b, a / b, and a * b” can be used directly too.  **NOTE that a space is needed between an operator and its parameters**.  Also note that truediv(a b) is usually needed rather than python’s div(a b) since div() actually rounds fractional remainders down to 0.  For example:
+Rules are mainly expressed in prefix notation where the function comes first, then parameters; however a number of math functions do allow infix notation.  Operator precedence is not enforced; order of operation is carried out left to right, so use brackets to change evaluation ordering.  All math and string functions can be referenced by their python named prefix functions; but “a + b, a - b, a / b, and a * b” can be used directly too.  **NOTE that a space is needed between an operator and its parameters**.  Also, **truediv(a b)**, which in RCQC is represented by infix operator "/", is usually needed rather than python’s div(a b) since div() actually rounds fractional remainders down to 0.  
 
-    truediv( abs( sub( /sampleGenomeSize /referenceGenomeSize)) /referenceGenomeSize)
+The infix expression:
 
-represents:
+    abs( sampleGenomeSize - referenceGenomeSize) / referenceGenomeSize
+
+can also be written as:
+
+    truediv( abs( sub( sampleGenomeSize referenceGenomeSize)) referenceGenomeSize)
+
+and in math notation:
 
 IMAGE
 
@@ -264,25 +270,18 @@ Once section text is isolated, a regular expression can be applied, returning na
 
 |FLASH log file content in **temp/my_param_section**|Generated python dictionary in **report/flash/parameters**|
 | --- | --- |
-|[FLASH]     Total reads:      298041
-[FLASH]     Combined reads:   182338
-[FLASH]     Uncombined reads: 115703
-[FLASH]     Percent combined: 61.18%|
-{
-"combined_reads":182338,
-"percent_combined":"61.18%",
-"total_reads":298041,
-"uncombined_reads":115703
-}
-|
+|[FLASH]     Total reads:      298041|{"combined_reads":182338,
+|[FLASH]     Combined reads:   182338|"percent_combined":"61.18%",
+|[FLASH]     Uncombined reads: 115703|"total_reads":298041,
+|[FLASH]     Percent combined: 61.18%|"uncombined_reads":115703}
 
-The store() function above mentions “%(name)s” in its location parameter.  We have enabled the location path to take python named string substitutions coming from the dictionary that regexp() is providing to store() on a particular iteration.  See the Iteration section for more details.
+The **store()** function above mentions “{name}” in its location parameter.  We have enabled the location path to take python named string substitutions coming from either the namespace in general, or the dictionary that regexp() is providing to store() on a particular iteration.  See the [Iteration](#iteration-looping) section for more details.
 
 Other option flags that normally are appended to a regular expression (e.g. the “i” and “m” in “/hello world/im”) can be implemented using inline python expressions (see http://www.regular-expressions.info/modifiers.html).  To achieve a multiline match, use “(?m)”; to ignore caps, use “(?i)”.
 
 ####Datatype recognition
 
-To smooth subsequent arithmetic and conditional processing, regexp() checks to see if its matched “value” key text can validate as a boolean or integer or decimal number, and if so, it is converted to the appropriate python data-type.  Some limitations still apply (percentages are not yet handled automatically for example).  
+To smooth subsequent arithmetic and conditional processing, regexp() checks to see if its matched “value” key text can validate as a boolean, integer or decimal number, and if so, it is converted to the appropriate python data-type.  Some limitations still apply (percentages are not yet handled automatically for example).  
 
 ####Iteration (looping)
 
