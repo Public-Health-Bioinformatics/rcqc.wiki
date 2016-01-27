@@ -21,7 +21,7 @@
  1. [Rule modification](#rule-modification)
  1. [Error reporting](#error-reporting)
 1. [Workflow engines](#workflow-engines)
- 1. [Other top-level namespace locations](#other-top-level-namespace-locations)
+1. [Other top-level namespace locations](#other-top-level-namespace-locations)
 
 ***
 ###Installation
