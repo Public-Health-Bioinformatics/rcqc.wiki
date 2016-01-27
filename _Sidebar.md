@@ -1,5 +1,5 @@
-testing sidebar
-* * a
-* b
-* c
-* d
+[Home](home)
+[Docs](docs)
+[QC Metrics](qc-metrics)
+[Recipes](recipes)
+[Wish List](the future)
