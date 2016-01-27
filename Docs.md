@@ -196,7 +196,7 @@ can also be written as:
 
 and in math notation:
 
-IMAGE
+![Figure X - Contig lengths array](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/formula.png)
 
 Also, the “in-place” functions iadd(a b), isub(a b), imul(a b) etc. are available - they will modify the RC namespace location given in the first parameter. 
 
@@ -302,14 +302,14 @@ Rather than offer workflow programmers fully endowed loop structures, RC only al
 
 The above figure shows a variation on the previous regexp() example.  Basically a 
 
-   store( 
-       regexp( 
-           readFileByName(flash.log) 
-           "\\[FLASH]\\s*(?P<name>\\w+[\\s\\w]*):\\s*(?P<value>[^\\n]*)" 
-           underScore
-       )
+    store( 
+        regexp( 
+            readFileByName(flash.log) 
+            "\\[FLASH]\\s*(?P<name>\\w+[\\s\\w]*):\\s*(?P<value>[^\\n]*)" 
+            underScore
+        )
        report/flash/parameters/{name}
-   )
+    )
 
 function begins with a call to regexp() which calls readFileByName(), which returns a line of the text file, which gets matched for name and value text, which gets stored in the report namespace, and so on for the next call. 
 
