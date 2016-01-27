@@ -317,11 +317,11 @@ To explain contig_lengths: **append()** takes a given iterator dictionary’s va
 
 The number of contigs can then be set:
 
-    store( length(/contig_lengths) report/contigs/count)
+    store( length(contig_lengths) report/contigs/count)
 
 The total length of all contigs can be calculated using python’s fsum(), which sums a numeric array:
 
-    store( fsum(/contig_lengths) report/contigs/sample_genome_size
+    store( fsum(contig_lengths) report/contigs/sample_genome_size
 
 ###Interpreter
 
