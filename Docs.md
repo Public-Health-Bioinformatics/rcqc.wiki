@@ -38,7 +38,7 @@ Determining how much algorithmic prowess an RC language should have - versus how
 
 Sections of a rule file can be executed at desired points in a workflow.  The screenshot below partly reveals three sections of a rule file: “settings-salmonella”, “settings-ecoli”, and “processing”.  If a workflow is being given a salmonella sample, then the “settings-salmonella” section would be set to execute, followed by the general “processing” ruleset.  ![Figure 1 - Rule sections](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/rule_list.png)
 
-The Report Calc form’s “Rule section execution” selection(s) control this; the command line app also has the same control parameter. ![Figure 1 - Rule sections](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/rule_sections.png)
+The Report Calc form’s “Rule section execution” selection(s) control this; the command line app also has the same control parameter. ![Figure 2 - Rule section selection](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/rule_sections.png)
 
 Rules in a section are executed in order.  However, before we detail the rule format, we need to describe the namespace of variables that rules access.
 
@@ -70,12 +70,10 @@ This report structure can be viewed directly by an RC function that converts it 
 The example below shows a file named HTML_Report.html containing extra text-mined QC report/contigs and report/flash key-value pairs that have been added to the report/ namespace.  (As shown we have not yet addressed options for number formatting of significant digits.)
 ![Figure 3 - HTML report](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/report_html.png)
 
-Our general statisticN() function below has been used to calculate the N50 and N99 values (see Fig. X) for an array of assembly contig lengths.
+Our general statisticN() function below has been used to calculate the N50 and N99 values for an array of assembly contig lengths.
 
     store( statisticN(contig_lengths 50) report/contigs/N50
     store( statisticN(contig_lengths 99) report/contigs/N99
-
-![Figure 4 - Contig lengths](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/contig_lengths_table.png)
 
 ####Namespace: report/status
 
@@ -115,6 +113,8 @@ The following example rule looks up the “flash.log” file in the top-level fi
 
 In the Galaxy Report Calc form one has the option of selecting one or more datasets individually from one’s history.  A data collection can also be selected - this causes a comma-delimited list of all the files within the collection to be provided in the above [file path:file label:file type] format; these specs are then loaded into the files and file_names locations.
 
+![Figure X - Galaxy file input](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/file_input.png)
+
 ####Data file output
 
 report_calc.py’s output file folder path defines where the tool can create output files. Namespace content can be written there in a few file formats (text, HTML, and JSON) as follows.
@@ -137,7 +137,11 @@ The **getHtml()** function converts any dictionary or list data structure to a p
 
 ####Report daisy-chain
 
-In order to easily daisy-chain Report Calc output so that particular instances of it can contribute to a larger process report, Report Calc has the simple option of outputting everything in the **report/** namespace, including all subordinate dictionaries and arrays of values, to an output JSON file labeled “**Report Calc - JSON**”.  In the Galaxy workflow editor this file can be selected as an input of a subsequent RC tool instance; to then load that tool’s report data from the previous tool’s, one must add this rule: 
+In order to easily daisy-chain RCQC output so that particular instances of it can contribute to a larger process report, RCQC has the simple option of outputting everything in the **report/** namespace, including all subordinate dictionaries and arrays of values, to an output JSON file labeled “**Report Calc - JSON**”.  In Galaxy this is accessed via 
+
+![Figure X - Providing JSON report output to subsequent RCQC apps](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/file_output_report.png)
+
+In the Galaxy workflow editor this file can be selected as an input of a subsequent RC tool instance; to then load that tool’s report data from the previous tool’s, one must add this rule: 
 
     store(loadFileByName(“Report Calc - JSON”) report)
 
@@ -168,12 +172,11 @@ So far, the rule syntax has been presented as a simple “*function(parameter �
                 ["if", "genome_size_ratio", ">", "good_genome_size_ratio", ["fail"]],
                 …
 
-
 The JSON format has a few other character formatting caveats (for example, within strings characters like quotes have to be escaped so that rule content doesn’t get confused with JSON encoding).
 
-To start a new rule file, j
+To start a new rule file, don't select a rule file in the Galaxy form or on command line.  The program will automatically create an empty rule file data structure with a default "processing" rule section. Provide an option to save the rule file to record the modifications you make (via -c parameter or Galaxy tool "modify rule" form input).
 
-Currently, to add a section to an existing rule file, first create (in Galaxy, upload) a JSON file with the appropriate section [{"name":"My section","rules":[... list of rules]}, {"name":"My next section",...] structure.  
+Currently, to add a section to an existing rule file, one must modify a JSON rule file.  Insert the appropriate section [{"name":"My section","rules":[... list of rules]}, {"name":"My next section",...] structure.  
 
 ####Rule customization
 
@@ -252,7 +255,7 @@ For text mining we offer the stalwart python regular expression text-matching fu
 
 In the debuggex.com form the above expression generates the following diagram:
 
-IMAGE
+![Figure X - Contig lengths array](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/re_traintrack.png)
 
 Which is to say, match the text “[FLASH]”, then possibly some whitespace, then one or more alphanumeric words, a colon, possibly more space, and then any other character that isn’t a newline (this includes numbers, periods, commas, etc.).  Make a dictionary with “name” and “value” keys holding the words and tailing text, respectively. 
 
@@ -295,7 +298,7 @@ To smooth subsequent arithmetic and conditional processing, regexp() checks to s
 
 Rather than offer workflow programmers fully endowed loop structures, RC only allows python iterator functions which must ultimately loop through some existing linear file or explore some namespace location tree.  Basically an iterator function coughs up (or “yields”) one result for each time that it is called by some other function, and it remembers what state it was in between calls.  Iterable functions can be chained together to offer sophisticated processing with low memory consumption.  We often use iterators that pass dictionaries of name-value keys up the hierarchy of caller iterators, with the possibility of modifying or extending the dictionary along the way.
 
-![Figure 1 - Rule sections](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/re_function_calls.png)
+![Figure X - Regular Expression text mining](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/re_function_calls.png)
 
 The above figure shows a variation on the previous regexp() example.  Basically a 
 
@@ -313,7 +316,9 @@ function begins with a call to regexp() which calls readFileByName(), which retu
 **store()** is handy where every line of the iterator it is processing leads to saving a value to a location.  If some conditional needs to determine whether something is store() or not, then we need to use **iterate([iterator] [fn1] [fn2] …)**, which is similar to python’s “*for item in iterable_object*” construct.  iterate() shares the dictionary results of its first parameter (an iterator function) to one or more remaining functions.  To do this, Report Calc manages a top-level **iterator** namespace location which provides the current dictionary for each executing iterator, distinguished by its function call depth.  In this way functions imbedded at a lower depth can make reference to one of their caller’s iterator dictionaries.  For example, if “iterate()” is the first function in a rule, its depth is 0, and so the dictionary yielded by its iterator is available as “**iterate/0**”.
 
 Consider the extraction of a list of contig lengths from a fasta assembly file below.  
+
 ![Figure X - Rule sections](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/contigs_file.png)
+
 An iterator reads a line of text, and if it’s first character is a FASTA description line token ">", then match the line to a “length_[length of contig]” pattern.  The integer is returned and appended to an array called “contig_lengths”. This  one-line function (indentation has been added for legibility) uses two built-in python functions eq(), and getitem().  “iterator/0” is the dictionary currently being returned by readFileByName(), and “iterator/0/value” contains the line of text read.
 
     iterate( readFileByName(contigs-all.fasta) 
@@ -325,7 +330,9 @@ An iterator reads a line of text, and if it’s first character is a FASTA descr
        )
     )
 
-To explain contig_lengths: **append()** takes a given iterator dictionary’s value and appends it to given location, creating that location as a list if necessary.
+To explain contig_lengths: **append()** takes a given iterator dictionary’s value and appends it to given location, creating that location as a list if necessary.  
+
+![Figure X - Contig lengths array](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/contig_lengths_table.png)
 
 The number of contigs can then be set:
 
@@ -355,6 +362,8 @@ Report Calc then evaluates the next parameter of the current function, etc.  The
 
 In the Galaxy Report Calc interface, a rule modification is accomplished by indicating (using a selection list) the ruleset rule to focus on, which one can optionally remove.  Then one has an input area for appending one or more new rules.  The same functionality is provided on the command line via the “-c” custom code flag.
 
+![Figure X - Modify rule section](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/modify_rule.png)
+
 ####Error reporting
 
 The interpreter outputs (in stdio) a log that notes elements of rule execution, and a bit of debugging information for rules that seem to fail silently.  Galaxy provides this via the job execution detail page “stdio” link.
@@ -365,7 +374,7 @@ A workflow engine is generally pre-programmed to translate an app’s exit code 
 
 The Galaxy workflow engine v15.10 performs some job and file system state validity checking before a job is submitted, but it doesn’t yet have a facility for automatically retrying a job that fails for any reason (including transient operating system related causes, see galaxy-dev list Vol. 114, Issue 11; This feature is on the Galaxy Trello wish-list). As well, a short-term limitation of the Galaxy user interface workflow editor is that each tool (an encapsulated command line app) must have actual input from one or more other tools in order for it to execute only after the other(s) complete.
 
-[caption: The editor can’t make a tool x’s execution depend on a Report Calc tool’s success unless the RC tool somehow relays input data to tool x].  
+![Figure X - Galaxy Workflow incorporation](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/qc_workflow.png)
 
 Consequently our demonstration Galaxy pipeline workflow - although it has Report Calc tools placed in optimal nexus points - currently carries on to completion even when a Report Calc tool signals failure and causes itself and the workflow result as a whole to be in an error state.  (The Galaxy workflow engine itself apparently supports indirect app dependencies but only by manually editing the workflow specification file.)  
 
