@@ -2,6 +2,31 @@ This example shows how to text-mine every field and table of data within a FastQ
 
 minimal whitespace needs to occur between parameters.
 
+This is the beginning of an example FastQC file on which the program is run:
+
+```
+##FastQC        0.10.1
+>>Basic Statistics      pass
+#Measure        Value   
+Filename        ASM-51_S1_L001_R1_001.fastq.gz  
+File type       Conventional base calls 
+Encoding        Sanger / Illumina 1.9   
+Total Sequences 562152  
+Filtered Sequences      0       
+Sequence length 35-251  
+%GC     38      
+>>END_MODULE
+>>Per base sequence quality     pass
+#Base   Mean    Median  Lower Quartile  Upper Quartile  10th Percentile 90th Percentile
+1       32.82862997908039       33.0    32.0    34.0    32.0    34.0
+2       33.06804921088958       33.0    33.0    34.0    32.0    34.0
+3       33.245504774509385      33.0    33.0    34.0    32.0    34.0
+4       33.33328708249726       34.0    33.0    34.0    32.0    35.0
+5       33.22428275626521       34.0    33.0    34.0    32.0    35.0
+6       36.07157316882267       37.0    37.0    37.0    33.0    37.0
+7       35.53404595198452       37.0    37.0    37.0    33.0    37.0
+```
+
 #####Plain format
 ```
 store( loadFileByName( "FastQC report" ) temp/FastQC ) 
