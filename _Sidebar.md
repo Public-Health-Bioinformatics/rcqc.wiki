@@ -2,5 +2,7 @@
 * [Getting Started](getting-started)
 * [Docs](docs)
 * [QC Metrics](quality-control-metrics-for-assembly-and-annotation)
-* [Recipes](recipes)
+* [Recipes: FastQC report](recipes:-fastqc-report)
+* [Recipes: SPAdes log file](recipes:-spades-log-file)
+* [Recipes: FLASH report](recipes:-fastqc-report)
 * [Wish List](the future)
