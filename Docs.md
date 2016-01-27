@@ -59,7 +59,7 @@ By convention, a pre-defined “report” entity (actually a python dictionary) 
 |**report**|Overall namespace for generated report.|
 |**report/date**|Date and time of report generation.|
 |**report/title**|Title of report, by default “Galaxy Report Calc”.|
-|**report/tool_version**|Version Id of report_calc tool.|
+|**report/tool_version**|Version Id of RCQC tool.|
 |**report/job/status**|Status code that rule(s) set; used to control workflow program flow. |
 |**report/qc/status**|Status code used to declare overall quality rating. |
 
@@ -92,9 +92,9 @@ In order for the RCQC app to extract particular fields or columns of information
 |files/[0..N]|List of all input files.  Each entry is a dictionary (object) having {'file_path':_, 'file_label':_, 'file_type':_} attributes.|
 |file_names/[file label]|A lookup dictionary by file label, whose entries point to corresponding file objects above.  (Note, if two files have the same label, only the most recently-set one will have a lookup entry.)|
 
-For example, when the Galaxy Report Calc tool wrapper invokes report_calc.py, it passes a selected dataset from a user’s current history (e.g. “flash.log”) by supplying the following parameter:
+For example, when the Galaxy Report Calc tool wrapper invokes rcqc.py, it passes a selected dataset from a user’s current history (e.g. “flash.log”) by supplying the following parameter:
 
-    report_calc.py … “/galaxy_data/production1/files/005/dataset_5927.dat:flash.log:txt” ...
+    rcqc.py … “/galaxy_data/production1/files/005/dataset_5927.dat:flash.log:txt” ...
 
 This causes the following data structure to be created:
 
@@ -117,7 +117,7 @@ In the Galaxy Report Calc form one has the option of selecting one or more datas
 
 ####Data file output
 
-report_calc.py’s output file folder path defines where the tool can create output files. Namespace content can be written there in a few file formats (text, HTML, and JSON) as follows.
+rcqc.py’s output file folder path defines where the tool can create output files. Namespace content can be written there in a few file formats (text, HTML, and JSON) as follows.
 
 With **writeFile()**, if content is a location containing text, that is written, otherwise if content is a dictionary, each key-value pair is written out as a tab delimited pair in a line of the file.
 
