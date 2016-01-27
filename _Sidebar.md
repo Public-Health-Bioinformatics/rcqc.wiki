@@ -1,4 +1,5 @@
 * [Home](home) 
+* [Getting Started](getting-started)
 * [Docs](docs)
 * [QC Metrics](quality-control-metrics-for-assembly-and-annotation)
 * [Recipes](recipes)
