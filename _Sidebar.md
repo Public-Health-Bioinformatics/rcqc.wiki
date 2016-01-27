@@ -1,5 +1,5 @@
 * [Home](home) 
 * [Docs](docs)
-* [QC Metrics](assembly-and-annotation-quality-control-metrics)
+* [QC Metrics](quality-control-metrics-for-assembly-and-annotation)
 * [Recipes](recipes)
 * [Wish List](the future)
