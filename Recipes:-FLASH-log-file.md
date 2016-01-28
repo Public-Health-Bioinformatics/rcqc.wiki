@@ -1,4 +1,30 @@
-This code demonstrates the extraction of field data from one "Read combination statistics:" section of a flash log file, and writing the resulting report data structure to both an HTML report and a tab-delimited file.  The last line appends the same HTML report to the content of the tool's output HTML page if one was selected.
+This code demonstrates the extraction of field data from one "Read combination statistics:" section of a flash log file, and writing the resulting report data structure to both an HTML report and a tab-delimited file.  The last line appends the same HTML report to the content of the tool's output HTML page if one was selected.  This is the file the code is working on:
+[FLASH] Starting FLASH v1.2.9
+[FLASH] Fast Length Adjustment of SHort reads
+[FLASH]  
+[FLASH] Input files:
+[FLASH]     /data/irida/data/sequence/30/1/15-2694_S17_L001_R1_001.fastq.gz
+[FLASH]     /data/irida/data/sequence/31/1/15-2694_S17_L001_R2_001.fastq.gz
+[FLASH]  
+[FLASH] Output files:
+[FLASH]     ./out.extendedFrags.fastq
+[FLASH]     ./out.notCombined_1.fastq
+[FLASH]     ./out.notCombined_2.fastq
+[FLASH]     ./out.hist
+[FLASH]     ./out.histogram
+...
+[FLASH]  
+[FLASH] Read combination statistics:
+[FLASH]     Total reads:      298041
+[FLASH]     Combined reads:   182338
+[FLASH]     Uncombined reads: 115703
+[FLASH]     Percent combined: 61.18%
+[FLASH]  
+[FLASH] Writing histogram files.
+[FLASH]  
+[FLASH] FLASH v1.2.9 complete!
+[FLASH] 1.723 seconds elapsed
+```
 
 #####Plain format
 ```
