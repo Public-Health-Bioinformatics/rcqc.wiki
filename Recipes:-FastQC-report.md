@@ -25,7 +25,7 @@ Sequence length 35-251
 7       35.53404595198452       37.0    37.0    37.0    33.0    37.0
 ```
 
-After text-mining, the HTML report below is generated.  It has field labels captured and transformed into camel case.  It can also (if desired) contain the tabular data itself.  
+After text-mining, the HTML report below is generated.  It has field labels captured and transformed into camel case.  It can also (if desired) contain the tabular data itself.  On-screen, the report below expands sections when a user mouses over them.
 
 ![Figure 1 - Rule sections](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/fastqc_report.png)
 #####Plain format
