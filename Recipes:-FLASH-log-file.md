@@ -1,4 +1,5 @@
 This code demonstrates the extraction of field data from one "Read combination statistics:" section of a flash log file, and writing the resulting report data structure to both an HTML report and a tab-delimited file.  The last line appends the same HTML report to the content of the tool's output HTML page if one was selected.  This is the file the code is working on:
+```
 [FLASH] Starting FLASH v1.2.9
 [FLASH] Fast Length Adjustment of SHort reads
 [FLASH]  
