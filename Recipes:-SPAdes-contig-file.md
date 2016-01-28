@@ -26,6 +26,10 @@ CGCTGTATGAGGTGATGCCTGATTGAATAATATGATTCATAGCA
 ```
 
 #####Plain format: reference genome section
+Plain format rules can be entered into the Galaxy RCQC "modify rule section" input directly.
+
+    report_calc.py -H "/galaxy_data/production1/files/006/dataset_6860.dat" -f "/galaxy_data/production1/job_working_directory/004/4704/dataset_6860_files" -i " /galaxy_data/production1/files/005/dataset_5927.dat:flash.log:txt /galaxy_data/production1/files/006/dataset_6472.dat:contigs-all.fasta:fasta " -r "/galaxy_data/production1/files/006/dataset_6825.dat" -e "settings-salmonella,processing" -c "/galaxy_data/production1/job_working_directory/004/4704/tmp6n7dRB"
+
 ```
 store(4857000 report/contigs/reference_genome_size )
 store("serovar Typhimurium LT2" report/contigs/reference_genome )
