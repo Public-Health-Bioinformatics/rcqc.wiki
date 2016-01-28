@@ -25,11 +25,15 @@ Sequence length 35-251
 7       35.53404595198452       37.0    37.0    37.0    33.0    37.0
 ```
 
-After text-mining, the HTML report below is generated.  It has field labels captured and transformed into camel case.  It can also (if desired) contain the tabular data itself.  Note that a parameter is considered numeric if it can be parsed that way - but numbers will be considered strings if quoted.  Textual parameters like "foo" are looked-up to see if they exist in RCQC's variable namespace.  If they don't exist there then they are interpreted as string constants.  (If there is a conflict - if a string parameter is being looked up as a stored variable when it should be a constant, just put it in quotes; otherwise one doesn't really need to use quotes.)
+After text-mining, the HTML report below is generated.  It has field labels captured and transformed into camel case.  It can also (if desired) contain the tabular data itself.  
 
 ![Figure 1 - Rule sections](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/fastqc_report.png)
 #####Plain format
-Note that minimal whitespace needs to occur between parameters.  Parameters are quoted if they are strings that contain brackets or spaces that would confuse their interpretation as such.
+Notes about coding variables and constants:
+* Minimal whitespace needs to occur between parameters.  Commas are not used as delimiters.
+* A parameter is considered numeric if it can be parsed that way - but numbers will be considered strings if quoted.
+* Parameters should be quoted if they are strings that contain brackets or spaces that would confuse their interpretation as such. 
+* Textual parameters like "foo" are looked-up to see if they exist in RCQC's variable namespace.  If they don't exist there then they are interpreted as string constants.  (If there is a conflict - if a string parameter is being looked up as a stored variable when it should be a constant, just put it in quotes; otherwise one doesn't really need to use quotes.)
 
 ```
 store( loadFileByName( "FastQC report" ) temp/FastQC ) 
