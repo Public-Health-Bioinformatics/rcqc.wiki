@@ -20,6 +20,8 @@ writeFile( pageHtml( getHtml( report "My Report Widget" ) ) report.html )
 writeFile( getTabular( report/flash/parameters )  tabular_report.tab ) 
 iconcat( report_html getHtml( report "My Tool Report" ) ) 
 ```
+This corresponds to the following program execution diagram:
+![FLASH file iteration](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/re_function_calls.png)
 
 #####JSON format
 ```
