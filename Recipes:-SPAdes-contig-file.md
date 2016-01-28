@@ -27,16 +27,16 @@ CGCTGTATGAGGTGATGCCTGATTGAATAATATGATTCATAGCA
 
 #####Plain format: reference genome section
 ```
-store(4857000 report/contigs/reference_genome_size)
-store("serovar Typhimurium LT2" report/contigs/reference_genome)
-store(0.1 report/contigs/good_genome_size_ratio)
+store(4857000 report/contigs/reference_genome_size )
+store("serovar Typhimurium LT2" report/contigs/reference_genome )
+store(0.1 report/contigs/good_genome_size_ratio )
 ```
 or
 ```
-store(5324560 report/contigs/reference_genome_size)
+store(5324560 report/contigs/reference_genome_size )
 store("E. coli ATCC 35150 NalR" eport/contigs/reference_genome )
-store(ASM93507v1 report/contigs/reference_genome_assembly)
-store(0.3 report/contigs/good_genome_size_ratio)
+store(ASM93507v1 report/contigs/reference_genome_assembly )
+store(0.3 report/contigs/good_genome_size_ratio )
 ```
 
 #####Plain format: process rule section
@@ -48,7 +48,7 @@ iterate( readFileByName( contigs-all.fasta )
     ) 
 ) 
 
-store( fsum( /contig_lengths ) report/contigs/sample_genome_size ) 
+store( fsum( contig_lengths ) report/contigs/sample_genome_size ) 
 store(  
     ( abs( sample_genome_size - reference_genome_size) / reference_genome_size ) 
     report/contigs/genome_size_ratio 
