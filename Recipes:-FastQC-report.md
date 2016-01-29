@@ -87,7 +87,7 @@ store(
     report/FastQCVersion 
 ) 
 iterate( 
-         regexp( FastQC "<<(?s)(?!END_MODULE)(?P<name>[^\t]+)\t(?P<state>\w+)\n(?P<value>[^>]*)>>;END_MODULE" camelCase ) 
+         regexp( FastQC ">>(?s)(?!END_MODULE)(?P<name>[^\t]+)\t(?P<state>\w+)\n(?P<value>[^>]*)>>END_MODULE" camelCase ) 
          store( report/FastQC_Sections/{iterator/0/name} tmp/fqbase ) 
          store( iterator/0/state {fqbase}/state ) 
          if( 
