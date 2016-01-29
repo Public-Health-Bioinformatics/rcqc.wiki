@@ -26,9 +26,9 @@ CGCTGTATGAGGTGATGCCTGATTGAATAATATGATTCATAGCA
 ```
 
 #####Plain format: reference genome section
-Plain format rules can be entered into the Galaxy RCQC "modify rule section" input directly.
+Plain format rules can be entered into the Galaxy RCQC tool "modify rule section" input directly.
 
-    report_calc.py -H "/galaxy_data/production1/files/006/dataset_6860.dat" -f "/galaxy_data/production1/job_working_directory/004/4704/dataset_6860_files" -i " /galaxy_data/production1/files/005/dataset_5927.dat:flash.log:txt /galaxy_data/production1/files/006/dataset_6472.dat:contigs-all.fasta:fasta " -r "/galaxy_data/production1/files/006/dataset_6825.dat" -e "settings-salmonella,processing" -c "/galaxy_data/production1/job_working_directory/004/4704/tmp6n7dRB"
+    report_calc.py -H "name_of_output_html_file.html" -f "output_folder" -i "contigs-all-like-above.fasta:contigs-all.fasta:fasta " -r "my_rule_file_like_below.json" -e "settings-salmonella,processing"
 
 ```
 store(4857000 report/contigs/reference_genome_size )
@@ -46,7 +46,7 @@ store(0.3 report/contigs/good_genome_size_ratio )
 #####Plain format: process rule section
 ```
 iterate( readFileByName( contigs-all.fasta ) 
-    if( ( getitem( iterator/0/value 0 ) == ">" ) 
+    if( getitem( iterator/0/value 0 ) == ">" 
         append( regexp( iterator/0/value "length_(?P<value>\d+)_" ) 
         report/contigs/contig_lengths ) 
     ) 
@@ -76,27 +76,7 @@ iconcat( report_html getHtml( report "My Tool Report" ) )
 {
     "rulesets": [
         {
-            "name": "settings-salmonella",
-            "rules": [
-                [
-                    "store",
-                    4857000,
-                    "report/contigs/reference_genome_size"
-                ],
-                [
-                    "store",
-                    "serovar Typhimurium LT2",
-                    "report/contigs/reference_genome"
-                ],
-                [
-                    "store",
-                    0.10000000000000001,
-                    "report/contigs/good_genome_size_ratio"
-                ]
-            ]
-        },
-        {
-            "name": "settings-ecoli",
+            "name": "processing",
             "rules": [
                 [
                     "store",
@@ -106,7 +86,7 @@ iconcat( report_html getHtml( report "My Tool Report" ) )
                 [
                     "store",
                     "\"E. coli ATCC 35150 NalR\"",
-                    "report/contigs/reference_genome"
+                    "eport/contigs/reference_genome"
                 ],
                 [
                     "store",
@@ -117,12 +97,7 @@ iconcat( report_html getHtml( report "My Tool Report" ) )
                     "store",
                     0.29999999999999999,
                     "report/contigs/good_genome_size_ratio"
-                ]
-            ]
-        },
-        {
-            "name": "processing",
-            "rules": [
+                ],
                 [
                     "iterate",
                     [
@@ -132,14 +107,12 @@ iconcat( report_html getHtml( report "My Tool Report" ) )
                     [
                         "if",
                         [
-                            [
-                                "getitem",
-                                "iterator/0/value",
-                                0
-                            ],
-                            "==",
-                            ">"
+                            "getitem",
+                            "iterator/0/value",
+                            0
                         ],
+                        "==",
+                        "\">\"",
                         [
                             "append",
                             [
@@ -162,13 +135,11 @@ iconcat( report_html getHtml( report "My Tool Report" ) )
                 [
                     "store",
                     [
+                        "abs",
                         [
-                            "abs",
-                            [
-                                "sample_genome_size",
-                                "-",
-                                "reference_genome_size"
-                            ]
+                            "sample_genome_size",
+                            "-",
+                            "reference_genome_size"
                         ],
                         "/",
                         "reference_genome_size"
@@ -183,8 +154,7 @@ iconcat( report_html getHtml( report "My Tool Report" ) )
                         "good_genome_size_ratio"
                     ],
                     [
-                        "fail",
-                        "report/job/status"
+                        "fail"
                     ]
                 ],
                 [
@@ -223,35 +193,27 @@ iconcat( report_html getHtml( report "My Tool Report" ) )
                 ],
                 [
                     "if",
+                    "N50",
+                    "<",
+                    200000,
                     [
-                        "N50",
-                        "<",
-                        200000
-                    ],
-                    [
-                        "fail",
-                        "report/job/status"
+                        "fail"
                     ]
                 ],
                 [
                     "if",
+                    "N99",
+                    "<",
+                    2000,
                     [
-                        "N99",
-                        "<",
-                        2000
-                    ],
-                    [
-                        "fail",
-                        "report/job/status"
+                        "fail"
                     ]
                 ],
                 [
                     "if",
-                    [
-                        "report/contigs/count",
-                        ">",
-                        200
-                    ],
+                    "report/contigs/count",
+                    ">",
+                    200,
                     [
                         "fail"
                     ]
