@@ -34,7 +34,7 @@ myregexpressions/re_flash_param contains the regular expression as a string cons
 ```
 store( loadFileByName( flash.log ) file/flash/flash_text ) 
 store( 
-    "\[FLASH]\s*(?P<name>\w+[\s\w]*):\\s*(?P<value>[^\n]*)"
+    "\[FLASH]\s*(?P<name>\w+[\s\w]*):\s*(?P<value>[^\n]*)"
     myregexpressions/re_flash_param 
 ) 
 store( 
