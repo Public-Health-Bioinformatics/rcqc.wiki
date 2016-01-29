@@ -78,7 +78,7 @@ The beginning of the equivalent JSON output data looks like:
 #####Plain format
 The program below is executed as follows:
 
-    rcqc.py -H "[path to output HTML report file]" -i "fastqc_report.txt:fastqc_file:txt" -r "[Path to rule file below]"
+    rcqc.py -H "[path to output HTML report file]" -i "fastqc_report.txt:FastQC report:txt" -r "[Path to rule file below]"
 
 ```
 store( loadFileByName( "FastQC report" ) temp/FastQC ) 
