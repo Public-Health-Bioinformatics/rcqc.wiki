@@ -91,7 +91,7 @@ iterate(
          store( report/FastQC_Sections/{iterator/0/name} tmp/fqbase ) 
          store( iterator/0/state {fqbase}/state ) 
          if( 
-             ( not sequenceIncludes( ( basicStatistics overrepresentedSequences ) iterator/0/name ) ) 
+             not( sequenceIncludes( ( basicStatistics overrepresentedSequences ) iterator/0/name ) ) 
              append( 
                  importTabular( iterator/0/value camelCase iif( iterator/0/name == sequenceDuplicationLevels 1 0 ) ) 
                  {fqbase}/table 
