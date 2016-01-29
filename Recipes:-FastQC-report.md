@@ -29,11 +29,9 @@ After text-mining, the HTML report below is generated.  It has field labels capt
 
 ![Figure 1 - Rule sections](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/fastqc_report.png)
 #####Plain format
-Notes about coding variables and constants:
-* Minimal whitespace needs to occur between parameters.  Commas are not used as delimiters.
-* A parameter is considered numeric if it can be parsed that way - but numbers will be considered strings if quoted.
-* Parameters should be quoted if they are strings that contain brackets or spaces that would confuse their interpretation as such.  This is often true of regular expressions.
-* Textual parameters like "foo" are looked-up to see if they exist in RCQC's variable namespace.  If they don't exist there then they are interpreted as string constants.  (If there is a conflict - if a string parameter is being looked up as a stored variable when it should be a constant, just put it in quotes; otherwise one doesn't really need to use quotes.)
+The program below is executed as follows:
+
+    rcqc.py -H "[path to output HTML report file]" -i "fastqc_report.txt:fastqc_file:txt" -r "[Path to rule file below]"
 
 ```
 store( loadFileByName( "FastQC report" ) temp/FastQC ) 
@@ -72,6 +70,12 @@ iterate(
           report.html
     ) 
 ```
+
+Notes about coding variables and constants:
+* Minimal whitespace needs to occur between parameters.  Commas are not used as delimiters.
+* A parameter is considered numeric if it can be parsed that way - but numbers will be considered strings if quoted.
+* Parameters should be quoted if they are strings that contain brackets or spaces that would confuse their interpretation as such.  This is often true of regular expressions.
+* Textual parameters like "foo" are looked-up to see if they exist in RCQC's variable namespace.  If they don't exist there then they are interpreted as string constants.  (If there is a conflict - if a string parameter is being looked up as a stored variable when it should be a constant, just put it in quotes; otherwise one doesn't really need to use quotes.)
 
 #####JSON
 Pretty-printing makes the JSON version look longer but content-wise it is about the same.
