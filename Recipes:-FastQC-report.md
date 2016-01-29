@@ -179,3 +179,48 @@ Pretty-printing makes the JSON version look longer but content-wise it is about 
     ]
 }
 ```
+
+The beginning of the JSON output data looks like:
+```
+{
+    "FastQCVersion": "0.10.1",
+    "FastQC_Sections": {
+        "basicStatistics": {
+            "encoding": "Sanger / Illumina 1.9",
+            "fileType": "Conventional base calls",
+            "filename": "ASM-51_S1_L001_R1_001.fastq.gz",
+            "filteredSequences": 0,
+            "gc": 38,
+            "sequenceLength": "35-251",
+            "state": "pass",
+            "totalSequences": 562152
+        },
+        "kmerContent": {
+            "state": "warn",
+            "table": [
+                {
+                    "ROW_NUM": 0,
+                    "count": 277935,
+                    "maxObsExpPosition": 1,
+                    "obsExpMax": 5.6858630000000003,
+                    "obsExpOverall": 1.9985200000000001,
+                    "sequence": "CTTCT"
+                },
+                {
+                    "ROW_NUM": 1,
+                    "count": 377950,
+                    "maxObsExpPosition": 1,
+                    "obsExpMax": 5.8011730000000004,
+                    "obsExpOverall": 1.6740986,
+                    "sequence": "GTTTT"
+                },
+                {
+                    "ROW_NUM": 2,
+                    "count": 57935,
+                    "maxObsExpPosition": 9,
+                    "obsExpMax": 6.4986762999999996,
+                    "obsExpOverall": 1.6652571,
+                    "sequence": "CCGCG"
+                },
+                ...
+```
