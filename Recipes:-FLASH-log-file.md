@@ -58,54 +58,25 @@ And generates the following report data:
 
 ```
 {
-    "date": "2016-01-30 01:14",
+    "date": "2016-01-29 09:53",
+    "flash": {
+        "parameters": {
+            "combined_reads": 182338,
+            "percent_combined": "61.18%",
+            "total_reads": 298041,
+            "uncombined_reads": 115703
+        }
+    },
     "job": {
         "status": "ok"
     },
     "quality_control": {
         "status": "ok"
     },
-    "table": [
-        {
-            "ROW_NUM": 0,
-            "assembly": "BC13-Kox001",
-            "contigs": 322,
-            "contigsBp": 39,
-            "gc": 55.539999999999999,
-            "l": 34,
-            "largestContig": 413178,
-            "n": 62579,
-            "nSPerKbp": 0.0,
-            "totalLength": 6528417,
-            "totalLengthBp": 5187925
-        },
-        {
-            "ROW_NUM": 1,
-            "assembly": "BC13-Kox002",
-            "contigs": 275,
-            "contigsBp": 38,
-            "gc": 55.549999999999997,
-            "l": 33,
-            "largestContig": 412743,
-            "n": 64364,
-            "nSPerKbp": 0.0,
-            "totalLength": 6508591,
-            "totalLengthBp": 5204060
-        },
-        {
-            "ROW_NUM": 2,
-            "assembly": "BC14-Kox001",
-            "contigs": 194,
-            "contigsBp": 14,
-            "gc": 55.890000000000001,
-            "l": 7,
-            "largestContig": 957106,
-            "n": 355027,
-            "nSPerKbp": 0.0,
-            "totalLength": 5816081,
-            "totalLengthBp": 5549402
-        },
-        ...
+    "title": "Galaxy Report Calc",
+    "tool_version": "0.0.7"
+}
+...
 ```
 #####JSON format
 ```
