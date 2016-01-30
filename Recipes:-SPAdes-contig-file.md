@@ -28,8 +28,6 @@ CGCTGTATGAGGTGATGCCTGATTGAATAATATGATTCATAGCA
 #####Plain format: reference genome section
 Plain format rules can be entered into the Galaxy RCQC tool "modify rule section" input directly.
 
-    report_calc.py -H "name_of_output_html_file.html" -f "output_folder" -i "contigs-all-like-above.fasta:contigs-all.fasta:fasta " -r "my_rule_file_like_below.json" -e "settings-salmonella,processing"
-
 ```
 store(4857000 report/contigs/reference_genome_size )
 store("serovar Typhimurium LT2" report/contigs/reference_genome )
@@ -71,12 +69,37 @@ iconcat( report_html getHtml( report "My Tool Report" ) )
 ```
 
 #####JSON version
+To execute the JSON version - and load the salmonella reference genome specs - one would enter the command line:
+
+    rcqc.py -H "name_of_output_html_file.html" -f "output_folder" -i "contigs-all-like-above.fasta:contigs-all.fasta:fasta " -r "my_rule_file_like_below.json" -e "settings-salmonella,processing"
+
+Note the "contigs-all.fasta" file reference, which is also the same label that the code below uses to reference that file.
 ```
 
 {
     "rulesets": [
         {
-            "name": "processing",
+            "name": "settings-salmonella",
+            "rules": [
+                [
+                    "store",
+                    4857000,
+                    "report/contigs/reference_genome_size"
+                ],
+                [
+                    "store",
+                    "serovar Typhimurium LT2",
+                    "report/contigs/reference_genome"
+                ],
+                [
+                    "store",
+                    0.10000000000000001,
+                    "report/contigs/good_genome_size_ratio"
+                ]
+            ]
+        },
+        {
+            "name": "settings-ecoli",
             "rules": [
                 [
                     "store",
@@ -85,8 +108,8 @@ iconcat( report_html getHtml( report "My Tool Report" ) )
                 ],
                 [
                     "store",
-                    "\"E. coli ATCC 35150 NalR\"",
-                    "eport/contigs/reference_genome"
+                    "E. coli ATCC 35150 NalR",
+                    "report/contigs/reference_genome"
                 ],
                 [
                     "store",
@@ -97,7 +120,12 @@ iconcat( report_html getHtml( report "My Tool Report" ) )
                     "store",
                     0.29999999999999999,
                     "report/contigs/good_genome_size_ratio"
-                ],
+                ]
+            ]
+        },
+        {
+            "name": "processing",
+            "rules": [
                 [
                     "iterate",
                     [
