@@ -3,6 +3,6 @@
 * [Docs](docs)
 * [QC Metrics](quality-control-metrics-for-assembly-and-annotation)
 * [Recipes: FastQC report](https://github.com/Public-Health-Bioinformatics/rcqc/wiki/Recipes:-FastQC-report)
-* [Recipes: SPAdes contig file](https://github.com/Public-Health-Bioinformatics/rcqc/wiki/Recipes:-SPAdes-contig-file)
 * [Recipes: FLASH log file](https://github.com/Public-Health-Bioinformatics/rcqc/wiki/Recipes:-FLASH-log-file)
+* [Recipes: SPAdes contig file](https://github.com/Public-Health-Bioinformatics/rcqc/wiki/Recipes:-SPAdes-contig-file)
 * [Wish List](wish-list)
