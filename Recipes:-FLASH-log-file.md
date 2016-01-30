@@ -50,6 +50,8 @@ writeFile( pageHtml( getHtml( report "My Report Widget" ) ) report.html )
 writeFile( getTabular( report/flash/parameters )  tabular_report.tab ) 
 iconcat( report_html getHtml( report "My Tool Report" ) ) 
 ```
+That code produces a report:
+![Figure 2 - Rule section selection](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/flash_report.png)
 
 #####JSON format
 ```
