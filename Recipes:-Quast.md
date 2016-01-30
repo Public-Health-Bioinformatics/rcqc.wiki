@@ -1,6 +1,10 @@
-```
-All statistics are based on contigs of size >= 500 bp, unless otherwise noted (e.g., "# contigs (>= 0 bp)" and "Total length (>= 0 bp)" include all contigs).
+NOTE: IN DEVELOPMENT:  FROM THIS EXAMPLE WE SEE BETTER FIELD DETECTION NEEDS TO OCCUR WITH TABULAR DATA.
 
+#####Example Data
+Below is a listing of the quast32_transposed_example.tsv data:
+
+As the Quast report says, 'All statistics are based on contigs of size >= 500 bp, unless otherwise noted (e.g., "# contigs (>= 0 bp)" and "Total length (>= 0 bp)" include all contigs).'
+```
 Assembly	# contigs (>= 0 bp)	# contigs (>= 1000 bp)	# contigs (>= 5000 bp)	# contigs (>= 10000 bp)	# contigs (>= 25000 bp)	# contigs (>= 50000 bp)	Total length (>= 0 bp)	Total length (>= 1000 bp)	Total length (>= 5000 bp)	Total length (>= 10000 bp)	Total length (>= 25000 bp)	Total length (>= 50000 bp)	# contigs	Largest contig	Total length	GC (%)	N50	N75	L50	L75	# N's per 100 kbp
 BC13-Kox001	520	139	98	80	57	39	6608079	6421862	6332374	6195973	5827096	5187925	322	413178	6528417	55.54	120161	62579	16	34	0.00
 BC13-Kox002	442	137	97	79	56	38	6573546	6428125	6342233	6205426	5850783	5204060	275	412743	6508591	55.55	120158	64364	16	33	0.00
@@ -11,5 +15,54 @@ BC14-Kox004	140	50	35	33	30	24	6056651	6018111	5990299	5975726	5926233	5720099	7
 
 ```
 
+This gets converted to:
+![Quast Report]()
+
+#####Plain format
 ```
+store (loadFileByName( Quast_report) data )
+append ( importTabular( data camelCase) report/table )
+writeFile ( pageHtml( getHtml(report) "Quast Report" ) "Quast_report.html")
+
+```
+#####JSON format
+```
+{
+    "rulesets": [
+        {
+            "name": "processing",
+            "rules": [
+                [
+                    "store",
+                    [
+                        "loadFileByName",
+                        "Quast_report"
+                    ],
+                    "data"
+                ],
+                [
+                    "append",
+                    [
+                        "importTabular",
+                        "data",
+                        "camelCase"
+                    ],
+                    "report/table"
+                ],
+                [
+                    "writeFile",
+                    [
+                        "pageHtml",
+                        [
+                            "getHtml",
+                            "report"
+                        ],
+                        "\"Quast Report\""
+                    ],
+                    "\"Quast_report.html\""
+                ]
+            ]
+        }
+    ]
+}
 ```
