@@ -12,7 +12,6 @@ Assembly # contigs (>= 0 bp) # contigs (>= 1000 bp) # contigs (>= 5000 bp) # con
 6-Kox004 140 50 35 33 30 24 6056651 6018111 5990299 5975726 5926233 5720099 73 1087426 6032051 54.98 329844 168769 7 13 0.00
 
 ```
-
 This gets converted to Json data:
 ```
 {
@@ -55,6 +54,8 @@ This gets converted to Json data:
             "contigs": 275,
          ...
 ```
+and an HTML report:
+![Quast report](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/Quast_report.png)
 
 #####Plain format
 ```
