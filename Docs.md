@@ -38,6 +38,7 @@ Determining how much algorithmic prowess an RC language should have - versus how
 Sections of a rule file can be executed at desired points in a workflow.  The screenshot below partly reveals three sections of a rule file: “settings-salmonella”, “settings-ecoli”, and “processing”.  If a workflow is being given a salmonella sample, then the “settings-salmonella” section would be set to execute, followed by the general “processing” ruleset.  ![Figure 1 - Rule sections](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/rule_list.png)
 
 The Report Calc form’s “Rule section execution” selection(s) control this; the command line app also has the same control parameter. 
+
 ![Figure 2 - Rule section selection](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/rule_sections.png)
 
 Rules in a section are executed in order.  However, before we detail the rule format, we need to describe the namespace of variables that rules access.
