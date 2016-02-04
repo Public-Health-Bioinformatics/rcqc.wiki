@@ -37,7 +37,7 @@ Determining how much algorithmic prowess an RC language should have - versus how
 
 Sections of a rule file can be executed at desired points in a workflow.  The screenshot below partly reveals three sections of a rule file: “settings-salmonella”, “settings-ecoli”, and “processing”.  If a workflow is being given a salmonella sample, then the “settings-salmonella” section would be set to execute, followed by the general “processing” ruleset.  ![Figure 1 - Rule sections](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/rule_list.png)
 
-The Report Calc form’s “Rule section execution” selection(s) control this; the command line app also has the same control parameter. 
+The Galaxy RCQC form’s “Rule section execution” selection(s) control this; the command line app also has the same control parameter. 
 
 ![Figure 2 - Rule section selection](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/rule_sections.png)
 
@@ -45,21 +45,21 @@ Rules in a section are executed in order.  However, before we detail the rule fo
 
 ####Namespace
 
-The Report Calc namespace is used by rules to access and set its own in-memory data structure.  The namespace syntax is a variation on the familiar file system **x/y/z** style location path in which each level in a hierarchy is separated by a forward slash.  Any variable can be saved to a namespace location since each branch of this hierarchy is a (python) dictionary supporting alphanumeric names, or is a python list of items.  When assigning a value, for example, stating “store(4857000 report/contigs/reference_genome_size)”, any heretofore missing path level, e.g “contigs/”, is created as a dictionary.  Python dictionary keys allow any string, so this accommodates keys that contain dashes, periods, spaces and semicolons (but we disallow forward slashes because of their use in the namespace syntax).  This conveniently allows most text labels and their values to be copied directly from text files.
+The Report Calc for Quality Control namespace is used by rules to access and set its own in-memory data structure.  The namespace syntax is a variation on the familiar file system **x/y/z** style location path in which each level in a hierarchy is separated by a forward slash.  Any variable can be saved to a namespace location since each branch of this hierarchy is a (python) dictionary supporting alphanumeric names, or is a python list of items.  When assigning a value, for example, stating “store(4857000 report/contigs/reference_genome_size)”, any heretofore missing path level, e.g “contigs/”, is created as a dictionary.  Python dictionary keys allow any string, so this accommodates keys that contain dashes, periods, spaces and semicolons (but we disallow forward slashes because of their use in the namespace syntax).  This conveniently allows most text labels and their values to be copied directly from text files.
 
 ####Top-level namespaces
 
-A top-level namespace location is a Report Calc namespace location that doesn’t have any forward slashes (“/”) in it.  One can have as many top-level locations (variables) as desired, but for clarity, they should be named so as not to be confused with function names (like “pow” or “add”).  
+A top-level namespace location is a RCQC namespace location that doesn’t have any forward slashes (“/”) in it.  One can have as many top-level locations (variables) as desired, but for clarity, they should be named so as not to be confused with function names (like “pow” or “add”).  
 
 ####Namespace: report
 
-By convention, a pre-defined “report” entity (actually a python dictionary) exists at the top level.  It has a few preset keys for the report’s date, title and job or quality control status. Report Calc rules can add more key-value pairs to this structure to document a job’s quality control status. 
+By convention, a pre-defined “report” entity (actually a python dictionary) exists at the top level.  It has a few preset keys for the report’s date, title and job or quality control status. RCQC rules can add more key-value pairs to this structure to document a job’s quality control status. 
 
 |Location|Use|
 | ------ | ----------- |
 |**report**|Overall namespace for generated report.|
 |**report/date**|Date and time of report generation.|
-|**report/title**|Title of report, by default “Galaxy Report Calc”.|
+|**report/title**|Title of report, by default “RCQC Quality Control Report”.|
 |**report/tool_version**|Version Id of RCQC tool.|
 |**report/job/status**|Status code that rule(s) set; used to control workflow program flow. |
 |**report/qc/status**|Status code used to declare overall quality rating. |
@@ -86,14 +86,14 @@ If the tailing **z** part of a location is unique, one can use that instead of t
 
 ####Data file input
 
-In order for the RCQC app to extract particular fields or columns of information from a text file, it must first receive basic information on each file so that it is easy to reference within rules. Report Calc’s command line app receives each file’s path file reference (relative or absolute), file label and file type (suffix) information. These are entered into the namespace as follows:
+In order for the RCQC app to extract particular fields or columns of information from a text file, it must first receive basic information on each file so that it is easy to reference within rules. RCQC’s command line app receives each file’s path file reference (relative or absolute), file label and file type (suffix) information. These are entered into the namespace as follows:
 
 |Location|Use|
 | ------ | --- |
 |files/[0..N]|List of all input files.  Each entry is a dictionary (object) having {'file_path':_, 'file_label':_, 'file_type':_} attributes.|
 |file_names/[file label]|A lookup dictionary by file label, whose entries point to corresponding file objects above.  (Note, if two files have the same label, only the most recently-set one will have a lookup entry.)|
 
-For example, when the Galaxy Report Calc tool wrapper invokes rcqc.py, it passes a selected dataset from a user’s current history (e.g. “flash.log”) by supplying the following parameter:
+For example, when the Galaxy RCQC tool wrapper invokes rcqc.py, it passes a selected dataset from a user’s current history (e.g. “flash.log”) by supplying the following parameter:
 
     rcqc.py … “/galaxy_data/production1/files/005/dataset_5927.dat:flash.log:txt” ...
 
@@ -106,13 +106,13 @@ This causes the following data structure to be created:
 |files/0/file_type|txt|
 |file_names/flash.log|=> files/0|
 
-Now that Report Calc has the basic file system information, a RC rule can use **loadFileByName(flash.log)** to load a file’s entire contents into a namespace location, or it can use **readFileByName(flash.log)** to iterate through a file’s contents line by line (this is covered in Iterators section).  Providing the file type allows us to avoid having to sniff the file to determine whether it should be read in as JSON data, or text data.  
+Now that RCQC has the basic file system information, a RC rule can use **loadFileByName(flash.log)** to load a file’s entire contents into a namespace location, or it can use **readFileByName(flash.log)** to iterate through a file’s contents line by line (this is covered in Iterators section).  Providing the file type allows us to avoid having to sniff the file to determine whether it should be read in as JSON data, or text data.  
 
 The following example rule looks up the “flash.log” file in the top-level file_names/ list, retrieves its file path, and reads all its text from disk into the namespace “file/flash/flash_text” location:
  
     store( loadFileByName(flash.log) file/flash/flash_text)
 
-In the Galaxy Report Calc form one has the option of selecting one or more datasets individually from one’s history.  A data collection can also be selected - this causes a comma-delimited list of all the files within the collection to be provided in the above [file path:file label:file type] format; these specs are then loaded into the files and file_names locations.
+In the Galaxy RCQC form there is the option of selecting one or more datasets individually from one’s history.  A data collection can also be selected - this causes a comma-delimited list of all the files within the collection to be provided in the above [file path:file label:file type] format; these specs are then loaded into the files and file_names locations.
 
 ![Figure X - Galaxy file input](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/file_input.png)
 
@@ -138,17 +138,17 @@ The **getHtml()** function converts any dictionary or list data structure to a p
 
 ####Report daisy-chain
 
-In order to easily daisy-chain RCQC output so that particular instances of it can contribute to a larger process report, RCQC has the simple option of outputting everything in the **report/** namespace, including all subordinate dictionaries and arrays of values, to an output JSON file labeled “**Report Calc - JSON**”.  In Galaxy this is accessed via 
+In order to easily daisy-chain RCQC output so that particular instances of it can contribute to a larger process report, RCQC has the simple option of outputting everything in the **report/** namespace, including all subordinate dictionaries and arrays of values, to an output JSON file labeled “**rcqc_json**”.  In Galaxy this is accessed via 
 
 ![Figure X - Providing JSON report output to subsequent RCQC apps](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/file_output_report.png)
 
 In the Galaxy workflow editor this file can be selected as an input of a subsequent RC tool instance; to then load that tool’s report data from the previous tool’s, one must add this rule: 
 
-    store(loadFileByName(“Report Calc - JSON”) report)
+    store(loadFileByName(“rcqc_json”) report)
 
 ####Rule syntax
 
-So far, the rule syntax has been presented as a simple “*function(parameter …)*” form as displayed in the Galaxy Report Calc Tool.  There, for visual and data entry simplicity, function parameters are separated with whitespace, not commas, and quotes only need to be around string parameters that could be misinterpreted as functions or sets of parameters (i.e. they have parentheses or spaces in them).  It takes a slight transformation to get the Galaxy tool’s rule format converted into Report Calc’s native JSON **rule file** format, where each function is coded as an array of [function parameter …] in prefix (aka Polish) notation.  The example below shows part of a rule file with initialization sections for Salmonella and E-coli samples that set-up QC parameters pertinent to those genomes, followed by a processing section ruleset.  One can see that while numeric data should not be quoted in JSON, string data must be.
+So far, the rule syntax has been presented as a simple “*function(parameter …)*” form as displayed in the Galaxy RCQC Tool.  There, for visual and data entry simplicity, function parameters are separated with whitespace, not commas, and quotes only need to be around string parameters that could be misinterpreted as functions or sets of parameters (i.e. they have parentheses or spaces in them).  It takes a slight transformation to get the Galaxy tool’s rule format converted into RCQC’s native JSON **rule file** format, where each function is coded as an array of [function parameter …] in prefix (aka Polish) notation.  The example below shows part of a rule file with initialization sections for Salmonella and E-coli samples that set-up QC parameters pertinent to those genomes, followed by a processing section ruleset.  One can see that while numeric data should not be quoted in JSON, string data must be.
 
     {"rulesets": [
         {  "name": "settings-salmonella",
@@ -319,7 +319,7 @@ The above figure shows a variation on the previous regexp() example.  Basically 
 
 function begins with a call to regexp() which calls readFileByName(), which returns a line of the text file, which gets matched for name and value text, which gets stored in the report namespace, and so on for the next call. 
 
-**store()** is handy where every line of the iterator it is processing leads to saving a value to a location.  If some conditional needs to determine whether something is store() or not, then we need to use **iterate([iterator] [fn1] [fn2] …)**, which is similar to python’s “*for item in iterable_object*” construct.  iterate() shares the dictionary results of its first parameter (an iterator function) to one or more remaining functions.  To do this, Report Calc manages a top-level **iterator** namespace location which provides the current dictionary for each executing iterator, distinguished by its function call depth.  In this way functions imbedded at a lower depth can make reference to one of their caller’s iterator dictionaries.  For example, if “iterate()” is the first function in a rule, its depth is 0, and so the dictionary yielded by its iterator is available as “**iterate/0**”.
+**store()** is handy where every line of the iterator it is processing leads to saving a value to a location.  If some conditional needs to determine whether something is store() or not, then we need to use **iterate([iterator] [fn1] [fn2] …)**, which is similar to python’s “*for item in iterable_object*” construct.  iterate() shares the dictionary results of its first parameter (an iterator function) to one or more remaining functions.  To do this, RCQC manages a top-level **iterator** namespace location which provides the current dictionary for each executing iterator, distinguished by its function call depth.  In this way functions imbedded at a lower depth can make reference to one of their caller’s iterator dictionaries.  For example, if “iterate()” is the first function in a rule, its depth is 0, and so the dictionary yielded by its iterator is available as “**iterate/0**”.
 
 Consider the extraction of a list of contig lengths from a fasta assembly file below.  
 
@@ -350,19 +350,19 @@ The total length of all contigs can be calculated using python’s fsum(), which
 
 ###Interpreter
 
-Minimally, the Report Calc command line interpreter **rcqc.py** receives a file path for writing its progress log to, one output file folder for writing report items to, and a list of input files to text-mine:
+Minimally, the RCQC command line interpreter **rcqc.py** receives a file path for writing its progress log to, one output file folder for writing report items to, and a list of input files to text-mine:
 
     rcqc.py [output log file path] [output file folder path] [input files]
 
 Usually one also specifies a rule file to execute, and/or rule variations (the loaded ruleset is modified before rule execution of course).  
 
-For each function in the executable section of a rule file, Report Calc (usually) first evaluates each of the function’s parameters, and then it hands them and the function over to Python to evaluate.  When a parameter is evaluated:
+For each function in the executable section of a rule file, RCQC (usually) first evaluates each of the function’s parameters, and then it hands them and the function over to Python to evaluate.  When a parameter is evaluated:
 
 * If it is a textual reference to a namespace value, that value is looked up and returned as the parameter’s value.
 * If it is a textual or numeric constant or boolean, there is no more work to do.
 * If the parameter is an array that begins with a function name, the parameter is itself evaluated as a function, and the result is returned as the parameter’s value.
 
-Report Calc then evaluates the next parameter of the current function, etc.  The interpreter’s performance has not been of concern since it is usually a small fraction of the data-processing profile (assuming no creative uses of the RC system to actually process the data itself).
+RCQC then evaluates the next parameter of the current function, etc.  The interpreter’s performance has not been of concern since it is usually a small fraction of the data-processing profile (assuming no creative uses of the RC system to actually process the data itself).
 
 ####Error reporting
 
@@ -376,11 +376,12 @@ The Galaxy workflow engine v15.10 performs some job and file system state validi
 
 ![Figure X - Galaxy Workflow incorporation](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/qc_workflow.png)
 
-Consequently our demonstration Galaxy pipeline workflow - although it has Report Calc tools placed in optimal nexus points - currently carries on to completion even when a Report Calc tool signals failure and causes itself and the workflow result as a whole to be in an error state.  (The Galaxy workflow engine itself apparently supports indirect app dependencies but only by manually editing the workflow specification file.)  
+#DRAFT
+*Consequently our demonstration Galaxy pipeline workflow - although it has RCQC tools placed in optimal nexus points - currently carries on to completion even when a RCQC tool signals failure and causes itself and the workflow result as a whole to be in an error state.  (The Galaxy workflow engine itself apparently supports indirect app dependencies but only by manually editing the workflow specification file.) * 
 
 Note that job halt decisions could be programmed to occur only after a subsequent summary report is assembled simply by having preliminary report apps set some other namespace state variable, e.g. “store(FAIL report/final_status)”.
 
-With respect to Galaxy workflow processing, Report Calc isn’t currently suited to moving appropriate files in place or to connecting other tools dynamically to datasets (e.g. the right reference genome file needs to be in place before execution).  Report Calc’s forte is to control the appropriate parameter details that should be applied to a workflow/pathogen combination.
+With respect to Galaxy workflow processing, RCQC isn’t currently suited to moving appropriate files in place or to connecting other tools dynamically to datasets (e.g. the right reference genome file needs to be in place before execution).  RCQC’s forte is to control the appropriate parameter details that should be applied to a workflow/pathogen combination.
 
 ###Other top-level namespace locations
 
@@ -390,7 +391,7 @@ With respect to Galaxy workflow processing, Report Calc isn’t currently suited
 | name_index/[variable name] | A dictionary used to lookup namespace locations based on last (z) key of an x/y/z reference path.  If more than one path end in the same variable name, the latest path used in the store() function becomes the lookup. |
 | rulesets/[section object] | List of rule sections.  MOVE THIS OUT OF NAMESPACE? |
 | rule_index/[location] | Mapping of location key to store() rule (by most recent use).   |
-| report_html | This location contains an HTML string that receives links to each output file referenced in a writeFile() command, i.e. each file in the output folder that was generated by Report Calc.  A user defined command can add html contents to this area, for example by adding an html report widget.  |
+| report_html | This location contains an HTML string that receives links to each output file referenced in a writeFile() command, i.e. each file in the output folder that was generated by RCQC.  A user defined command can add html contents to this area, for example by adding an html report widget.  |
 
 
 ###Notes:
