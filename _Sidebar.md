@@ -5,5 +5,6 @@
 * [Recipe: FastQC report](https://github.com/Public-Health-Bioinformatics/rcqc/wiki/Recipes:-FastQC-report)
 * [Recipe: FLASH log file](https://github.com/Public-Health-Bioinformatics/rcqc/wiki/Recipes:-FLASH-log-file)
 * [Recipe: Quast report](https://github.com/Public-Health-Bioinformatics/rcqc/wiki/Recipes:-Quast)
+* [Recipe: CheckM report](https://github.com/Public-Health-Bioinformatics/rcqc/wiki/Recipe:-CheckM-report)
 * [Recipe: SPAdes contig file](https://github.com/Public-Health-Bioinformatics/rcqc/wiki/Recipes:-SPAdes-contig-file)
 * [Wish List](wish-list)
