@@ -67,6 +67,8 @@ Converting this data yeilds:
             "binId": "Sample______73",
             ...
 ```
+Which is converted into the following HTML report:
+![CheckM report](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/CheckM_report.png)
 
 ##### Plain format
 Note that we have to use the parseFixedWidth() function to extract field data and appropriate column headers from a fixed-width field data file.  This function assumes column labels are centred and that each label is separated from the next by at least 2 spaces. 
