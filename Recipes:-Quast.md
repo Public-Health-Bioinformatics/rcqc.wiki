@@ -1,5 +1,3 @@
-NOTE: IN DEVELOPMENT:  FROM THIS EXAMPLE WE SEE BETTER FIELD DETECTION NEEDS TO OCCUR WITH TABULAR DATA.
-
 #####Example Data
 Below is a listing of the quast32_transposed_example.tsv data:
 
@@ -15,8 +13,48 @@ Assembly # contigs (>= 0 bp) # contigs (>= 1000 bp) # contigs (>= 5000 bp) # con
 
 ```
 
-This gets converted to:
-![Quast Report]()
+This gets converted to Json data:
+```
+{
+    "date": "2016-02-04 03:29",
+    "job": {
+        "status": "ok"
+    },
+    "quality_control": {
+        "status": "ok"
+    },
+    "table": [
+        {
+            "ROW_NUM": 0,
+            "assembly": "1-Kox001",
+            "contigs": 322,
+            "contigs0Bp": 520,
+            "contigs10000Bp": 80,
+            "contigs1000Bp": 139,
+            "contigs25000Bp": 57,
+            "contigs50000Bp": 39,
+            "contigs5000Bp": 98,
+            "gc": 55.539999999999999,
+            "l50": 16,
+            "l75": 34,
+            "largestContig": 413178,
+            "n50": 120161,
+            "n75": 62579,
+            "nSPer100Kbp": 0.0,
+            "totalLength": 6528417,
+            "totalLength0Bp": 6608079,
+            "totalLength10000Bp": 6195973,
+            "totalLength1000Bp": 6421862,
+            "totalLength25000Bp": 5827096,
+            "totalLength50000Bp": 5187925,
+            "totalLength5000Bp": 6332374
+        },
+        {
+            "ROW_NUM": 1,
+            "assembly": "2-Kox002",
+            "contigs": 275,
+         ...
+```
 
 #####Plain format
 ```
