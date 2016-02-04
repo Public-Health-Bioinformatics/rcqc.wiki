@@ -28,7 +28,7 @@ CGCTGTATGAGGTGATGCCTGATTGAATAATATGATTCATAGCA
 ```
 
 #####Plain format: reference genome section
-Plain format rules can be entered into the Galaxy RCQC tool "modify rule section" input directly.
+The following rules set up parameters for example salmonella and E-coli reference genomes.  They can be entered into the Galaxy RCQC tool "modify rule section" input directly, or, as shown in the JSON file below, can be given their own named rule section that can be selected for execution at run-time.
 
 ```
 store(4857000 report/contigs/reference_genome_size )
