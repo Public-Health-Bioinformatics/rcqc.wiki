@@ -15,3 +15,54 @@
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ```
+##### Plain format
+Note that we have to use the parseFixedWidth() function to extract field data and appropriate column headers from a fixed-width field data file.  This function assumes column labels are centred and that each label is separated from the next by at least 2 spaces. 
+```
+store (loadFileByName( checkm_markers.txt) data )
+append ( importTabular( parseFixedWidth(data) camelCase) report/table )
+writeFile ( pageHtml( getHtml(report) "CheckM Report" ) "checkm_report.html")
+```
+##### JSON format
+```
+{
+    "rulesets": [
+        {
+            "name": "processing",
+            "rules": [
+                [
+                    "store",
+                    [
+                        "loadFileByName",
+                        "checkm_markers.txt"
+                    ],
+                    "data"
+                ],
+                [
+                    "append",
+                    [
+                        "importTabular",
+                        [
+                            "parseTabular",
+                            "data"
+                        ],
+                        "camelCase"
+                    ],
+                    "report/table"
+                ],
+                [
+                    "writeFile",
+                    [
+                        "pageHtml",
+                        [
+                            "getHtml",
+                            "report"
+                        ],
+                        "\"CheckM Report\""
+                    ],
+                    "\"checkm_report.html\""
+                ]
+            ]
+        }
+    ]
+}
+```
