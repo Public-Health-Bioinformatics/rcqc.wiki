@@ -41,7 +41,7 @@ We used http://www.easyrdf.org/converter to obtain the ontology-coded data’s R
         <ns0:GenEpiO_0001562 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ASM93507v1</ns0:GenEpiO_0001562>
         <ns0:GenEpiO_0001563 rdf:datatype="http://www.w3.org/2001/XMLSchema#double">1.3315053262617E-1</ns0:GenEpiO_0001563>
         <ns0:GenEpiO_0001564 rdf:datatype="http://www.w3.org/2001/XMLSchema#double">3.0E-1</ns0:GenEpiO_0001564>       <ns0:GenEpiO_0001569 rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">427122</ns0:GenEpiO_0001569>
-    <ns0:GenEpiO_0001570 rdf:datatype="http://www.w3.org/2001/XMLSchema#double">8.542440000000001E3</ns0:GenEpiO_0001570></rdf:Description>
+        <ns0:GenEpiO_0001570 rdf:datatype="http://www.w3.org/2001/XMLSchema#double">8.542440000000001E3</ns0:GenEpiO_0001570></rdf:Description>
     </ns0:SO_0001462>
   </rdf:Description>
 </rdf:RDF>
