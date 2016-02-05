@@ -219,6 +219,7 @@ A sample of the available built-in python math and string functions is shown bel
 |sequences: a + b|concat(a b)|
 
 **Logical Operators**
+
 | Infix | Prefix |
 | --- | --- |
 |a == b|eq(a b)|
