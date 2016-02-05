@@ -14,7 +14,7 @@ Running the Galaxy RCQC Tool is an easy way to get started with scriptwriting be
 
     store( "hello world!" report/variable)
 
-RCQC's rules interact with a hierarchic namespace of variables and data structures that you set up.  The "report/" namespace is a little bit special because RCQC has for convenience an option (or command line flag) that will trigger the writing of this namespace's content directly out to an output file in JSON format. 
+RCQC's rules interact with a hierarchic namespace of variables and data structures that you set up.  The "report/" namespace is a little bit special because RCQC has for convenience an option (or command line flag) that will trigger the writing of this namespace's content directly out to an output file in JSON format.  "report/" is loaded up with a few fields that indicate the report title, RCQC version, time of generation, and job and quality control status.  
 
 Running the tool above then leads to this output JSON:
 ```
