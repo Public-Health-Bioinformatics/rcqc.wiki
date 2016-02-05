@@ -1,3 +1,4 @@
+The RCQC interpreter's output JSON report for quality control can be easily augmented with references to ontology terms.  We have been adding terms to the [GenEpiO](https://github.com/Public-Health-Bioinformatics/IRIDA_ontology) ontology to cover QC metrics like N50 and contig length checks - to see for example if an assembly's contigs are too small for protein recognition, or if the assembly size doesn't match a reference genome size well enough.  The [JSON-LD](http://json-ld.org) (linked data) is perfect for this kind of annotation.  One simply adds a "@context" JSON element to the report, and within that each report term can be mapped to its ontology equivalent:
 ```
 {
   "@context": {"contigs": "http://purl.obolibrary.org/obo/SO_0001462",
