@@ -28,7 +28,7 @@ CGCTGTATGAGGTGATGCCTGATTGAATAATATGATTCATAGCA
 ```
 Processing this with script below yields the HTML report:
 
-![Contig Analysis](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/SPAdes_report.png)
+![Contig Analysis](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/contigs_report.png)
 
 The JSON report data follows.  See the [Ontology for Quality Control](ontology-for-quality-control) page to see how it can be marked up for standardized data in the GenEpiO ontology.
 ```
