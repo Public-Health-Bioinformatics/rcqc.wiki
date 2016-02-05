@@ -27,7 +27,7 @@ The RCQC interpreter's output JSON report for quality control can be easily augm
 }
 ```
 
-The above report can then be transformed (using server side code, e.g. with https://github.com/RDFLib/rdflib-jsonld, or using e.g. [EasyRDF](http://www.easyrdf.org/converter) ) to obtain the ontology-coded data’s RDF equivalent.  (No attention has been paid to providing the report record itself with an identifier). 
+The above report can then be transformed (e.g. using server side code like https://github.com/RDFLib/rdflib-jsonld, or using online [EasyRDF](http://www.easyrdf.org/converter) ) to obtain the ontology-coded data’s RDF equivalent.  (No attention has been paid to providing the report record itself with an identifier). 
 
 ```
 <?xml version="1.0" encoding="utf-8" ?>
