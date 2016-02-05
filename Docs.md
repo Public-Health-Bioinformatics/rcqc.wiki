@@ -25,7 +25,9 @@
 ***
 ###Installation
 
-... Coming Soon
+This is a regular python 2.6/2.7 script; it has a few dependencies: dateutils and pyparsing, both of which can be installed using pip.  This script relies on the rcqc_functions/rcqc_functions.py script in its main folder.  
+
+The app will be available as the Galaxy RCQC tool in the main [toolshed.g2.bx.psu.edu](toolshed.g2.bx.psu.edu)
 
 ###Rule language
 
