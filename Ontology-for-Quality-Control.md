@@ -31,8 +31,7 @@ The above report can then be transformed (using server side code, or using e.g. 
 
 ```
 <?xml version="1.0" encoding="utf-8" ?>
-<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-         xmlns:ns0="http://purl.obolibrary.org/obo/">
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:ns0="http://purl.obolibrary.org/obo/">
   <rdf:Description rdf:nodeID="genid1">
     <ns0:SO_0001462>
       <rdf:Description>
