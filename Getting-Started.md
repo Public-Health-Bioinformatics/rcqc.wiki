@@ -1,10 +1,19 @@
 ###Installation
 
-This is a regular python 2.6/2.7 script; it has a few dependencies: dateutils and pyparsing, both of which can be installed using pip.  This script relies on the rcqc_functions/rcqc_functions.py script in its main folder.  
+This is a regular python 2.6/2.7 script; it has a few dependencies: dateutils and pyparsing, both of which can be installed using pip.  This app also relies on the rcqc_functions/rcqc_functions.py script in its main folder.  
 
-The app will be available as the Galaxy RCQC tool in the main http://toolshed.g2.bx.psu.edu .
+The app will be available as the Galaxy RCQC tool in the main http://toolshed.g2.bx.psu.edu .  For now it can be installed via this site's github archive.
 
 (In the future we may also require rdflib-jsonld to enable JSON-LD encoded ontology terms to steer conversion into RDF format). 
 
 ###Hello World
-...coming soon. ...
+
+Running the Galaxy RCQC Tool is an easy way to get started with scriptwriting because one can begin with an empty ruleset, and enter rules in the simple "function(parameter1 parameter2 ...)" syntax in the "Modify Rule Section".  The alternative is to code a JSON file that contains the equivalent functions which is shown later.  We'll start with using the Galaxy tool and its simple rule entry syntax:
+
+    store( "hello world!" report/variable)
+
+RCQC's rules interact with a hierarchic namespace of variables and data structures that you set up.  The "report/" namespace is a little bit special because RCQC has for convenience an option (or command line flag) that will trigger the writing of this namespace's content directly out to an output file in JSON format. 
+
+Running the tool above then leads to this output JSON:
+
+{ 
