@@ -26,7 +26,80 @@ CATCTACGGCGGAGACATAGATCAATGCGCTACCGGTGGGCGCTTTATCTGTTTGATACG
 CGCTGTATGAGGTGATGCCTGATTGAATAATATGATTCATAGCA
 ...
 ```
+Processing this with script below yields the HTML report:
 
+![Contig Analysis](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/SPAdes_report.png)
+
+The JSON report data follows.  See the [Ontology for Quality Control](ontology-for-quality-control) page to see how it can be marked up for standardized data in the GenEpiO ontology.
+```
+{
+    "contigs": {
+        "N50": 427122.0,
+        "N99": 8542.4400000000005,
+        "contig_lengths": [
+            128,
+            151,
+            172,
+            221,
+            224,
+            230,
+            238,
+            240,
+            240,
+            242,
+            246,
+            251,
+            254,
+            360,
+            407,
+            476,
+            606,
+            610,
+            662,
+            679,
+            884,
+            1037,
+            1506,
+            1630,
+            2284,
+            4687,
+            6163,
+            26636,
+            30086,
+            31909,
+            35528,
+            45697,
+            47548,
+            76031,
+            91353,
+            95291,
+            147711,
+            227532,
+            227618,
+            364174,
+            365819,
+            426460,
+            427122,
+            1924249
+        ],
+        "count": 44,
+        "genome_size_ratio": 0.13315053262617005,
+        "good_genome_size_ratio": 0.29999999999999999,
+        "reference_genome_assembly": "ASM93507v1",
+        "reference_genome_size": 5324560,
+        "sample_genome_size": 4615592.0
+    },
+    "date": "2016-02-05 01:42",
+    "job": {
+        "status": "ok"
+    },
+    "quality_control": {
+        "status": "ok"
+    },
+    "title": "RCQC Quality Control Report",
+    "tool_version": "0.0.7"
+}
+```
 #####Plain format: reference genome section
 The following rules set up parameters for example salmonella and E-coli reference genomes.  They can be entered into the Galaxy RCQC tool "modify rule section" input directly, or, as shown in the JSON file below, can be given their own named rule section that can be selected for execution at run-time.
 
