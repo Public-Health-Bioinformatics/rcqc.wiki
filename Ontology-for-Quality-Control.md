@@ -27,7 +27,7 @@ The RCQC interpreter's output JSON report for quality control can be easily augm
 }
 ```
 
-We used http://www.easyrdf.org/converter to obtain the ontology-coded data’s RDF equivalent: 
+The above report can then be transformed (using server side code, or e.g. [EasyRDF](http://www.easyrdf.org/converter) to obtain the ontology-coded data’s RDF equivalent: 
 
 ```
 <?xml version="1.0" encoding="utf-8" ?>
