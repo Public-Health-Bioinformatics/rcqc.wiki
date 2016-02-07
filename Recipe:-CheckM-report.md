@@ -17,54 +17,51 @@
 ```
 Converting this data yeilds:
 ```
+
 {
-    "date": "2016-02-04 12:17",
+    "tool_version": "0.0.7",
+    "title": "RCQC Quality Control Report",
     "job": {
         "status": "ok"
     },
-    "quality_control": {
-        "status": "ok"
-    },
+    "date": "2016-02-06 10:18",
     "table": [
         {
+            "ROW": 0,
+            "binId": "Sample______63",
+            "markerLineage": "c__Gammaproteobacteria (UID4442)",
+            "countGenomes": 899,
+            "countMarkers": 312,
+            "countMarkerSets": 185,
+            "completeness": 100.0,
+            "contamination": 0.11,
+            "strainHeterogeneity": 0.0,
+            "genomeSizeBp": 3999935,
+            "countAmbiguousBases": 0,
+            "countScaffolds": 1,
+            "countContigs": 1,
+            "n50Scaffolds": 3999935,
+            "n50Contigs": 3999935,
+            "longestScaffoldBp": 3999935,
+            "longestContigBp": 3999935,
+            "gc": 51.100000000000001,
+            "gcStdScaffolds1Kbp": 0.0,
+            "codingDensity": 86.75,
+            "translationTable": 11,
+            "countPredictedGenes": 3742,
             "0": 0,
             "1": 310,
             "2": 2,
             "3": 0,
             "4": 0,
-            "5": 0,
-            "ROW_NUM": 0,
-            "binId": "Sample______63",
-            "codingDensity": 86.75,
-            "completeness": 100.0,
-            "contamination": 0.11,
-            "countAmbiguousBases": 0,
-            "countContigs": 1,
-            "countGenomes": 899,
-            "countMarkerSets": 185,
-            "countMarkers": 312,
-            "countPredictedGenes": 3742,
-            "countScaffolds": 1,
-            "gc": 51.100000000000001,
-            "gcStdScaffolds1Kbp": 0.0,
-            "genomeSizeBp": 3999935,
-            "longestContigBp": 3999935,
-            "longestScaffoldBp": 3999935,
-            "markerLineage": "c__Gammaproteobacteria (UID4442)",
-            "n50Contigs": 3999935,
-            "n50Scaffolds": 3999935,
-            "strainHeterogeneity": 0.0,
-            "translationTable": 11
+            "5": 0
         },
         {
-            "0": 1,
-            "1": 1151,
-            "2": 19,
-            "3": 1,
-            "4": 0,
-            "5": 0,
-            "ROW_NUM": 1,
+            "ROW": 1,
             "binId": "Sample______73",
+            "markerLineage": "f__Enterobacteriaceae (UID5124)",
+            "countGenomes": 134,
+            "countMarkers": 1172,
             ...
 ```
 Which is converted into the following HTML report:
