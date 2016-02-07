@@ -33,44 +33,38 @@ After text-mining, the HTML report below is generated.  It has field labels capt
 The beginning of the equivalent JSON output data looks like:
 ```
 {
+    "title": "RCQC Quality Control Report",
+    "tool_version": "0.0.7",
+    "job": {
+        "status": "ok"
+    },
+    "quality_control": {
+        "status": "ok"
+    },
+    "date": "2016-02-07 04:45",
     "FastQCVersion": "0.10.1",
     "FastQC_Sections": {
-        "basicStatistics": {
-            "encoding": "Sanger / Illumina 1.9",
-            "fileType": "Conventional base calls",
-            "filename": "ASM-51_S1_L001_R1_001.fastq.gz",
-            "filteredSequences": 0,
-            "gc": 38,
-            "sequenceLength": "35-251",
-            "state": "pass",
-            "totalSequences": 562152
-        },
-        "kmerContent": {
-            "state": "warn",
+        "sequenceDuplicationLevels": {
             "table": [
                 {
-                    "ROW_NUM": 0,
-                    "count": 277935,
-                    "maxObsExpPosition": 1,
-                    "obsExpMax": 5.6858630000000003,
-                    "obsExpOverall": 1.9985200000000001,
-                    "sequence": "CTTCT"
+                    "ROW": 0,
+                    "countDuplicationLevel": 1,
+                    "relativeCount": 100.0
                 },
                 {
-                    "ROW_NUM": 1,
-                    "count": 377950,
-                    "maxObsExpPosition": 1,
-                    "obsExpMax": 5.8011730000000004,
-                    "obsExpOverall": 1.6740986,
-                    "sequence": "GTTTT"
+                    "ROW": 1,
+                    "countDuplicationLevel": 2,
+                    "relativeCount": 24.180109431187212
                 },
                 {
-                    "ROW_NUM": 2,
-                    "count": 57935,
-                    "maxObsExpPosition": 9,
-                    "obsExpMax": 6.4986762999999996,
-                    "obsExpOverall": 1.6652571,
-                    "sequence": "CCGCG"
+                    "ROW": 2,
+                    "countDuplicationLevel": 3,
+                    "relativeCount": 7.0192482846560207
+                },
+                {
+                    "ROW": 3,
+                    "countDuplicationLevel": 4,
+                    "relativeCount": 2.2446212075212015
                 },
                 ...
 ```
