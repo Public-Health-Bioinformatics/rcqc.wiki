@@ -33,9 +33,19 @@ Processing this with script below yields the HTML report:
 The JSON report data follows.  See the [Ontology for Quality Control](ontology-for-quality-control) page to see how it can be marked up for standardized data in the GenEpiO ontology.
 ```
 {
+    "title": "RCQC Quality Control Report",
+    "tool_version": "0.0.7",
+    "job": {
+        "status": "ok"
+    },
+    "quality_control": {
+        "status": "ok"
+    },
+    "date": "2016-02-07 04:20",
     "contigs": {
-        "N50": 427122.0,
-        "N99": 8542.4400000000005,
+        "sample_genome_size": 4615592,
+        "good_genome_size_ratio": 0.29999999999999999,
+        "N99": 8542,
         "contig_lengths": [
             128,
             151,
@@ -82,22 +92,12 @@ The JSON report data follows.  See the [Ontology for Quality Control](ontology-f
             427122,
             1924249
         ],
-        "count": 44,
-        "genome_size_ratio": 0.13315053262617005,
-        "good_genome_size_ratio": 0.29999999999999999,
         "reference_genome_assembly": "ASM93507v1",
-        "reference_genome_size": 5324560,
-        "sample_genome_size": 4615592.0
-    },
-    "date": "2016-02-05 01:42",
-    "job": {
-        "status": "ok"
-    },
-    "quality_control": {
-        "status": "ok"
-    },
-    "title": "RCQC Quality Control Report",
-    "tool_version": "0.0.7"
+        "genome_size_ratio": 0.13315053262617005,
+        "count": 44,
+        "N50": 427122,
+        "reference_genome_size": 5324560
+    }
 }
 ```
 #####Plain format: reference genome section
