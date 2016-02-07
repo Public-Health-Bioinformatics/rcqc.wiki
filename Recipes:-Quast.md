@@ -15,43 +15,47 @@ Assembly # contigs (>= 0 bp) # contigs (>= 1000 bp) # contigs (>= 5000 bp) # con
 This gets converted to Json data:
 ```
 {
-    "date": "2016-02-04 03:29",
+    "title": "RCQC Quality Control Report",
+    "tool_version": "0.0.7",
     "job": {
         "status": "ok"
     },
     "quality_control": {
         "status": "ok"
     },
+    "date": "2016-02-07 04:37",
     "table": [
         {
-            "ROW_NUM": 0,
+            "ROW": 0,
             "assembly": "1-Kox001",
-            "contigs": 322,
-            "contigs0Bp": 520,
-            "contigs10000Bp": 80,
-            "contigs1000Bp": 139,
-            "contigs25000Bp": 57,
-            "contigs50000Bp": 39,
-            "contigs5000Bp": 98,
-            "gc": 55.539999999999999,
-            "l50": 16,
-            "l75": 34,
-            "largestContig": 413178,
-            "n50": 120161,
-            "n75": 62579,
-            "nSPer100Kbp": 0.0,
-            "totalLength": 6528417,
+            "countContigs0Bp": 520,
+            "countContigs1000Bp": 139,
+            "countContigs5000Bp": 98,
+            "countContigs10000Bp": 80,
+            "countContigs25000Bp": 57,
+            "countContigs50000Bp": 39,
             "totalLength0Bp": 6608079,
-            "totalLength10000Bp": 6195973,
             "totalLength1000Bp": 6421862,
+            "totalLength5000Bp": 6332374,
+            "totalLength10000Bp": 6195973,
             "totalLength25000Bp": 5827096,
             "totalLength50000Bp": 5187925,
-            "totalLength5000Bp": 6332374
+            "countContigs": 322,
+            "largestContig": 413178,
+            "totalLength": 6528417,
+            "gcPercent": 55.539999999999999,
+            "n50": 120161,
+            "n75": 62579,
+            "l50": 16,
+            "l75": 34,
+            "countNSPer100Kbp": 0.0
         },
         {
-            "ROW_NUM": 1,
+            "ROW": 1,
             "assembly": "2-Kox002",
-            "contigs": 275,
+            "countContigs0Bp": 442,
+            "countContigs1000Bp": 137,
+            "countContigs5000Bp": 97,
          ...
 ```
 and an HTML report:
