@@ -112,7 +112,7 @@ Sequence length 35-251
 >>END_MODULE
 ```
 
-After text-mining, the HTML report below is generated.  It has field labels captured and transformed into camel case.  It can also (if desired) contain the tabular data itself.  On-screen, the report below expands sections when a user mouses over them.
+After text-mining, the HTML report below is generated.  It has field and table column labels captured and transformed into camel case.  It contain the tabular data itself.  On-screen, the report below expands sections when a user mouses over them.
 
 ![Figure 1 - Rule sections](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/fastqc_report.png)
 
@@ -157,7 +157,7 @@ The beginning of the equivalent JSON output data looks like:
 ```
 
 #####Plain format
-The program below is executed as follows:
+The program below first loads the entire FastQC file into memory, then extracts the report's version number, and then iterates through each section, converting it into tabular data most of the time, but for a few . is executed as follows:
 
     rcqc.py -H "[path to output HTML report file]" -i "fastqc_report.txt:FastQC report:txt" -r "[Path to rule file below]"
 
