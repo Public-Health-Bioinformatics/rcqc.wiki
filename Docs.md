@@ -65,7 +65,7 @@ This report structure can be viewed directly by an RC function that converts it 
     writeFile( wrapHtml( getHtml(report) "My Report Widget") report.html)
 
 The example below shows a file named HTML_Report.html containing extra text-mined QC report/contigs and report/flash key-value pairs that have been added to the report/ namespace.  (As shown we have not yet addressed options for number formatting of significant digits.)
-![Figure 3 - HTML report](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/report_html.png)
+![Figure 3 - HTML report](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/contig_report.png)
 
 Our general statisticN() function below has been used to calculate the N50 and N99 values for an array of assembly contig lengths.
 
