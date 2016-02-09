@@ -128,7 +128,7 @@ iconcat( report_html getHtml( report "My Tool Report" ) )
 #####JSON version
 To execute the JSON version - and load the salmonella reference genome specs - one would enter the command line:
 
-    rcqc.py -H "name_of_output_html_file.html" -f "output_folder" -i "contigs-all-like-above.fasta:contigs-all.fasta:fasta " -r "my_rule_file_like_below.json" -e "Settings-salmonella,processing,Quality control,Reporting"
+    rcqc.py -H "name_of_output_html_file.html" -f "output_folder" -i "contigs-all-like-above.fasta:contigs-all.fasta:fasta " -r "my_rule_file_like_below.json" -e "Settings-salmonella,Processing,Quality control,Reporting"
 
 Note the "contigs-all.fasta" file reference, which is also the same label that the code below uses to reference that file.
 ```
