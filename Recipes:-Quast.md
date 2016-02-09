@@ -71,41 +71,13 @@ writeFile ( pageHtml( getHtml(report) "Quast Report" ) "Quast_report.html")
 #####JSON format
 ```
 {
-    "rulesets": [
-        {
-            "name": "processing",
-            "rules": [
-                [
-                    "store",
-                    [
-                        "loadFileByName",
-                        "Quast_report"
-                    ],
-                    "data"
-                ],
-                [
-                    "append",
-                    [
-                        "importTabular",
-                        "data",
-                        "camelCase"
-                    ],
-                    "report/table"
-                ],
-                [
-                    "writeFile",
-                    [
-                        "pageHtml",
-                        [
-                            "getHtml",
-                            "report"
-                        ],
-                        "\"Quast Report\""
-                    ],
-                    "\"Quast_report.html\""
-                ]
-            ]
-        }
-    ]
+	"rulesets": [{
+		"name": "processing",
+		"rules": [
+			["store", ["loadFileByName", "Quast_report"], "data"],
+			["append", ["importTabular", "data", "camelCase"], "report/table"],
+			["writeFile", ["pageHtml", ["getHtml", "report"], "\"Quast Report\""], "\"Quast_report.html\""]
+		]
+	}]
 }
 ```
