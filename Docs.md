@@ -15,7 +15,7 @@
  1. [Conditionals and boolean operators](#conditionals-and-boolean-operators)
  1. [Regular expressions](#regular-expressions)
  1. [Datatype recognition](#datatype-recognition)
- 1. [Iteration (looping)](#iteration)
+ 1. [Iteration (looping)](#iteration-looping)
 1. [Interpreter](#interpreter)
  1. [Error reporting](#error-reporting)
 1. [Workflow engines](#workflow-engines)
