@@ -168,27 +168,27 @@ store(
     report/FastQCVersion 
 ) 
 iterate( 
-         regexp( FastQC ">>(?s)(?!END_MODULE)(?P<name>[^\t]+)\t(?P<state>\w+)\n(?P<value>[^>]*)>>END_MODULE" camelCase ) 
-         store( report/FastQC_Sections/{iterator/0/name} tmp/fqbase ) 
-         store( iterator/0/state {fqbase}/state ) 
+         regexp( FastQC ">>(?s)(?!END_MODULE)(?P<name>[^\t]+)\t(?P<state>\w+)\n(?P<value>[^>]*)>>END_MODULE" camelCase ) myDict
+         store( report/FastQC_Sections/{myDict/name} tmp/fqbase ) 
+         store( myDict/state {fqbase}/state ) 
          if( 
-             not( sequenceIncludes( ( basicStatistics overrepresentedSequences ) iterator/0/name ) ) 
+             not( sequenceIncludes( ( basicStatistics overrepresentedSequences ) myDict/name ) ) 
              append( 
-                 importTabular( iterator/0/value camelCase iif( iterator/0/name == sequenceDuplicationLevels 1 0 ) ) 
+                 importTabular( myDict/value camelCase iif( myDict/name == sequenceDuplicationLevels 1 0 ) ) 
                  {fqbase}/table 
              ) 
          ) 
          if( 
-             iterator/0/name == basicStatistics 
+             myDict/name == basicStatistics 
              store( 
-                 regexp( iterator/0/value "\n(?!#)(?P<name>[^\t]+)\t(?P<value>[^\t]+)" camelCase ) 
+                 regexp( myDict/value "\n(?!#)(?P<name>[^\t]+)\t(?P<value>[^\t]+)" camelCase ) 
                  {fqbase}/{name}
              ) 
          ) 
          if(
-             iterator/0/name == sequenceDuplicationLevels 
+             myDict/name == sequenceDuplicationLevels 
              store( 
-                 regexp( iterator/0/value "(?P<name>#Total Duplicate Percentage)\t(?P<value>[^\t\n]+)" camelCase ) 
+                 regexp( myDict/value "(?P<name>#Total Duplicate Percentage)\t(?P<value>[^\t\n]+)" camelCase ) 
                  {fqbase}/{name} 
              ) 
          ) 
