@@ -175,9 +175,7 @@ Note the "contigs-all.fasta" file reference, which is also the same label that t
       "name": "Processing",
       "rules": [
          ["iterate", ["readFileByName", "contigs-all.fasta"], "myDict",
-            ["if", [
-                  ["getitem", "myDict/value", 0], "==", ">"
-               ],
+            ["if", [["getitem", "myDict/value", 0], "==", ">"],
                ["append", ["regexp", "myDict/value", "length_(?P<value>\\d+)_"], "report/contigs/contig_lengths"]
             ]
          ],
