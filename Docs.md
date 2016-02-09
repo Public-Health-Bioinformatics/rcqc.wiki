@@ -394,3 +394,4 @@ With respect to Galaxy workflow processing, RCQC isn’t currently suited to mov
 ###Notes:
 
 Used http://www.hostmath.com/ for math expression conversion.
+Used http://jsbeautifier.org/ for json formatting.
