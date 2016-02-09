@@ -77,44 +77,13 @@ writeFile ( pageHtml( getHtml(report) "CheckM Report" ) "checkm_report.html")
 ##### JSON format
 ```
 {
-    "rulesets": [
-        {
-            "name": "processing",
-            "rules": [
-                [
-                    "store",
-                    [
-                        "loadFileByName",
-                        "checkm_markers.txt"
-                    ],
-                    "data"
-                ],
-                [
-                    "append",
-                    [
-                        "importTabular",
-                        [
-                            "parseTabular",
-                            "data"
-                        ],
-                        "camelCase"
-                    ],
-                    "report/table"
-                ],
-                [
-                    "writeFile",
-                    [
-                        "pageHtml",
-                        [
-                            "getHtml",
-                            "report"
-                        ],
-                        "\"CheckM Report\""
-                    ],
-                    "\"checkm_report.html\""
-                ]
-            ]
-        }
-    ]
+	"rulesets": [{
+		"name": "processing",
+		"rules": [
+			["store", ["loadFileByName", "checkm_markers.txt"], "data"],
+			["append", ["importTabular", ["parseTabular", "data"], "camelCase"], "report/table"],
+			["writeFile", ["pageHtml", ["getHtml", "report"], "\"CheckM Report\""], "\"checkm_report.html\""]
+		]
+	}]
 }
 ```
