@@ -1,26 +1,33 @@
 The RCQC interpreter's output JSON report for quality control can be easily augmented with references to ontology terms.  We have been adding terms to the soon-to-be-released [GenEpiO](https://github.com/Public-Health-Bioinformatics/IRIDA_ontology) ontology to cover QC metrics like N50 and contig length checks - to see for example if an assembly's contigs are too small for protein recognition, or if the assembly size doesn't match a reference genome size well enough.  The [JSON-LD](http://json-ld.org) (linked data) is perfect for this kind of annotation.  One simply adds a "@context" JSON element to the report, and within that each report term can be mapped to its ontology equivalent.  The exact mapping of report names of course depends on the report in question.  We will be providing a mapping from the various QC report types given on the Recipe pages.
 ```
 {
-  "@context": {"contigs": "http://purl.obolibrary.org/obo/SO_0001462",
-        "count": "http://purl.obolibrary.org/obo/GenEpiO_0000093",
-        "reference_genome_size": "http://purl.obolibrary.org/obo/GenEpiO_0001560",
-        "assembly_genome_size": "http://purl.obolibrary.org/obo/GenEpiO_0001561",
-        "reference_genome_identifier": "http://purl.obolibrary.org/obo/GenEpiO_0001562",
+  "@context": {
+        "date": "http://purl.obolibrary.org/obo/IAO_0000416",
+        "contigs": "http://purl.obolibrary.org/obo/SO_0001462",
         "genome_size_ratio": "http://purl.obolibrary.org/obo/GenEpiO_0001563",
-        "genome_size_ratio_qc_threshold":"http://purl.obolibrary.org/obo/GenEpiO_0001564",
-        "N50":"http://purl.obolibrary.org/obo/GenEpiO_0001569",
-        "N99":"http://purl.obolibrary.org/obo/GenEpiO_0001570"
+        "genome_size_ratio_QC_threshold": "http://purl.obolibrary.org/obo/GenEpiO_0001564",
+        "assembly_genome_size": "http://purl.obolibrary.org/obo/GenEpiO_0001561",
+        "reference_genome_size": "http://purl.obolibrary.org/obo/GenEpiO_0001560",
+        "reference_genome_identifier": "http://purl.obolibrary.org/obo/GenEpiO_0001562",
+        "contig_N50": "http://purl.obolibrary.org/obo/OBI_0001941",
+        "contig_N50_QC_threshold": "http://purl.obolibrary.org/obo/GenEpiO_0001565",
+        "contig_N99": "http://purl.obolibrary.org/obo/GenEpiO_0001570",
+        "contig_N99_QC_threshold": "http://purl.obolibrary.org/obo/GenEpiO_0001566",
+        "contig_count": "http://purl.obolibrary.org/obo/GenEpiO_0000093",
+        "contig_count_QC_threshold": "http://purl.obolibrary.org/obo/GenEpiO_0001571"
     },
     "contigs": {
-        "N50": 427122.0,
-        "N99": 8542.4400000000005,
         "contig_lengths": [128, 151, ... 426460, 427122, 1924249 ],
-        "count": 44,
-        "genome_size_ratio": 0.13315053262617005,
-        "genome_size_ratio_qc_threshold": 0.29999999999999999,
-        "reference_genome_identifier": "ASM93507v1",
-        "reference_genome_size": 5324560,
-        "assembly_genome_size": 4615592.0
+        "genome_size_ratio_QC_threshold": 0.10000000000000001,
+        "contig_N99_QC_threshold": 2000,
+        "assembly_genome_size": 4615592,
+        "genome_size_ratio": 0.04970310891496809,
+        "contig_N50": 427122,
+        "contig_N99": 8542,
+        "contig_count_QC_threshold": 200,
+        "contig_count": 44,
+        "reference_genome_identifier": "serovar Typhimurium LT2",
+        "reference_genome_size": 4857000,
     },
     "date": "2016-02-05 01:42",
     ...
@@ -33,15 +40,21 @@ The above report can then be transformed (e.g. using server side code like https
 <?xml version="1.0" encoding="utf-8" ?>
 <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:ns0="http://purl.obolibrary.org/obo/">
   <rdf:Description rdf:nodeID="genid1">
+    <ns0:IAO_0000416 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2016-02-09 07:39</ns0:IAO_0000416>
     <ns0:SO_0001462>
       <rdf:Description>
         <ns0:GenEpiO_0000093 rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">44</ns0:GenEpiO_0000093>
-        <ns0:GenEpiO_0001560 rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5324560</ns0:GenEpiO_0001560>
+        <ns0:GenEpiO_0001560 rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4857000</ns0:GenEpiO_0001560>
         <ns0:GenEpiO_0001561 rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4615592</ns0:GenEpiO_0001561>
-        <ns0:GenEpiO_0001562 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ASM93507v1</ns0:GenEpiO_0001562>
-        <ns0:GenEpiO_0001563 rdf:datatype="http://www.w3.org/2001/XMLSchema#double">1.3315053262617E-1</ns0:GenEpiO_0001563>
-        <ns0:GenEpiO_0001564 rdf:datatype="http://www.w3.org/2001/XMLSchema#double">3.0E-1</ns0:GenEpiO_0001564>       <ns0:GenEpiO_0001569 rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">427122</ns0:GenEpiO_0001569>
-        <ns0:GenEpiO_0001570 rdf:datatype="http://www.w3.org/2001/XMLSchema#double">8.542440000000001E3</ns0:GenEpiO_0001570></rdf:Description>
+        <ns0:GenEpiO_0001562 rdf:datatype="http://www.w3.org/2001/XMLSchema#string">serovar Typhimurium LT2</ns0:GenEpiO_0001562>
+        <ns0:GenEpiO_0001563 rdf:datatype="http://www.w3.org/2001/XMLSchema#double">4.970310891496809E-2</ns0:GenEpiO_0001563>
+        <ns0:GenEpiO_0001564 rdf:datatype="http://www.w3.org/2001/XMLSchema#double">1.0E-1</ns0:GenEpiO_0001564>
+        <ns0:GenEpiO_0001565 rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200000</ns0:GenEpiO_0001565>
+        <ns0:GenEpiO_0001566 rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2000</ns0:GenEpiO_0001566>
+        <ns0:GenEpiO_0001570 rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8542</ns0:GenEpiO_0001570>
+        <ns0:GenEpiO_0001571 rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</ns0:GenEpiO_0001571>
+        <ns0:OBI_0001941 rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">427122</ns0:OBI_0001941>
+      </rdf:Description>
     </ns0:SO_0001462>
   </rdf:Description>
 </rdf:RDF>
