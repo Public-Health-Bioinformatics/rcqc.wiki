@@ -373,8 +373,7 @@ The Galaxy workflow engine v15.10 performs some job and file system state validi
 
 ![Figure X - Galaxy Workflow incorporation](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/qc_workflow.png)
 
-#DRAFT
-*Consequently our demonstration Galaxy pipeline workflow - although it has RCQC tools placed in optimal nexus points - currently carries on to completion even when a RCQC tool signals failure and causes itself and the workflow result as a whole to be in an error state.  (The Galaxy workflow engine itself apparently supports indirect app dependencies but only by manually editing the workflow specification file.) * 
+Currently the Galaxy workflow engine itself apparently supports indirect app dependencies but only by manually editing the workflow specification file.
 
 Note that job halt decisions could be programmed to occur only after a subsequent summary report is assembled simply by having preliminary report apps set some other namespace state variable, e.g. “store(FAIL report/final_status)”.
 
