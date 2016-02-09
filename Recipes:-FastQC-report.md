@@ -157,9 +157,7 @@ The beginning of the equivalent JSON output data looks like:
 ```
 
 #####Plain format
-The program below first loads the entire FastQC file into memory, then extracts the report's version number, and then iterates through each section, converting it into tabular data most of the time, but for a few . is executed as follows:
-
-    rcqc.py -H "[path to output HTML report file]" -i "fastqc_report.txt:FastQC report:txt" -r "[Path to rule file below]"
+The program below first loads the entire FastQC file into memory, then extracts the report's version number, and then iterates through each section, converting it into tabular data most of the time, but a few FastQC report quirks are handled with conditionals that detect which section of the file is currently being worked on. 
 
 ```
 store( loadFileByName( "FastQC report" ) temp/FastQC ) 
@@ -198,7 +196,6 @@ iterate(
           report.html
     ) 
 ```
-
 Notes about coding variables and constants:
 * Minimal whitespace needs to occur between parameters.  Commas are not used as delimiters.
 * A parameter is considered numeric if it can be parsed that way - but numbers will be considered strings if quoted.
@@ -206,7 +203,9 @@ Notes about coding variables and constants:
 * Textual parameters like "foo" are looked-up to see if they exist in RCQC's variable namespace.  If they don't exist there then they are interpreted as string constants.  (If there is a conflict - if a string parameter is being looked up as a stored variable when it should be a constant, just put it in quotes; otherwise one doesn't really need to use quotes.)
 
 #####JSON
-Pretty-printing makes the JSON version look longer but content-wise it is about the same.
+This can be executed as follows:
+
+    rcqc.py -H "[path to output HTML report file]" -i "fastqc_report.txt:FastQC report:txt" -r "[Path to rule file below]"
 
 ```
 {
