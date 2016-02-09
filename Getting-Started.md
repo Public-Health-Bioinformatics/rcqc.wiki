@@ -12,14 +12,14 @@ This is a regular python 2.6/2.7 script; it has a few dependencies: dateutils an
 
 Running the Galaxy RCQC Tool is an easy way to get started with scriptwriting because one can begin with an empty ruleset, and enter rules in the simple "function(parameter1 parameter2 ...)" syntax in the "Modify Rule Section".  The alternative ,shown later, is to code a JSON file that contains the equivalent functions in a hierarchic list.  We'll start with using the Galaxy tool and its simple rule entry syntax:
 
-    store( "hello world!" report/variable)
+    store( "hello world!" report/myvariable)
 
 RCQC's rules interact with a hierarchic namespace of variables and data structures that you set up.  The "report/" namespace is a little bit special because RCQC has for convenience an option (or command line flag) that will trigger the writing of this namespace's content directly out to an output file in JSON format.  "report/" is loaded up with a few fields that indicate the report title, RCQC version, time of generation, and job and quality control status.  
 
 Running the tool above then leads to this output JSON:
 ```
 {   
-    "variable": "Hello World!",  
+    "myvariable": "Hello World!",  
     "date": "2016-02-05 01:42",
     "job": {
         "status": "ok"
