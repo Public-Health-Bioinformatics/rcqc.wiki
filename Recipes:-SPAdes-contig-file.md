@@ -102,15 +102,25 @@ store(
     ( abs( sample_genome_size - reference_genome_size) / reference_genome_size ) 
     report/contigs/genome_size_ratio 
 ) 
-
-if( ( genome_size_ratio > good_genome_size_ratio ) fail() ) 
 store( length( contig_lengths ) report/contigs/count ) 
-store( statisticN( contig_lengths 50 ) report/contigs/N50 ) 
-store( statisticN( contig_lengths 99 ) report/contigs/N99 ) 
+```
+#####Plain format: Quality Control section
+```
+store( 200 report/contigs/contig_count_QC_threshold )
+store( 200000 report/contigs/contig_N50_QC_threshold )
+store( 2000 report/contigs/contig_N99_QC_threshold )
+
+if( ( genome_size_ratio > genome_size_ratio_QC_threshold ) fail(qc "Failed genome size ratio threshold") ) 
+store( statisticN( contig_lengths 50 ) report/contigs/contig_N50 ) 
+store( statisticN( contig_lengths 99 ) report/contigs/contig_N99 ) 
 store( sorted( contig_lengths ) contig_lengths ) 
-if( N50 < 200000 fail()  ) 
-if( N99 < 2000 fail()  ) 
-if( report/contigs/count > 200 fail() ) 
+if( contig_N50 < contig_N50_QC_threshold fail(qc "Failed minimum N50 contig length threshold")  ) 
+if( contig_N99 < contig_N99_QC_threshold fail(qc "Failed minimum N99 contig length threshold")  ) 
+if( report/contigs/contigs_count > contig_count_QC_threshold fail(job "Failed minimum contig count threshold" ) ) 
+```
+#####Plain format: Reporting section
+```
+store( rulesets/0/@context report/@context )
 writeFile( pageHtml( getHtml( report "My Report Widget" ) ) report.html ) 
 iconcat( report_html getHtml( report "My Tool Report" ) ) 
 ```
