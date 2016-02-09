@@ -8,15 +8,17 @@ This is a regular python 2.6/2.7 script; it has a few dependencies: dateutils an
 
 (In the future we may also require rdflib-jsonld to enable JSON-LD encoded ontology terms to steer conversion into RDF format). 
 
-###Hello World
+###"Hello World" using the Galaxy RCQC tool
 
-Running the Galaxy RCQC Tool is an easy way to get started with scriptwriting because one can begin with an empty ruleset, and enter rules in the simple "function(parameter1 parameter2 ...)" syntax in the "Modify Rule Section".  The alternative ,shown later, is to code a JSON file that contains the equivalent functions in a hierarchic list.  We'll start with using the Galaxy tool and its simple rule entry syntax:
+Running the Galaxy RCQC Tool is an easy way to get started with script writing because one can begin with an empty ruleset, and enter rules in the simple "function(parameter1 parameter2 ...)" syntax in the "Modify Rule Section".  Once you have a line or two, you can run the RCQC tool to see how they execute.  
+
+The first thing to understand is that RCQC's rules interact with a hierarchic namespace of variables and data structures that you set up.  The "report/" namespace is a bit special because it comes already set up with a few fields that indicate the report title, RCQC version, time of generation, and job and quality control status.  You add the rest.  Also, RCQC has for convenience an option that triggers the writing of the "report/" namespace's content directly to an output file in JSON format.
+
+Type this into the "Modify rule section" add rule input area:
 
     store( "hello world!" report/myvariable)
 
-RCQC's rules interact with a hierarchic namespace of variables and data structures that you set up.  The "report/" namespace is a little bit special because RCQC has for convenience an option (or command line flag) that will trigger the writing of this namespace's content directly out to an output file in JSON format.  "report/" is loaded up with a few fields that indicate the report title, RCQC version, time of generation, and job and quality control status.  
-
-Running the tool above then leads to this output JSON:
+Then set the "Output 'report/' namespace as json dataset" to "Yes", and submit the form.  You should then see this output JSON in a dataset called "rcqc_json" :
 ```
 {   
     "myvariable": "Hello World!",  
@@ -31,3 +33,6 @@ Running the tool above then leads to this output JSON:
     "tool_version": "0.0.7"
 }
 ```
+
+####"Hello World" via command line
+In this approach, you hand code a JSON file ...
