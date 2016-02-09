@@ -210,101 +210,25 @@ Pretty-printing makes the JSON version look longer but content-wise it is about 
 
 ```
 {
-    "rulesets": [
-        {
-            "name": "processing",
-            "rules": [
-                [
-                    "store",
-                    [
-                        "loadFileByName",
-                        "\"FastQC report\""
-                    ],
-                    "temp/FastQC"
-                ],
-                [
-                    "store",
-                    [
-                        "regexp",
-                        "FastQC",
-                        "\"##FastQC\\s*(?P<value>\\d+(.\\d+)*)\""
-                    ],
-                    "report/FastQCVersion"
-                ],
-                [
-                    "note",
-                    "Above matches ##FastQC  X.X.X"
-                ],
-                [
-                    "iterate",
-                    [
-                        "regexp",
-                        "/FastQC",
-                        "\">>(?s)(?!END_MODULE)(?P<name>[^\\t]+)\\t(?P<state>\\w+)\\n(?P<value>[^>]*)>>END_MODULE\"",
-                        "camelCase"
-                    ],
-                    myDict,
-                    [
-                        "store",
-                        "report/FastQC_Sections/{myDict/name}",
-                        "tmp/fqbase"
-                    ],
-                    [
-                        "store",
-                        "myDict/state",
-                        "{fqbase}/state"
-                    ],
-                    ["if", ["not", ["sequenceIncludes", ["basicStatistics", "overrepresentedSequences"], "myDict/name"]], 
-                        ["append",
-                            [
-                                "importTabular",
-                                "iterator/0/value",
-                                "camelCase",
-                                ["iif","myDict/name", "==", "sequenceDuplicationLevels", 1, 0]
-                            ],
-                            "{fqbase}/table"
-                        ]
-                    ],
-                    ["if", "myDict/name", "==", "basicStatistics", 
-                        [
-                            "store",
-                            [
-                                "regexp",
-                                "myDict/value",
-                                "\"\\n(?!#)(?P<name>[^\\t]+)\\t(?P<value>[^\\t]+)\"",
-                                "camelCase"
-                            ],
-                            "{fqbase}/{name}"
-                        ]
-                    ],
-                    ["if", "myDict/name","==","sequenceDuplicationLevels",
-                        [
-                            "store",
-                            [
-                                "regexp",
-                                "myDict/value",
-                                "\"(?P<name>#Total Duplicate Percentage)\\t(?P<value>[^\\t\\n]+)\"",
-                                "camelCase"
-                            ],
-                            "{fqbase}/{name}"
-                        ]
-                    ]
-                ],
-              
-                [
-                    "writeFile",
-                    [
-                        "pageHtml",
-                        [
-                            "getHtml",
-                            "report"
-                        ],
-                        "\"My Report Widget\""
-                    ],
-                    "report.html"
-                ]
-            ]
-        }
-    ]
+	"rulesets": [{
+		"name": "processing",
+		"rules": [
+			["store", ["loadFileByName", "\"FastQC report\""], "temp/FastQC"],
+			["store", ["regexp", "FastQC", "\"##FastQC\\s*(?P<value>\\d+(.\\d+)*)\""], "report/FastQCVersion"],
+			["note", "Above matches ##FastQC  X.X.X"],
+			["iterate", ["regexp", "/FastQC", "\">>(?s)(?!END_MODULE)(?P<name>[^\\t]+)\\t(?P<state>\\w+)\\n(?P<value>[^>]*)>>END_MODULE\"", "camelCase"], myDict, 
+				["store", "report/FastQC_Sections/{myDict/name}", "tmp/fqbase"],
+				["store", "myDict/state", "{fqbase}/state"],
+				["if", ["not", ["sequenceIncludes", ["basicStatistics", "overrepresentedSequences"], "myDict/name"]],
+					["append", ["importTabular", "iterator/0/value", "camelCase", ["iif", "myDict/name", "==", "sequenceDuplicationLevels", 1, 0]], "{fqbase}/table"]
+				],
+				["if", "myDict/name", "==", "basicStatistics", 
+					["store", ["regexp", "myDict/value", "\"\\n(?!#)(?P<name>[^\\t]+)\\t(?P<value>[^\\t]+)\"", "camelCase"], "{fqbase}/{name}"]],
+				["if", "myDict/name", "==", "sequenceDuplicationLevels", 
+					["store", ["regexp", "myDict/value", "\"(?P<name>#Total Duplicate Percentage)\\t(?P<value>[^\\t\\n]+)\"", "camelCase"], "{fqbase}/{name}"]]
+			],
+			["writeFile", ["pageHtml", ["getHtml", "report"], "\"My Report Widget\""], "report.html"]
+		]
+	}]
 }
 ```
