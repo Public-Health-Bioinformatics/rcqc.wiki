@@ -41,62 +41,35 @@ The JSON report data follows.  See the [Ontology for Quality Control](ontology-f
     "quality_control": {
         "status": "ok"
     },
-    "date": "2016-02-07 04:20",
+    "date": "2016-02-09 09:21",
     "contigs": {
-        "sample_genome_size": 4615592,
-        "good_genome_size_ratio": 0.29999999999999999,
-        "N99": 8542,
-        "contig_lengths": [
-            128,
-            151,
-            172,
-            221,
-            224,
-            230,
-            238,
-            240,
-            240,
-            242,
-            246,
-            251,
-            254,
-            360,
-            407,
-            476,
-            606,
-            610,
-            662,
-            679,
-            884,
-            1037,
-            1506,
-            1630,
-            2284,
-            4687,
-            6163,
-            26636,
-            30086,
-            31909,
-            35528,
-            45697,
-            47548,
-            76031,
-            91353,
-            95291,
-            147711,
-            227532,
-            227618,
-            364174,
-            365819,
-            426460,
-            427122,
-            1924249
-        ],
-        "reference_genome_assembly": "ASM93507v1",
-        "genome_size_ratio": 0.13315053262617005,
-        "count": 44,
-        "N50": 427122,
-        "reference_genome_size": 5324560
+        "contig_lengths": [ 128, 172, 221, 224, 238, 230, 240, 246, 407,..., 242, 2284, 1506],
+        "genome_size_ratio_QC_threshold": 0.10000000000000001,
+        "contig_N99_QC_threshold": 2000,
+        "assembly_genome_size": 4615592,
+        "genome_size_ratio": 0.04970310891496809,
+        "contig_N50": 427122,
+        "contig_N99": 8542,
+        "contig_count_QC_threshold": 200,
+        "contig_count": 44,
+        "reference_genome_identifier": "serovar Typhimurium LT2",
+        "reference_genome_size": 4857000,
+        "contig_N50_QC_threshold": 200000
+    },
+    "@context": {
+        "contigs": "http://purl.obolibrary.org/obo/SO_0001462",
+        "genome_size_ratio_QC_threshold": "http://purl.obolibrary.org/obo/GenEpiO_0001564",
+        "contig_N99_QC_threshold": "http://purl.obolibrary.org/obo/GenEpiO_0001566",
+        "assembly_genome_size": "http://purl.obolibrary.org/obo/GenEpiO_0001561",
+        "genome_size_ratio": "http://purl.obolibrary.org/obo/GenEpiO_0001563",
+        "contig_N50": "http://purl.obolibrary.org/obo/OBI_0001941",
+        "contig_N99": "http://purl.obolibrary.org/obo/GenEpiO_0001570",
+        "contig_count_QC_threshold": "http://purl.obolibrary.org/obo/GenEpiO_0001571",
+        "contig_count": "http://purl.obolibrary.org/obo/GenEpiO_0000093",
+        "reference_genome_identifier": "http://purl.obolibrary.org/obo/GenEpiO_0001562",
+        "date": "http://purl.obolibrary.org/obo/IAO_0000416",
+        "reference_genome_size": "http://purl.obolibrary.org/obo/GenEpiO_0001560",
+        "contig_N50_QC_threshold": "http://purl.obolibrary.org/obo/GenEpiO_0001565"
     }
 }
 ```
@@ -105,23 +78,22 @@ The following rules set up parameters for example salmonella and E-coli referenc
 
 ```
 store(4857000 report/contigs/reference_genome_size )
-store("serovar Typhimurium LT2" report/contigs/reference_genome )
-store(0.1 report/contigs/good_genome_size_ratio )
+store("serovar Typhimurium LT2" report/contigs/reference_genome_subspecies )
+store(0.1 report/contigs/genome_size_ratio_QC_threshold )
 ```
 or
 ```
 store(5324560 report/contigs/reference_genome_size )
-store("E. coli ATCC 35150 NalR" eport/contigs/reference_genome )
-store(ASM93507v1 report/contigs/reference_genome_assembly )
-store(0.3 report/contigs/good_genome_size_ratio )
+store("E. coli ATCC 35150 NalR" report/contigs/reference_genome_subspecies )
+store(ASM93507v1 report/contigs/reference_genome_identifier )
+store(0.3 report/contigs/genome_size_ratio_QC_threshold )
 ```
 
 #####Plain format: process rule section
 ```
-iterate( readFileByName( contigs-all.fasta ) 
-    if( getitem( iterator/0/value 0 ) == ">" 
-        append( regexp( iterator/0/value "length_(?P<value>\d+)_" ) 
-        report/contigs/contig_lengths ) 
+iterate( readFileByName( contigs-all.fasta ) myDict
+    if( getitem( myDict/value 0 ) == ">" 
+        append( regexp( myDict/value "length_(?P<value>\d+)_" ) report/contigs/contig_lengths ) 
     ) 
 ) 
 
@@ -146,204 +118,95 @@ iconcat( report_html getHtml( report "My Tool Report" ) )
 #####JSON version
 To execute the JSON version - and load the salmonella reference genome specs - one would enter the command line:
 
-    rcqc.py -H "name_of_output_html_file.html" -f "output_folder" -i "contigs-all-like-above.fasta:contigs-all.fasta:fasta " -r "my_rule_file_like_below.json" -e "settings-salmonella,processing"
+    rcqc.py -H "name_of_output_html_file.html" -f "output_folder" -i "contigs-all-like-above.fasta:contigs-all.fasta:fasta " -r "my_rule_file_like_below.json" -e "Settings-salmonella,processing,Quality control,Reporting"
 
 Note the "contigs-all.fasta" file reference, which is also the same label that the code below uses to reference that file.
 ```
 
 {
-    "rulesets": [
-        {
-            "name": "settings-salmonella",
-            "rules": [
-                [
-                    "store",
-                    4857000,
-                    "report/contigs/reference_genome_size"
-                ],
-                [
-                    "store",
-                    "serovar Typhimurium LT2",
-                    "report/contigs/reference_genome"
-                ],
-                [
-                    "store",
-                    0.10000000000000001,
-                    "report/contigs/good_genome_size_ratio"
-                ]
+   "rulesets": [
+   {
+      "name": "GenEpiO mapping",
+      "@context":
+      {
+         "date": "http://purl.obolibrary.org/obo/IAO_0000416",
+         "contigs": "http://purl.obolibrary.org/obo/SO_0001462",
+         "contig_count": "http://purl.obolibrary.org/obo/GenEpiO_0000093",
+         "contig_count_QC_threshold": "http://purl.obolibrary.org/obo/GenEpiO_0001571",
+         "assembly_genome_size": "http://purl.obolibrary.org/obo/GenEpiO_0001561",
+         "reference_genome_size": "http://purl.obolibrary.org/obo/GenEpiO_0001560",
+         "reference_genome_identifier": "http://purl.obolibrary.org/obo/GenEpiO_0001562",
+         "genome_size_ratio": "http://purl.obolibrary.org/obo/GenEpiO_0001563",
+         "genome_size_ratio_QC_threshold": "http://purl.obolibrary.org/obo/GenEpiO_0001564",
+         "contig_N50": "http://purl.obolibrary.org/obo/OBI_0001941",
+         "contig_N50_QC_threshold": "http://purl.obolibrary.org/obo/GenEpiO_0001565",
+         "contig_N99": "http://purl.obolibrary.org/obo/GenEpiO_0001570",
+         "contig_N99_QC_threshold": "http://purl.obolibrary.org/obo/GenEpiO_0001566"
+      }
+   },
+   {
+      "name": "Settings-salmonella",
+      "rules": [
+         ["store", 4857000, "report/contigs/reference_genome_size"],
+         ["store", "serovar Typhimurium LT2", "report/contigs/reference_genome_identifier"],
+         ["store", 0.1, "report/contigs/genome_size_ratio_QC_threshold"]
+      ]
+   },
+   {
+      "name": "Settings-ecoli",
+      "rules": [
+         ["store", 5324560, "report/contigs/reference_genome_size"],
+         ["store", "E. coli ATCC 35150 NalR", "report/contigs/reference_genome_subspecies"],
+         ["store", "ASM93507v1", "report/contigs/reference_genome_identifier"],
+         ["store", 0.3, "report/contigs/genome_size_ratio_QC_threshold"]
+      ]
+   },
+   {
+      "name": "Processing",
+      "rules": [
+         ["iterate", ["readFileByName", "contigs-all.fasta"], "myDict",
+            ["if", [
+                  ["getitem", "myDict/value", 0], "==", ">"
+               ],
+               ["append", ["regexp", "myDict/value", "length_(?P<value>\\d+)_"], "report/contigs/contig_lengths"]
             ]
-        },
-        {
-            "name": "settings-ecoli",
-            "rules": [
-                [
-                    "store",
-                    5324560,
-                    "report/contigs/reference_genome_size"
-                ],
-                [
-                    "store",
-                    "E. coli ATCC 35150 NalR",
-                    "report/contigs/reference_genome"
-                ],
-                [
-                    "store",
-                    "ASM93507v1",
-                    "report/contigs/reference_genome_assembly"
-                ],
-                [
-                    "store",
-                    0.29999999999999999,
-                    "report/contigs/good_genome_size_ratio"
-                ]
-            ]
-        },
-        {
-            "name": "processing",
-            "rules": [
-                [
-                    "iterate",
-                    [
-                        "readFileByName",
-                        "contigs-all.fasta"
-                    ],
-                    [
-                        "if",
-                        [
-                            "getitem",
-                            "iterator/0/value",
-                            0
-                        ],
-                        "==",
-                        "\">\"",
-                        [
-                            "append",
-                            [
-                                "regexp",
-                                "iterator/0/value",
-                                "\"length_(?P<value>\\d+)_\""
-                            ],
-                            "report/contigs/contig_lengths"
-                        ]
-                    ]
-                ],
-                [
-                    "store",
-                    [
-                        "fsum",
-                        "contig_lengths"
-                    ],
-                    "report/contigs/sample_genome_size"
-                ],
-                [
-                    "store",
-                    [
-                        "abs",
-                        [
-                            "sample_genome_size",
-                            "-",
-                            "reference_genome_size"
-                        ],
-                        "/",
-                        "reference_genome_size"
-                    ],
-                    "report/contigs/genome_size_ratio"
-                ],
-                [
-                    "if",
-                    [
-                        "genome_size_ratio",
-                        ">",
-                        "good_genome_size_ratio"
-                    ],
-                    [
-                        "fail"
-                    ]
-                ],
-                [
-                    "store",
-                    [
-                        "length",
-                        "contig_lengths"
-                    ],
-                    "report/contigs/count"
-                ],
-                [
-                    "store",
-                    [
-                        "statisticN",
-                        "contig_lengths",
-                        50
-                    ],
-                    "report/contigs/N50"
-                ],
-                [
-                    "store",
-                    [
-                        "statisticN",
-                        "contig_lengths",
-                        99
-                    ],
-                    "report/contigs/N99"
-                ],
-                [
-                    "store",
-                    [
-                        "sorted",
-                        "contig_lengths"
-                    ],
-                    "contig_lengths"
-                ],
-                [
-                    "if",
-                    "N50",
-                    "<",
-                    200000,
-                    [
-                        "fail"
-                    ]
-                ],
-                [
-                    "if",
-                    "N99",
-                    "<",
-                    2000,
-                    [
-                        "fail"
-                    ]
-                ],
-                [
-                    "if",
-                    "report/contigs/count",
-                    ">",
-                    200,
-                    [
-                        "fail"
-                    ]
-                ],
-                [
-                    "writeFile",
-                    [
-                        "pageHtml",
-                        [
-                            "getHtml",
-                            "report",
-                            "\"My Report Widget\""
-                        ]
-                    ],
-                    "report.html"
-                ],
-                [
-                    "iconcat",
-                    "report_html",
-                    [
-                        "getHtml",
-                        "report",
-                        "\"My Tool Report\""
-                    ]
-                ]
-            ]
-        }
-    ]
+         ],
+         ["store", ["sorted", "contig_lengths"], "contig_lengths"],
+         ["store", ["parseInt", ["fsum", "contig_lengths"]], "report/contigs/assembly_genome_size"],
+         ["store", ["length", "contig_lengths"], "report/contigs/contig_count"]
+      ]
+   },
+   {
+      "name": "Quality control",
+      "rules": [
+         ["store", 200, "report/contigs/contig_count_QC_threshold"],
+         ["store", 200000, "report/contigs/contig_N50_QC_threshold"],
+         ["store", 2000, "report/contigs/contig_N99_QC_threshold"],
+         ["store", [["abs", ["assembly_genome_size", "-", "reference_genome_size"]], "/", "reference_genome_size"], "report/contigs/genome_size_ratio"],
+         ["if", ["genome_size_ratio", ">", "genome_size_ratio_QC_threshold"],
+            ["fail", "qc", "Failed genome size ratio threshold"]
+         ],
+         ["store", ["statisticN", "contig_lengths", 50], "report/contigs/contig_N50"],
+         ["store", ["statisticN", "contig_lengths", 99], "report/contigs/contig_N99"],
+         ["if", ["contig_N50", "<", "contig_N50_QC_threshold"],
+            ["fail", "qc", "Failed minimum N50 contig length threshold"]
+         ],
+         ["if", ["contig_N99", "<", "contig_N99_QC_threshold"],
+            ["fail", "qc", "Failed minimum N99 contig length threshold"]
+         ],
+         ["if", ["contig_count", ">", "contig_count_QC_threshold"],
+            ["fail", "job", "Failed minimum contig count threshold"]
+         ]
+      ]
+   },
+   {
+      "name": "Reporting",
+      "rules": [
+         ["store", "rulesets/0/@context", "report/@context"],
+         ["writeFile", ["pageHtml", ["getHtml", "report", "My Report Widget"]], "report.html"],
+         ["writeFile", ["getTabular", "report/flash/parameters"], "tabular_report.tab"],
+         ["iconcat", "report_html", ["getHtml", "report", "My Tool Report"]]
+      ]
+   }]
 }
 ```
