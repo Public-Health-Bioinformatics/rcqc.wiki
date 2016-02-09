@@ -237,9 +237,9 @@ The usual conditionals **if(condition true_consequent ...)** and **iif(condition
 
 Note that the full path for report/status must be given if it is possible that status hasn’t yet been set.  The "fail()" function below also does the same thing by default):
 
-    if( N50 < 200000) store(FAIL report/job/status) )
-    if( N99 < 2000) fail() )
-    if( report/contigs/count > 200) fail() )
+    if( N50 < 200000) fail(qc "Failed minimum N50 contig length threshold") )
+    if( N99 < 2000) fail(qc "Failed minimum N99 contig length threshold") )
+    if( report/contigs/count > 200) fail(job "Failed minimum contig count threshold") )
 
 For convenience, conditionals have been extended to accept more than one function that will be evaluated:
 
@@ -322,12 +322,12 @@ Consider the extraction of a list of contig lengths from a fasta assembly file b
 
 ![Figure X - Rule sections](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/contigs_file.png)
 
-An iterator reads a line of text, and if it’s first character is a FASTA description line token ">", then match the line to a “length_[length of contig]” pattern.  The integer is returned and appended to an array called “contig_lengths”. This  one-line function (indentation has been added for legibility) uses two built-in python functions eq(), and getitem().  “iterator/0” is the dictionary currently being returned by readFileByName(), and “iterator/0/value” contains the line of text read.
+An iterator reads a line of text as a a dictionary with {"ROW":X,"value":[line text]} keys.  If value's first character is a FASTA description line token ">", then match the line to a “length_[length of contig]” pattern.  The integer is returned and appended to an array called “contig_lengths”. This  one-line function (indentation has been added for legibility) uses two built-in python functions eq(), and getitem().  “iterator/0” is the dictionary currently being returned by readFileByName(), and “iterator/0/value” contains the line of text read.
 
-    iterate( readFileByName(contigs-all.fasta) 
-       if( getitem(iterator/0/value 0) == ">") 
+    iterate( readFileByName(contigs-all.fasta) myDict
+       if( getitem(myDict/value 0) == ">") 
           append( 
-             regexp(iterator/0/value "length_(?P<value>\\d+)_")        
+             regexp(myDict/value "length_(?P<value>\\d+)_")        
              report/contigs/contig_lengths
           )
        )
@@ -343,7 +343,7 @@ The number of contigs can then be set:
 
 The total length of all contigs can be calculated using python’s fsum(), which sums a numeric array:
 
-    store( fsum(contig_lengths) report/contigs/sample_genome_size
+    store( fsum(contig_lengths) report/contigs/assembly_genome_size
 
 ###Interpreter
 
