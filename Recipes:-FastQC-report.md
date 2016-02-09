@@ -243,45 +243,46 @@ Pretty-printing makes the JSON version look longer but content-wise it is about 
                         "\">>(?s)(?!END_MODULE)(?P<name>[^\\t]+)\\t(?P<state>\\w+)\\n(?P<value>[^>]*)>>END_MODULE\"",
                         "camelCase"
                     ],
+                    myDict,
                     [
                         "store",
-                        "report/FastQC_Sections/{iterator/0/name}",
+                        "report/FastQC_Sections/{myDict/name}",
                         "tmp/fqbase"
                     ],
                     [
                         "store",
-                        "iterator/0/state",
+                        "myDict/state",
                         "{fqbase}/state"
                     ],
-                    ["if", ["not", ["sequenceIncludes", ["basicStatistics", "overrepresentedSequences"], "iterator/0/name"]], 
+                    ["if", ["not", ["sequenceIncludes", ["basicStatistics", "overrepresentedSequences"], "myDict/name"]], 
                         ["append",
                             [
                                 "importTabular",
                                 "iterator/0/value",
                                 "camelCase",
-                                ["iif","iterator/0/name", "==", "sequenceDuplicationLevels", 1, 0]
+                                ["iif","myDict/name", "==", "sequenceDuplicationLevels", 1, 0]
                             ],
                             "{fqbase}/table"
                         ]
                     ],
-                    ["if", "iterator/0/name", "==", "basicStatistics", 
+                    ["if", "myDict/name", "==", "basicStatistics", 
                         [
                             "store",
                             [
                                 "regexp",
-                                "iterator/0/value",
+                                "myDict/value",
                                 "\"\\n(?!#)(?P<name>[^\\t]+)\\t(?P<value>[^\\t]+)\"",
                                 "camelCase"
                             ],
                             "{fqbase}/{name}"
                         ]
                     ],
-                    ["if", "iterator/0/name","==","sequenceDuplicationLevels",
+                    ["if", "myDict/name","==","sequenceDuplicationLevels",
                         [
                             "store",
                             [
                                 "regexp",
-                                "iterator/0/value",
+                                "myDict/value",
                                 "\"(?P<name>#Total Duplicate Percentage)\\t(?P<value>[^\\t\\n]+)\"",
                                 "camelCase"
                             ],
