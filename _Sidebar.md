@@ -1,7 +1,7 @@
 * [Home](home) 
 * [Getting Started](getting-started)
 * [Docs](docs)
-* [Ontology for Quality Control](ontology-for-quality-control)
+* [Quality Control Ontology](quality-control-ontology)
 * [Recipe: FastQC report](https://github.com/Public-Health-Bioinformatics/rcqc/wiki/Recipes:-FastQC-report)
 * [Recipe: FLASH log file](https://github.com/Public-Health-Bioinformatics/rcqc/wiki/Recipes:-FLASH-log-file)
 * [Recipe: Quast report](https://github.com/Public-Health-Bioinformatics/rcqc/wiki/Recipes:-Quast)
