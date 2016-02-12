@@ -85,6 +85,7 @@ The following QC metrics are being implemented in the IRIDA assembly/annotation 
 | | Issue | Insufficient long contigs
 | | Implication | Not matching to correct genome?
 | | Input | report/contigs/lengths (array)
+| | Algorithm | Uses the contig N50 length algorithm to find out which contig contains threshold at which half the assembly length is reached, and how long that contig is.  The contigs are ordered from largest to smallest.
 | | Formula | Fail if N50 < 200kb
 | **Sample contig lengths**
 | | Issue | Insufficient minimum contig length
