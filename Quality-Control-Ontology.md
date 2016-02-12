@@ -89,11 +89,10 @@ The following QC metrics are being implemented in the IRIDA assembly/annotation 
 | **Sample contig lengths**
 | | Issue | Insufficient minimum contig length
 | | Implication | Gene annotation will be faulty
-| | Algorithm | Most genes are ~1k in length, so a 2 k threshold allows most of genome to be annotated reliably.
+| | Algorithm | Most genes are ~1k in length, so if 99% of an assembly's nucleotide length is explained by contigs that are 2k bp or larger this allows most of genome to be annotated reliably.  (N50 should also be included as a constraint since it ensures that there are much longer contigs in the first place.)
 | | Input | report/contigs/lengths
 | | Formula | Fail if N99 < 2kb
 
 Not implemented yet:
 number of break points compared to reference genome
-Quast: rearrangements or break points = assembly reordering of segments.
-depending on organism (recombination)
+Quast: rearrangements or break points = assembly reordering of segments depending on organism (recombination)
