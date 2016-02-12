@@ -78,7 +78,7 @@ The following QC metrics are being implemented in the IRIDA assembly/annotation 
 | **Sample contig count**
 | | Issue | Too many contigs (>200)
 | | Implication | Poor assembly? Wrong reference genome?
-| | Algorithm | From quast, command line script, or use RC to count the contigs directly in contigs.fasta
+| | Algorithm | If this isn't already calculated from some package like QUAST, then count the contigs directly in the assembly's contigs FASTA file.
 | | Input | report/contigs/count
 | | Formula | Fail if count > 200
 | **Sample contig lengths**
