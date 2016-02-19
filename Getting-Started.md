@@ -1,4 +1,6 @@
 ##DRAFT
+This is a guide to getting started using the command line rcqc.py app.
+
 ###Installation
 
 This is a regular python 2.6/2.7 script; it has a few dependencies: dateutils and pyparsing, both of which can be installed using pip.  This app also relies on the rcqc_functions/rcqc_functions.py script in its main folder.  
