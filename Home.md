@@ -1,4 +1,4 @@
-Welcome to the Report Calc for Quality Control (RCQC) wiki! Firstly, as this system and documentation is in BETA/DRAFT stage, we welcome any comments / bug reports / help requests on the [issues](issues) forum!
+Welcome to the Report Calc for Quality Control (RCQC) wiki! Firstly, as this system and documentation is in BETA/DRAFT stage, we welcome any comments / bug reports / help requests on the [issues](https://github.com/Public-Health-Bioinformatics/rcqc/issues) forum!
 
 A few key points:
 
