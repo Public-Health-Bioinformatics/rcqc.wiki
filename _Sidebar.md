@@ -1,5 +1,6 @@
 * [Home](home) 
-* [Getting Started](getting-started)
+* [Getting Started - Command Line](getting-started)
+* [Getting Started - Galaxy](getting-started-galaxy)
 * [Docs](docs)
 * [Quality Control Ontology](quality-control-ontology)
 * [Recipe: FastQC report](https://github.com/Public-Health-Bioinformatics/rcqc/wiki/Recipes:-FastQC-report)
