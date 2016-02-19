@@ -34,3 +34,8 @@ You should then see this output JSON in a dataset called "rcqc_json" :
     "tool_version": "0.0.7"
 }
 ```
+Notes about coding variables and constants:
+* Minimal whitespace needs to occur between parameters.  Commas are not used as delimiters.
+* A parameter is considered numeric if it can be parsed that way - but numbers will be considered strings if quoted.
+* Parameters should be quoted if they are strings that contain brackets or spaces that would confuse their interpretation as such.  This is often true of regular expressions.
+* Textual parameters like "foo" are looked-up to see if they exist in RCQC's variable namespace.  If they don't exist there then they are interpreted as string constants.  (If there is a conflict - if a string parameter is being looked up as a stored variable when it should be a constant, just put it in quotes; otherwise one doesn't really need to use quotes.)
