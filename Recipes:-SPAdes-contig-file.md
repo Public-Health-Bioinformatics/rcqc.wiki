@@ -57,19 +57,20 @@ The JSON report data follows.  See the [Ontology for Quality Control](ontology-f
         "contig_N50_QC_threshold": 200000
     },
     "@context": {
-        "contigs": "http://purl.obolibrary.org/obo/SO_0001462",
-        "genome_size_ratio_QC_threshold": "http://purl.obolibrary.org/obo/GenEpiO_0001564",
-        "contig_N99_QC_threshold": "http://purl.obolibrary.org/obo/GenEpiO_0001566",
-        "assembly_genome_size": "http://purl.obolibrary.org/obo/GenEpiO_0001561",
-        "genome_size_ratio": "http://purl.obolibrary.org/obo/GenEpiO_0001563",
-        "contig_N50": "http://purl.obolibrary.org/obo/OBI_0001941",
-        "contig_N99": "http://purl.obolibrary.org/obo/GenEpiO_0001570",
-        "contig_count_QC_threshold": "http://purl.obolibrary.org/obo/GenEpiO_0001571",
-        "contig_count": "http://purl.obolibrary.org/obo/GenEpiO_0000093",
-        "reference_genome_identifier": "http://purl.obolibrary.org/obo/GenEpiO_0001562",
-        "date": "http://purl.obolibrary.org/obo/IAO_0000416",
-        "reference_genome_size": "http://purl.obolibrary.org/obo/GenEpiO_0001560",
-        "contig_N50_QC_threshold": "http://purl.obolibrary.org/obo/GenEpiO_0001565"
+        "obo": "http://purl.obolibrary.org/obo/",
+        "contigs": "obo:SO_0001462",
+        "genome_size_ratio_QC_threshold": "obo:GenEpiO_0001564",
+        "contig_N99_QC_threshold": "obo:GenEpiO_0001566",
+        "assembly_genome_size": "obo:GenEpiO_0001561",
+        "genome_size_ratio": "obo:GenEpiO_0001563",
+        "contig_N50": "obo:OBI_0001941",
+        "contig_N99": "obo:GenEpiO_0001570",
+        "contig_count_QC_threshold": "obo:GenEpiO_0001571",
+        "contig_count": "obo:GenEpiO_0000093",
+        "reference_genome_identifier": "obo:GenEpiO_0001562",
+        "date": "obo:IAO_0000416",
+        "reference_genome_size": "obo:GenEpiO_0001560",
+        "contig_N50_QC_threshold": "obo:GenEpiO_0001565"
     }
 }
 ```
