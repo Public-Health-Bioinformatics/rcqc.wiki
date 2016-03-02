@@ -2,19 +2,20 @@ The RCQC interpreter's output JSON report for quality control can be easily augm
 ```
 {
   "@context": {
-        "date": "http://purl.obolibrary.org/obo/IAO_0000416",
-        "contigs": "http://purl.obolibrary.org/obo/SO_0001462",
-        "genome_size_ratio": "http://purl.obolibrary.org/obo/GenEpiO_0001563",
-        "genome_size_ratio_QC_threshold": "http://purl.obolibrary.org/obo/GenEpiO_0001564",
-        "assembly_genome_size": "http://purl.obolibrary.org/obo/GenEpiO_0001561",
-        "reference_genome_size": "http://purl.obolibrary.org/obo/GenEpiO_0001560",
-        "reference_genome_identifier": "http://purl.obolibrary.org/obo/GenEpiO_0001562",
-        "contig_N50": "http://purl.obolibrary.org/obo/OBI_0001941",
-        "contig_N50_QC_threshold": "http://purl.obolibrary.org/obo/GenEpiO_0001565",
-        "contig_N99": "http://purl.obolibrary.org/obo/GenEpiO_0001570",
-        "contig_N99_QC_threshold": "http://purl.obolibrary.org/obo/GenEpiO_0001566",
-        "contig_count": "http://purl.obolibrary.org/obo/GenEpiO_0000093",
-        "contig_count_QC_threshold": "http://purl.obolibrary.org/obo/GenEpiO_0001571"
+        "obo": "http://purl.obolibrary.org/obo/",
+        "date": "obo:IAO_0000416",
+        "contigs": "obo:SO_0001462",
+        "genome_size_ratio": "obo:GenEpiO_0001563",
+        "genome_size_ratio_QC_threshold": "obo:GenEpiO_0001564",
+        "assembly_genome_size": "obo:GenEpiO_0001561",
+        "reference_genome_size": "obo:GenEpiO_0001560",
+        "reference_genome_identifier": "obo:GenEpiO_0001562",
+        "contig_N50": "obo:OBI_0001941",
+        "contig_N50_QC_threshold": "obo:GenEpiO_0001565",
+        "contig_N99": "obo:GenEpiO_0001570",
+        "contig_N99_QC_threshold": "obo:GenEpiO_0001566",
+        "contig_count": "obo:GenEpiO_0000093",
+        "contig_count_QC_threshold": "obo:GenEpiO_0001571"
     },
     "contigs": {
         "contig_lengths": [128, 151, ... 426460, 427122, 1924249 ],
