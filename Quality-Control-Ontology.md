@@ -29,15 +29,14 @@ The RCQC interpreter's output JSON report for quality control can be easily augm
         "reference_genome_size": 4857000,
         "assembly_genome_size": 4615592,
         "genome_size_ratio": 0.04970310891496809,
-        "genome_size_ratio_QC_threshold": 0.10000000000000001,
+        "genome_size_ratio_QC_threshold": 0.10000000000000001
     },
     "date": "2016-02-05 01:42",
     ...
 }
 ```
 
-The above report can then be transformed (e.g. using server side code like https://github.com/RDFLib/rdflib-jsonld, or using online [EasyRDF](http://www.easyrdf.org/converter) ) to obtain the ontology-coded data’s RDF equivalent.  (No attention has been paid to providing the report record itself with an identifier). 
-
+The above report can then be transformed (e.g. using server side code like https://github.com/RDFLib/rdflib-jsonld, or using online [EasyRDF](http://www.easyrdf.org/converter) ) to obtain the ontology-coded data’s RDF equivalent.
 ```
 <?xml version="1.0" encoding="utf-8" ?>
 <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:ns0="http://purl.obolibrary.org/obo/">
