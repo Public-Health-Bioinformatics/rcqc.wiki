@@ -110,14 +110,18 @@ store( length( contig_lengths ) report/contigs/count )
 store( 200 report/contigs/contig_count_QC_threshold )
 store( 200000 report/contigs/contig_N50_QC_threshold )
 store( 2000 report/contigs/contig_N99_QC_threshold )
-
-if( ( genome_size_ratio > genome_size_ratio_QC_threshold ) fail(qc "Failed genome size ratio threshold") ) 
 store( statisticN( contig_lengths 50 ) report/contigs/contig_N50 ) 
 store( statisticN( contig_lengths 99 ) report/contigs/contig_N99 ) 
 store( sorted( contig_lengths ) contig_lengths ) 
-if( contig_N50 < contig_N50_QC_threshold fail(qc "Failed minimum N50 contig length threshold")  ) 
-if( contig_N99 < contig_N99_QC_threshold fail(qc "Failed minimum N99 contig length threshold")  ) 
-if( report/contigs/contigs_count > contig_count_QC_threshold fail(job "Failed minimum contig count threshold" ) ) 
+
+if( ( genome_size_ratio > genome_size_ratio_QC_threshold ) 
+   fail(qc "Failed genome size ratio threshold") ) 
+if( contig_N50 < contig_N50_QC_threshold 
+   fail(qc "Failed minimum N50 contig length threshold")  ) 
+if( contig_N99 < contig_N99_QC_threshold 
+   fail(qc "Failed minimum N99 contig length threshold")  ) 
+if( report/contigs/contigs_count > contig_count_QC_threshold 
+   fail(job "Failed minimum contig count threshold" ) ) 
 ```
 #####Plain format: Reporting section
 ```
