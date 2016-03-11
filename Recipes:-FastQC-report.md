@@ -1,5 +1,47 @@
 This example shows how to text-mine every field and table of data within a FastQC report, converting it into a memory resident data structure, and finally, outputing an HTML report of this content.  The short form (which can be directly entered into the Galaxy RCQC tool's "Modify rule section > Add rule(s) in format ..." input area) is followed by the JSON encoded version which is the file format that rules are converted to.
 
+#####Plain format recipe
+The program below first loads the entire FastQC file into memory, then extracts the report's version number, and then iterates through each section, converting it into tabular data most of the time, but a few FastQC report quirks are handled with conditionals that detect which section of the file is currently being worked on. 
+
+```
+store( loadFileByName( "FastQC report" ) temp/FastQC ) 
+store( 
+    regexp( FastQC "##FastQC\s*(?P<value>\d+(.\d+)*)" ) 
+    report/FastQCVersion 
+) 
+iterate( 
+         regexp( FastQC ">>(?s)(?!END_MODULE)(?P<name>[^\t]+)\t(?P<state>\w+)\n(?P<value>[^>]*)>>END_MODULE" camelCase ) myDict
+         store( report/FastQC_Sections/{myDict/name} tmp/fqbase ) 
+         store( myDict/state {fqbase}/state ) 
+         if( 
+             not( sequenceIncludes( ( basicStatistics overrepresentedSequences ) myDict/name ) ) 
+             append( 
+                 importTabular( myDict/value camelCase iif( myDict/name == sequenceDuplicationLevels 1 0 ) ) 
+                 {fqbase}/table 
+             ) 
+         ) 
+         if( 
+             myDict/name == basicStatistics 
+             store( 
+                 regexp( myDict/value "\n(?!#)(?P<name>[^\t]+)\t(?P<value>[^\t]+)" camelCase ) 
+                 {fqbase}/{name}
+             ) 
+         ) 
+         if(
+             myDict/name == sequenceDuplicationLevels 
+             store( 
+                 regexp( myDict/value "(?P<name>#Total Duplicate Percentage)\t(?P<value>[^\t\n]+)" camelCase ) 
+                 {fqbase}/{name} 
+             ) 
+         ) 
+    ) 
+    writeFile( 
+          pageHtml( getHtml( report ) "My Report Widget" ) 
+          report.html
+    ) 
+```
+
+
 This is the beginning of an example FastQC file on which the program is run:
 
 ```
@@ -112,7 +154,7 @@ Sequence length 35-251
 >>END_MODULE
 ```
 
-After text-mining, the HTML report below is generated.  It has field and table column labels captured and transformed into camel case.  It contain the tabular data itself.  On-screen, the report below expands sections when a user mouses over them.
+After text-mining, the HTML report below can be generated.  It has field and table column labels captured and transformed into camel case.  It contain the tabular data itself.  On-screen, the report below expands sections when a user mouses over them.
 
 ![Figure 1 - Rule sections](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/fastqc_report.png)
 
@@ -156,52 +198,13 @@ The beginning of the equivalent JSON output data looks like:
                 ...
 ```
 
-#####Plain format
-The program below first loads the entire FastQC file into memory, then extracts the report's version number, and then iterates through each section, converting it into tabular data most of the time, but a few FastQC report quirks are handled with conditionals that detect which section of the file is currently being worked on. 
 
-```
-store( loadFileByName( "FastQC report" ) temp/FastQC ) 
-store( 
-    regexp( FastQC "##FastQC\s*(?P<value>\d+(.\d+)*)" ) 
-    report/FastQCVersion 
-) 
-iterate( 
-         regexp( FastQC ">>(?s)(?!END_MODULE)(?P<name>[^\t]+)\t(?P<state>\w+)\n(?P<value>[^>]*)>>END_MODULE" camelCase ) myDict
-         store( report/FastQC_Sections/{myDict/name} tmp/fqbase ) 
-         store( myDict/state {fqbase}/state ) 
-         if( 
-             not( sequenceIncludes( ( basicStatistics overrepresentedSequences ) myDict/name ) ) 
-             append( 
-                 importTabular( myDict/value camelCase iif( myDict/name == sequenceDuplicationLevels 1 0 ) ) 
-                 {fqbase}/table 
-             ) 
-         ) 
-         if( 
-             myDict/name == basicStatistics 
-             store( 
-                 regexp( myDict/value "\n(?!#)(?P<name>[^\t]+)\t(?P<value>[^\t]+)" camelCase ) 
-                 {fqbase}/{name}
-             ) 
-         ) 
-         if(
-             myDict/name == sequenceDuplicationLevels 
-             store( 
-                 regexp( myDict/value "(?P<name>#Total Duplicate Percentage)\t(?P<value>[^\t\n]+)" camelCase ) 
-                 {fqbase}/{name} 
-             ) 
-         ) 
-    ) 
-    writeFile( 
-          pageHtml( getHtml( report ) "My Report Widget" ) 
-          report.html
-    ) 
-```
+#####JSON version of recipe
+RCQC can have its recipes directly in JSON format, which can be executed as follows:
 
-#####JSON
-This can be executed as follows:
+    rcqc.py -H "[path to output HTML report file]" -i "fastqc_report.txt:FastQC report:txt" -r "[Path to recipe file below]"
 
-    rcqc.py -H "[path to output HTML report file]" -i "fastqc_report.txt:FastQC report:txt" -r "[Path to rule file below]"
-
+Recipe file:
 ```
 {
 	"rulesets": [{
