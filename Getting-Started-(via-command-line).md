@@ -19,12 +19,11 @@ This instructs the interpreter to store the string "hello world!" into the names
 
 Then in the same folder involk the RCQC interpreter:
 
-    rcqc.py ....
+    rcqc.py -p hello.txt -o hello.json
 
-You should then see this output JSON in a dataset called "rcqc_json" :
+You should then see this output JSON in a file called "hello.json" :
 ```
 {   
-    "myvariable": "Hello World!",  
     "date": "2016-02-05 01:42",
     "job": {
         "status": "ok"
@@ -34,6 +33,7 @@ You should then see this output JSON in a dataset called "rcqc_json" :
     },
     "title": "RCQC Quality Control Report",
     "tool_version": "0.0.7"
+    "myvariable": "Hello World!",  
 }
 ```
 Notes about coding variables and constants:
