@@ -25,9 +25,7 @@
 
 ###Rule language
 
-The RCQC language adopts python’s “operator” and “built-in” functions, and our own iterative functions which are tuned to extracting and reporting variable data from text files.  Rather than using the cryptic string manipulation syntax of the linux awk and sed commands, RCQC relies heavily on pythons iteration mechanism, combined with its findall() regular expression function, which RCQC wraps inside its regexp() function.  
-
-Determining how much algorithmic prowess an RC language should have - versus how much calculation should be enclosed inside workflow app black boxes - is the rub. 
+The RCQC language adopts python’s “operator” and “built-in” functions, and our own iterative functions which are tuned to extracting and reporting variable data from text files.  Rather than using the cryptic string manipulation syntax of the linux awk and sed commands, RCQC relies heavily on pythons iteration mechanism, combined with its findall() regular expression function, which RCQC wraps inside the "regexp()" function.  
 
 ####Rule sections
 
