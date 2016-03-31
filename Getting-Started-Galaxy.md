@@ -31,3 +31,4 @@ Then set the "Output 'report/' namespace as json dataset" to "Yes", and submit t
     "tool_version": "0.0.7"
 }
 ```
+"myvariable" shows the value it has been set to.
