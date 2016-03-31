@@ -14,7 +14,7 @@ The first thing to understand is that RCQC's rules interact with a hierarchic na
 
 Type this into the "Modify rule section" add rule input area:
 
-    store( "hello world!" report/myvariable)
+    store( "Hello World!" report/myvariable)
 
 Then set the "Output 'report/' namespace as json dataset" to "Yes", and submit the form.  You should then see this output JSON in a dataset called "rcqc_json" :
 ```
