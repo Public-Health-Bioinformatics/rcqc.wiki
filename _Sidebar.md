@@ -1,5 +1,5 @@
 * [Home](home) 
-* [Getting Started](getting-started)
+* [Getting Started](getting-started-(via-command-line)
 * [Getting Started - Galaxy](getting-started-galaxy)
 * [Docs](docs)
 * [Quality Control Ontology](quality-control-ontology)
