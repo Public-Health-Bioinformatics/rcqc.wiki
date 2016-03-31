@@ -1,5 +1,7 @@
 Welcome to the Report Calc for Quality Control (RCQC) wiki! Firstly, as this system and documentation is in BETA/DRAFT stage, we welcome any comments / bug reports / help requests on the [issues](https://github.com/Public-Health-Bioinformatics/rcqc/issues) forum!
 
+One opening comment is that RCQC started out as a basic scheme for text mining quality control parameters and testing them against threshold values in an interpreted manner that one can adjust run-time.  The need for reporting functionality led to the addition of a hierarchic namespace that all report content could be stored in.
+ 
 A few key points:
 
 * RCQC is a command line interpreter for an RCQC scripting language that can text-mine documents for field labels and values, and store them in its memory resident data store.  We supply a variety of simple "recipe" scripts that can do this for FastQC, QUAST, CheckM, etc. quality control (QC) reporting tools that are positioned within your bioinformatics pipeline.  A call to rcqc.py occurs downstream from the aforementioned QC reporting tool(s) so that RCQC can text-mine their logs and reports.
@@ -8,7 +10,7 @@ A few key points:
 * RCQC can execute rules that test QC measurements against known QC thresholds in order to stop workflow execution when a critical QC issue arises.  Custom messaging can be shown that describes each QC issue.
 * A few Galaxy bioinformatics platform "wrappers" - RCQC-lite and RCQC advanced - enable users to have all this functionality within Galaxy.
 
-The RCQC development cycle begins with a more experienced programmer putting the QC tool in place into an existing workflow, and then adding the rcqc.py call along with the appropriate recipe script.  The script file contains any desired QC thresholds and rules. Later, researchers and administrators can tweak QC settings within the script file only.  They don't have to touch the pipeline code itself, or recompile anything. (Provenance and versioning can be handled by including change authorship and settings directly in the QC report document for each job run).
+The RCQC development cycle begins with a more experienced programmer putting the QC tool in place into an existing workflow, and then adding the rcqc.py call along with an appropriate recipe script.  The script file contains any desired QC thresholds and rules. Later, researchers and administrators can tweak QC settings within the script file only.  They don't have to touch the pipeline code itself, or recompile anything. (Provenance and versioning can be handled by including change authorship and settings directly in the QC report document for each job run).
 
 Behind the scenes the RCQC interpreter offers a basic functional programming language that borrows heavily from python to lessen the learning curve.  It also provides elegant text-mining functions so that program code can focus more on expressing the quality control settings and rules involved, for easy inspection and modification.  RCQC accomplishes loops only through iterators that comb through existing data, and it has no facility for launching other programs, and so is meant to be a "middle-layer" app used to examine and report other app output, and to steer workflow execution.
 
