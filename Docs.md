@@ -250,7 +250,7 @@ In the condition expression currently no boolean short circuit functionality is 
 
 ####Regular expressions
 
-For text mining we offer the stalwart python regular expression text-matching functionality, including the “named group” feature which allows portions of an expression’s matched text to be labeled and stored in a dictionary that has group names for keys.  In this way we extract labeled log file items.  A very helpful tool in this regard is [https://www.debuggex.com](https://www.debuggex.com) which provides a “railroad track” diagram of the python regular expression one is building, as well as real-time testing of the expression.  For example, one regular expression for extracting some of the FLASH (Fast Length Adjustment of SHort reads) application flash.log file text is:
+For text mining we offer the stalwart python regular expression text-matching functionality, including the “named group” feature which allows portions of an expression’s matched text to be labeled and stored in a dictionary that has group names for keys.  In this way we extract labeled log file items.  Helpful tools in this regard are [https://regex101.com](https://regex101.com), and [https://www.debuggex.com](https://www.debuggex.com) which enable real-time testing of regular expressions.  For example, one regular expression for extracting some of the FLASH (Fast Length Adjustment of SHort reads) application flash.log file text is:
 
     \[FLASH]\s*(?P<name>\w+[\s\w]*):\s*(?P<value>[^\n]*)
 
