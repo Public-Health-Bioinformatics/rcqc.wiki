@@ -1,9 +1,8 @@
-Welcome to the Report Calc for Quality Control (RCQC) wiki! Firstly, as this system and documentation is in BETA/DRAFT stage, we welcome any comments / bug reports / help requests on the [issues](https://github.com/Public-Health-Bioinformatics/rcqc/issues) forum!
-
-One opening comment is that RCQC started out as a basic scheme for text mining quality control parameters and testing them against threshold values in an interpreted manner that one can adjust run-time.  The need for reporting functionality led to the addition of a hierarchic namespace that all report content could be stored in.
+**Note: as this system and documentation is in BETA/DRAFT stage, we welcome any comments / bug reports / help requests on the [issues](https://github.com/Public-Health-Bioinformatics/rcqc/issues) forum!**
  
 A few key points:
 
+* RCQC started out as a basic scheme for text mining quality control parameters and testing them against threshold values in an interpreted manner that one can adjust run-time.  The need for reporting functionality led to the addition of a hierarchic namespace that all report content could be stored in.
 * RCQC is a command line interpreter for an RCQC scripting language that can text-mine documents for field labels and values, and store them in its memory resident data store.  We supply a variety of simple "recipe" scripts that can do this for FastQC, QUAST, CheckM, etc. quality control (QC) reporting tools that are positioned within your bioinformatics pipeline.  A call to rcqc.py occurs downstream from the aforementioned QC reporting tool(s) so that RCQC can text-mine their logs and reports.
 * RCQC has a few commands for writing out reports of this content in JSON, HTML or tabular format.
 * RCQC memory resident data store items are accessed using a path namespace of form a/b/c starting from root "a" and leading to variable "c".
