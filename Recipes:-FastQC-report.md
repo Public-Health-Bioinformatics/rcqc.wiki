@@ -1,6 +1,6 @@
 This example shows how to text-mine every field and table of data within a FastQC report, converting it into a memory resident data structure, and finally, outputing an HTML report of this content.  There are two formats that an RCQC recipe file can be in.  The **plain format recipe** can be directly entered into the Galaxy RCQC tool's "Modify rule section > Add rule(s) in format ..." input area).  The **JSON format recipe** is the JSON file format that RCQC doesn't need to parse.  It has some extra features like named sections that can be selectively executed.
 
-#####Plain format recipe
+##### Plain format recipe
 The program below first loads the entire FastQC file into memory, then extracts the report's version number, and then iterates through each section, converting it into tabular data most of the time, but a few FastQC report quirks are handled with conditionals that detect which section of the file is currently being worked on. 
 
 ```
@@ -199,7 +199,7 @@ The beginning of the equivalent JSON output data looks like:
 ```
 
 
-#####JSON format recipe
+##### JSON format recipe
 RCQC can have its recipes directly in JSON format, which can be executed as follows:
 
     rcqc.py -H "[path to output HTML report file]" -i "fastqc_report.txt:FastQC report:txt" -r "[Path to recipe file below]"
