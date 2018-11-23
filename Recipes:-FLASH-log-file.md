@@ -27,7 +27,7 @@ This code demonstrates the extraction of field data from one "Read combination s
 [FLASH] 1.723 seconds elapsed
 ```
 
-#####Plain format
+##### Plain format
 file/flash/flash_text contains the flash.log text.
 myregexpressions/re_flash_param contains the regular expression as a string constant.  regexp() iterates through each matched regular expression group {name} and {value} , returning them one by one to the calling store() function, yielding  report/flash/parameters/{name} = {value}.  HTML and tabular reports are written.  Finally the iconcat() function gets the same HTML report content to the HTML index page (that outlines the output folder content - this is handy in Galaxy when the RCQC tool is used there.)
 
@@ -78,7 +78,7 @@ And generates the following report data:
 }
 ...
 ```
-#####JSON format
+##### JSON format
 ```
 {
     "rulesets": [
