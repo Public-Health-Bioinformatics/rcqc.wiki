@@ -1,4 +1,4 @@
-###Installation
+### Installation
 
 The app will be available as the Galaxy RCQC tool in the main http://toolshed.g2.bx.psu.edu .  For now it can be installed via this site's github archive or via http://salk.bccdc.med.ubc.ca/toolshed .
 
@@ -6,7 +6,7 @@ This is a regular python 2.6/2.7 script; it has a few dependencies: dateutils an
 
 (In the future we may also require rdflib-jsonld to enable JSON-LD encoded ontology metadata to export RDF formatted content). 
 
-###"Hello World" using the Galaxy RCQC tool
+### "Hello World" using the Galaxy RCQC tool
 
 Running the Galaxy RCQC Tool is an easy way to get started with script writing because one can begin with an empty ruleset, and enter rules in the simple "function(parameter1 parameter2 ...)" syntax in the "Modify Rule Section".  Once you have a line or two, you can run the RCQC tool to see how they execute.  
 
