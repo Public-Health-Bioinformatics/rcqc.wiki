@@ -74,7 +74,7 @@ The JSON report data follows.  See the [Ontology for Quality Control](ontology-f
     }
 }
 ```
-#####Plain format: reference genome section
+##### Plain format: reference genome section
 The following rules set up parameters for example salmonella and E-coli reference genomes.  They can be entered into the Galaxy RCQC tool "modify rule section" input directly, or, as shown in the JSON file below, can be given their own named rule section that can be selected for execution at run-time.
 
 ```
@@ -90,7 +90,7 @@ store(ASM93507v1 report/contigs/reference_genome_identifier )
 store(0.3 report/contigs/genome_size_ratio_QC_threshold )
 ```
 
-#####Plain format: process rule section
+##### Plain format: process rule section
 ```
 iterate( readFileByName( contigs-all.fasta ) myDict
     if( getitem( myDict/value 0 ) == ">" 
@@ -108,7 +108,7 @@ store( sorted( contig_lengths ) contig_lengths )
 store( statisticN( contig_lengths 50 ) report/contigs/contig_N50 ) 
 store( statisticN( contig_lengths 99 ) report/contigs/contig_N99 )  
 ```
-#####Plain format: Quality Control section
+##### Plain format: Quality Control section
 ```
 store( 200 report/contigs/contig_count_QC_threshold )
 store( 200000 report/contigs/contig_N50_QC_threshold )
@@ -123,14 +123,14 @@ if( contig_N99 < contig_N99_QC_threshold
 if( report/contigs/contigs_count > contig_count_QC_threshold 
    fail(job "Failed minimum contig count threshold" ) ) 
 ```
-#####Plain format: Reporting section
+##### Plain format: Reporting section
 ```
 store( rulesets/0/@context report/@context )
 writeFile( pageHtml( getHtml( report "My Report Widget" ) ) report.html ) 
 iconcat( report_html getHtml( report "My Tool Report" ) ) 
 ```
 
-#####JSON version
+##### JSON version
 To execute the JSON version - and load the salmonella reference genome specs - one would enter the command line:
 
     rcqc.py -H "name_of_output_html_file.html" -f "output_folder" -i "contigs-all-like-above.fasta:contigs-all.fasta:fasta " -r "my_rule_file_like_below.json" -e "Settings-salmonella,Processing,Quality control,Reporting"
