@@ -1,4 +1,4 @@
-#####Example Data
+##### Example Data
 Below is a listing of the quast32_transposed_example.tsv data:
 
 As the Quast report says, 'All statistics are based on contigs of size >= 500 bp, unless otherwise noted (e.g., "# contigs (>= 0 bp)" and "Total length (>= 0 bp)" include all contigs).'
@@ -61,14 +61,14 @@ This gets converted to Json data:
 and an HTML report:
 ![Quast report](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/Quast_report.png)
 
-#####Plain format
+##### Plain format
 ```
 store (loadFileByName( Quast_report) data )
 append ( importTabular( data camelCase) report/table )
 writeFile ( pageHtml( getHtml(report) "Quast Report" ) "Quast_report.html")
 
 ```
-#####JSON format
+##### JSON format
 ```
 {
 	"rulesets": [{
