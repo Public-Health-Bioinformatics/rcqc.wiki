@@ -1,4 +1,4 @@
-###Index
+### Index
 1. [Rule language](#rule-language)
  1. [Rule sections](#rule-sections)
  1. [Namespace](#namespace)
@@ -23,11 +23,11 @@
 
 ***
 
-###Rule language
+### Rule language
 
 The RCQC language adopts python’s “operator” and “built-in” functions, and our own iterative functions which are tuned to extracting and reporting variable data from text files.  Rather than using the cryptic string manipulation syntax of the linux awk and sed commands, RCQC relies heavily on pythons iteration mechanism, combined with its findall() regular expression function, which RCQC wraps inside the "regexp()" function.  
 
-####Rule sections
+#### Rule sections
 
 Sections of a rule file can be executed at desired points in a workflow.  The screenshot below partly reveals three sections of a rule file: “settings-salmonella”, “settings-ecoli”, and “processing”.  If a workflow is being given a salmonella sample, then the “settings-salmonella” section would be set to execute, followed by the general “processing” ruleset.  ![Figure 1 - Rule sections](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/rule_list.png)
 
@@ -37,15 +37,15 @@ The Galaxy RCQC form’s “Rule section execution” selection(s) control this;
 
 Rules in a section are executed in order.  However, before we detail the rule format, we need to describe the namespace of variables that rules access.
 
-####Namespace
+#### Namespace
 
 The Report Calc for Quality Control namespace is used by rules to access and set its own in-memory data structure.  The namespace syntax is a variation on the familiar file system **x/y/z** style location path in which each level in a hierarchy is separated by a forward slash.  Any variable can be saved to a namespace location since each branch of this hierarchy is a (python) dictionary supporting alphanumeric names, or is a python list of items.  When assigning a value, for example, stating “store(4857000 report/contigs/reference_genome_size)”, any heretofore missing path level, e.g “contigs/”, is created as a dictionary.  Python dictionary keys allow any string, so this accommodates keys that contain dashes, periods, spaces and semicolons (but we disallow forward slashes because of their use in the namespace syntax).  This conveniently allows most text labels and their values to be copied directly from text files.
 
-####Top-level namespaces
+#### Top-level namespaces
 
 A top-level namespace location is a RCQC namespace location that doesn’t have any forward slashes (“/”) in it.  One can have as many top-level locations (variables) as desired, but for clarity, they should be named so as not to be confused with function names (like “pow” or “add”).  
 
-####Namespace: report
+#### Namespace: report
 
 By convention, a pre-defined “report” entity (actually a python dictionary) exists at the top level.  It has a few preset keys for the report’s date, title and job or quality control status. RCQC rules can add more key-value pairs to this structure to document a job’s quality control status. 
 
@@ -70,15 +70,15 @@ Our general statisticN() function below has been used to calculate the N50 and N
     store( statisticN(contig_lengths 50) report/contigs/N50
     store( statisticN(contig_lengths 99) report/contigs/N99
 
-####Namespace: report/status
+#### Namespace: report/status
 
 After all the rules have processed and any output files have been written, if a rule has set the **report/status** location to “fail”, the RCQC app will exit with an error code of 1. This enables jobs to be halted as a result of QC.
 
-####Location abbreviation
+#### Location abbreviation
 
 If the tailing **z** part of a location is unique, one can use that instead of the whole **x/y/z** part when specifying a function parameter.  For example, once a value for the "report/paired_read/min_overlap_status" location has been set, it can be referred to by "min_overlap_status". The latest use of a store(value, location) function controls where its abbreviation points to.  One exception: paths that end in numeric indexes, like iterator/0, are not accessible by abbreviation.  Use with caution since an abbreviation **z** might have been reset by a different **r/s/z** store action.
 
-####Data file input
+#### Data file input
 
 In order for the RCQC app to extract particular fields or columns of information from a text file, it must first receive basic information on each file so that it is easy to reference within rules. RCQC’s command line app receives each file’s path file reference (relative or absolute), file label and file type (suffix) information. These are entered into the namespace as follows:
 
@@ -110,7 +110,7 @@ In the Galaxy RCQC form there is the option of selecting one or more datasets in
 
 ![Figure X - Galaxy file input](https://raw.githubusercontent.com/Public-Health-Bioinformatics/rcqc/master/docs/img/file_input.png)
 
-####Data file output
+#### Data file output
 
 rcqc.py’s output file folder path defines where the tool can create output files. Namespace content can be written there in a few file formats (text, HTML, and JSON) as follows.
 
@@ -130,7 +130,7 @@ The **getHtml()** function converts any dictionary or list data structure to a p
 
     writeFile( wrapHtml( getHtml([content])) [file name])
 
-####Report daisy-chain
+#### Report daisy-chain
 
 In order to easily daisy-chain RCQC output so that particular instances of it can contribute to a larger process report, RCQC has the simple option of outputting everything in the **report/** namespace, including all subordinate dictionaries and arrays of values, to an output JSON file labeled “**rcqc_json**”.  In Galaxy this is accessed via 
 
@@ -140,7 +140,7 @@ In the Galaxy workflow editor this file can be selected as an input of a subsequ
 
     store(loadFileByName(“rcqc_json”) report)
 
-####Rule syntax
+#### Rule syntax
 
 So far, the rule syntax has been presented as a simple “*function(parameter …)*” form as displayed in the Galaxy RCQC Tool.  There, for visual and data entry simplicity, function parameters are separated with whitespace, not commas, and quotes only need to be around string parameters that could be misinterpreted as functions or sets of parameters (i.e. they have parentheses or spaces in them).  It takes a slight transformation to get the Galaxy tool’s rule format converted into RCQC’s native JSON **rule file** format, where each function is coded as an array of [function parameter …] in prefix (aka Polish) notation.  The example below shows part of a rule file with initialization sections for Salmonella and E-coli samples that set-up QC parameters pertinent to those genomes, followed by a processing section ruleset.  One can see that while numeric data should not be quoted in JSON, string data must be.
 
@@ -173,7 +173,7 @@ To start a new rule file, don't select a rule file in the Galaxy form or on comm
 
 Currently, to add a section to an existing rule file, one must modify a JSON rule file.  Insert the appropriate section [{"name":"My section","rules":[... list of rules]}, {"name":"My next section",...] structure.  
 
-####Rule modification
+#### Rule modification
 
 During program development within the context of Galaxy, one may be able to avoid editing the JSON file directly since the Galaxy RCQC tool has a “Modify Rule Section” feature that allows one to select a line of the rule file, and append (or replace) any number of rules there.  An option is provided to save the modified ruleset to a new rule file.  
 
@@ -181,7 +181,7 @@ During program development within the context of Galaxy, one may be able to avoi
 
 The same functionality is provided on the command line via the “-c” custom code flag.
 
-####Built-in math and string functions
+#### Built-in math and string functions
 
 Rules are mainly expressed in prefix notation where the function comes first, then parameters; however a number of math functions do allow infix notation.  Currently operator precedence is not enforced; order of operation is carried out left to right, so use brackets to change evaluation ordering.  All math and string functions can be referenced by their python named prefix functions; but “a + b, a - b, a / b, and a * b” can be used directly too.  **NOTE that a space is needed between an operator and its parameters**.  Also, **truediv(a b)**, which in RCQC is represented by infix operator "/", is usually needed rather than python’s div(a b) since div() actually rounds fractional remainders down to 0.  
 
@@ -227,7 +227,7 @@ A sample of the available built-in python math and string functions is shown bel
 
 Two unary operators are included: abs(a) and neg(a) aka. "-(a)" 
 
-####Conditionals and boolean operators
+#### Conditionals and boolean operators
 
 The usual conditionals **if(condition true_consequent ...)** and **iif(condition true_consequent false_consequent ...)** evaluate their condition expression and then decide which of the consequent expressions to evaluate.  The first example below translates to “If the ratio of the size of the sample genome to the reference genome is greater than the good genome size ratio, then set the report status to “fail”.  
 
@@ -248,7 +248,7 @@ In the condition expression currently no boolean short circuit functionality is 
 
 **Also note and_() and or_() functions do bitwise operations on their operands, so unexpected results might occur when using numbers as boolean signals.  VERIFY THIS.**
 
-####Regular expressions
+#### Regular expressions
 
 For text mining we offer the stalwart python regular expression text-matching functionality, including the “named group” feature which allows portions of an expression’s matched text to be labeled and stored in a dictionary that has group names for keys.  In this way we extract labeled log file items.  Helpful tools in this regard are [https://regex101.com](https://regex101.com), and [https://www.debuggex.com](https://www.debuggex.com) which enable real-time testing of regular expressions.  For example, one regular expression for extracting some of the FLASH (Fast Length Adjustment of SHort reads) application flash.log file text is:
 
@@ -291,11 +291,11 @@ The **store()** function above mentions “{name}” in its location parameter. 
 
 Other option flags that normally are appended to a regular expression (e.g. the “i” and “m” in “/hello world/im”) can be implemented using inline python expressions (see http://www.regular-expressions.info/modifiers.html).  To achieve a multiline match, use “(?m)”; to ignore caps, use “(?i)”.
 
-####Datatype recognition
+#### Datatype recognition
 
 To smooth subsequent arithmetic and conditional processing, regexp() checks to see if its matched “value” key text can validate as a boolean, integer or decimal number, and if so, it is converted to the appropriate python data-type.  Some limitations still apply (percentages are not yet handled automatically for example).  
 
-####Iteration (looping)
+#### Iteration (looping)
 
 Rather than offer workflow programmers fully endowed loop structures, RC only allows python iterator functions which must ultimately loop through some existing linear file or explore some namespace location tree.  Basically an iterator function coughs up (or “yields”) one result for each time that it is called by some other function, and it remembers what state it was in between calls.  Iterable functions can be chained together to offer sophisticated processing with low memory consumption.  We often use iterators that pass dictionaries of name-value keys up the hierarchy of caller iterators, with the possibility of modifying or extending the dictionary along the way.
 
@@ -343,7 +343,7 @@ The total length of all contigs can be calculated using python’s fsum(), which
 
     store( fsum(contig_lengths) report/contigs/assembly_genome_size
 
-###Interpreter
+### Interpreter
 
 Minimally, the RCQC command line interpreter **rcqc.py** receives a file path for writing its progress log to, one output file folder for writing report items to, and a list of input files to text-mine:
 
@@ -359,11 +359,11 @@ For each function in the executable section of a rule file, RCQC (usually) first
 
 RCQC then evaluates the next parameter of the current function, etc.  The interpreter’s performance has not been of concern since it is usually a small fraction of the data-processing profile (assuming no creative uses of the RC system to actually process the data itself).
 
-####Error reporting
+#### Error reporting
 
 The interpreter outputs (in stdio) a log that notes elements of rule execution, and a bit of debugging information for rules that seem to fail silently.  Galaxy provides this via the job execution detail page “stdio” link.
 
-###Workflow engines
+### Workflow engines
 
 A workflow engine is generally pre-programmed to translate an app’s exit code into a pass/fail status, and to respond to this - to ignore, retry, or trigger a general halt to part or all of the workflow.  For example, the Common Workflow Language (CWL), a generalized specification for workflow engine behaviour, defines three possible app outcome message categories: “successCodes”, “temporaryFailCodes”, and “permanentFailCodes” (see [CWL documentation](http://common-workflow-language.github.io/draft-3/#Expressions) ).  All downstream (dependent) processes are on hold until prerequisite app success is marked 100%.
 
@@ -377,7 +377,7 @@ Note that job halt decisions could be programmed to occur only after a subsequen
 
 With respect to Galaxy workflow processing, RCQC isn’t currently suited to moving appropriate files in place or to connecting other tools dynamically to datasets (e.g. the right reference genome file needs to be in place before execution).  RCQC’s forte is to control the appropriate parameter details that should be applied to a workflow/pathogen combination.
 
-###Other top-level namespace locations
+### Other top-level namespace locations
 
 | Location | Description |
 | --- | --- |
@@ -388,7 +388,7 @@ With respect to Galaxy workflow processing, RCQC isn’t currently suited to mov
 | report_html | This location contains an HTML string that receives links to each output file referenced in a writeFile() command, i.e. each file in the output folder that was generated by RCQC.  A user defined command can add html contents to this area, for example by adding an html report widget.  |
 
 
-###Notes:
+### Notes:
 
 Used http://www.hostmath.com/ for math expression conversion.
 Used http://jsbeautifier.org/ for json formatting.
